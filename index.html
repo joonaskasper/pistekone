@@ -459,8 +459,8 @@ function scoreMatrix(lh,la){const n=13,a=[Math.exp(-lh)],b=[Math.exp(-la)];for(l
 function gameProbs(lh,la){const m=scoreMatrix(lh,la);let h=0,t=0;for(let i=0;i<13;i++)for(let j=0;j<13;j++){if(i>j)h+=m[i][j];else if(i==j)t+=m[i][j]}
   const q=0.5+0.5*(lh/(lh+la)-0.5);return {home:h+t*q,away:1-h-t*q,ot:t}}
 function overP(lh,la,line){const m=scoreMatrix(lh,la);let o=0,u=0;for(let i=0;i<13;i++)for(let j=0;j<13;j++){const tot=i+j+(i==j?1:0);if(tot>line)o+=m[i][j];else if(tot<line)u+=m[i][j]}return o/(o+u)}
-const PROPS=[["pts1","Piste (yli 0.5)",p=>tailGE(1,p.mp,12)],["pts2","2+ pistettä (yli 1.5)",p=>tailGE(2,p.mp,12)],["goal","Maali",p=>tailGE(1,p.mg,Infinity)],
-  ["sog3","3+ laukausta (yli 2.5)",p=>tailGE(3,p.ms,8)],["sog4","4+ laukausta (yli 3.5)",p=>tailGE(4,p.ms,8)]];
+const PROPS=[["pts1","Piste (yli 0.5)",p=>tailGE(1,p.mp,Infinity)],["pts2","2+ pistettä (yli 1.5)",p=>tailGE(2,p.mp,12)],["goal","Maali",p=>tailGE(1,p.mg,Infinity)],
+  ["sog3","3+ laukausta (yli 2.5)",p=>tailGE(3,p.ms,30)],["sog4","4+ laukausta (yli 3.5)",p=>tailGE(4,p.ms,30)]];
 
 // ---------- datasetin käyttöönotto ----------
 function useDataset(ds){
@@ -799,7 +799,7 @@ function renderBets(){
   // arvovedot: Pafin kertoimet (run_betting.bat) ja omat kertoimet
   const MKN={pts1:"Piste (yli 0,5)",pts2:"2+ pistettä",goal:"Maali",sog3:"3+ laukausta",sog4:"4+ laukausta",koti:"Kotivoitto",vieras:"Vierasvoitto","yli5.5":"Yli 5,5 maalia","alle5.5":"Alle 5,5 maalia","yli6.5":"Yli 6,5 maalia","alle6.5":"Alle 6,5 maalia"};
   const GRP={pts1:"pts1",pts2:"pts2",goal:"goal",sog3:"sog3",sog4:"sog4"};
-  const probOf=(who,mk)=>{if(/^\d+$/.test(who)){const p=BS.byId[+who]||S.byId[+who];if(!p||p.av<0.5)return null;return {p:p["p_"+mk],label:p.name,club:p.club,opp:p.opp}}
+  const probOf=(who,mk)=>{if(/^\d+$/.test(who)){const p=BS.byId[+who]||S.byId[+who];if(!p||p.av<0.9)return null;return {p:p["p_"+mk],label:p.name,club:p.club,opp:p.opp}}
     const g=BS.games.find(g=>`${g.home}-${g.away}`===who);if(!g)return null;const pm=gameProbs(g.lhm,g.lam);
     const pr=mk==="koti"?pm.home:mk==="vieras"?pm.away:mk.startsWith("yli")?overP(g.lhm,g.lam,+mk.slice(3)):1-overP(g.lhm,g.lam,+mk.slice(4));return {p:pr,label:who.replace("-","–"),club:"",opp:""}};
   const B=S.bets&&S.ds&&S.bets.date===S.ds.date?S.bets:null,keys=new Set([...Object.keys(B?B.paf:{}),...Object.keys(S.odds)]);
@@ -819,7 +819,7 @@ function renderBets(){
       return `<tr><td class="l"><span class="pn">${esc(x.label)}</span>${x.club?` <span class="muted">${esc(x.club)} ${esc(x.opp)}</span>`:""}</td><td class="l">${MKN[x.mk]||esc(x.mk)}</td><td class="num">${pct(x.p)}</td>
       <td class="num">${x.pp!=null?pct(x.pp)+(Math.abs(gap)>=0.1?' <span class="pill warn" title="Malli ja Paf ovat paljon eri mieltä: ero johtuu useammin mallista kuin Pafista">iso ero</span>':""):"–"}</td><td class="num">${fair(x.p)}</td><td class="num">${x.o.toFixed(2)}${x.own?' <span class="muted">oma</span>':""}</td>
       <td class="edge ${x.e>0?"pos":"neg"}">${(x.e>0?"+":"")+(x.e*100).toFixed(1).replace(".",",")} %</td><td>${x.own?`<button class="btn small" data-delodds="${esc(x.key)}">Poista</button>`:""}</td></tr>`}).join("")}</tbody></table></div>
-    <p class="muted" style="margin:0">Pelaajien luvut olettavat, että pelaaja pelaa: tarkista kokoonpanot ennen vetoa. Kertoimet ovat hakuhetken tilannekuva. Malli on kalibroitu muutaman prosentin tarkkuudelle, joten pieni arvo ei vielä tarkoita etua, ja kun malli ja Paf ovat hyvin eri mieltä, virhe on useammin mallissa. Tämä ei ole peliohje.</p>`
+    <p class="muted" style="margin:0">Pelaajien luvut olettavat, että pelaaja pelaa (näytetään vain avail ≥ 0,90): tarkista kokoonpanot ennen vetoa. Kertoimet ovat hakuhetken tilannekuva. Otteluvedoissa Pinnacle on seurannassa mallia tarkempi — keskity pelaajavetoihin. Kun malli ja Paf ovat hyvin eri mieltä, virhe on useammin mallissa. Tämä ei ole peliohje.</p>`
     :`<p class="muted" style="margin:0">${all.length?`Ei vetoja, joiden arvo on vähintään ${vMin} %.`:"Ei kertoimia vielä."}</p>`);
 }
 document.addEventListener("input",e=>{if(e.target.id==="vMin"){store("vMin",+e.target.value||0);renderBets();const el=$("#vMin");if(el){el.focus();const v=el.value;el.value="";el.value=v}}});
