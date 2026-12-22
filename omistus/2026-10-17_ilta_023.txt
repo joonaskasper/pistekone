@@ -1,0 +1,785 @@
+Kaikki joukkueet
+Kaikki joukkueet
+
+Kaikki joukkueet
+Etsi pelaaja
+KAIKKI
+MV
+P
+WIN
+CEN
+Pelaaja
+PP
+Joukkue
+Hinta
+Omistus %
+Kunto
+Tulos
+
+Nikita Kucherov
+WIN
+TB
+19.3M
+47.06%
+10.76
+30.50
+
+Jake Guentzel
+WIN
+TB
+13.5M
+27.45%
+10.16
+19.10
+
+Alex Iafallo
+WIN
+WPG
+6.0M
+N/A
+6.76
+18.40
+
+Brandon Hagel
+WIN
+TB
+16.8M
+52.94%
+24.82
+16.80
+
+Charle-Edouard D'Astous
+P
+TB
+5.9M
+N/A
+5.74
+16.00
+
+Shayne Gostisbehere
+P
+CAR
+11.2M
+9.8%
+7.96
+15.80
+
+Logan Stankoven
+CEN
+CAR
+12.9M
+1.96%
+12.64
+15.50
+
+Mark Jankowski
+CEN
+CAR
+6.3M
+11.76%
+13.32
+14.50
+
+Mark Scheifele
+CEN
+WPG
+15M
+1.96%
+11.26
+14.30
+
+Pyotr Kochetkov
+MV
+CAR
+11.3M
+23.53%
+12.47
+13.70
+
+Clay Stevenson
+MV
+WPG
+9.2M
+13.73%
+7.20
+13.30
+
+Pontus Holmberg
+WIN
+TB
+5.7M
+N/A
+7.88
+13.00
+
+Linus Karlsson
+WIN
+VAN
+6.0M
+N/A
+5.66
+13.00
+
+Jaccob Slavin
+P
+CAR
+7.5M
+15.69%
+8.12
+12.70
+
+Elias Pettersson
+CEN
+VAN
+11.5M
+9.8%
+6.74
+11.50
+
+Mario Ferraro
+P
+WPG
+6.2M
+1.96%
+3.36
+11.20
+
+Adam Lowry
+CEN
+WPG
+5.8M
+1.96%
+3.42
+10.60
+
+Nikolaj Ehlers
+WIN
+CAR
+12.6M
+5.88%
+5.70
+10.00
+
+Jesperi Kotkaniemi
+CEN
+CAR
+5.8M
+N/A
+3.42
+10.00
+
+Brayden Point
+CEN
+TB
+12.6M
+27.45%
+8.16
+10.00
+
+Filip Hronek
+P
+VAN
+10.4M
+9.8%
+5.48
+9.50
+
+Filip Chytil
+CEN
+VAN
+7.0M
+11.76%
+6.30
+9.30
+
+Victor Hedman
+P
+TB
+6.4M
+23.53%
+5.16
+8.60
+
+Dylan Samberg
+P
+WPG
+7.9M
+9.8%
+7.38
+8.20
+
+Brock Boeser
+WIN
+VAN
+8.8M
+1.96%
+6.02
+7.80
+
+Kevin Lankinen
+MV
+VAN
+8.6M
+11.76%
+-6.86
+7.70
+
+Dennis Hildeby
+MV
+TB
+12M
+50.98%
+22.80
+7.40
+
+John Carlson
+P
+TB
+12.8M
+23.53%
+11.66
+7.30
+
+Ryan McDonagh
+P
+TB
+6.3M
+N/A
+3.50
+6.90
+
+Eric Robinson
+WIN
+CAR
+5.9M
+N/A
+9.30
+6.50
+
+Jonathan Lekkerimaki
+WIN
+VAN
+6.3M
+N/A
+5.22
+6.30
+
+Jalen Chatfield
+P
+CAR
+6.5M
+13.73%
+5.48
+6.00
+
+Jackson Blake
+WIN
+CAR
+12M
+3.92%
+11.50
+6.00
+
+Sean Walker
+P
+CAR
+9.2M
+35.29%
+10.84
+5.60
+
+Kyle Connor
+WIN
+WPG
+18M
+3.92%
+17.52
+5.60
+
+Paul Cotter
+WIN
+VAN
+5.8M
+N/A
+0.60
+5.00
+
+Cole Perfetti
+WIN
+WPG
+12.2M
+5.88%
+10.66
+4.50
+
+Jordan Martinook
+WIN
+CAR
+6.1M
+1.96%
+6.66
+4.30
+
+Gage Goncalves
+WIN
+TB
+6.1M
+N/A
+1.42
+4.30
+
+Gabriel Vilardi
+WIN
+WPG
+10M
+1.96%
+4.22
+4.30
+
+Conor Geekie
+WIN
+TB
+6.5M
+1.96%
+2.06
+4.10
+
+Elias Nils Pettersson
+P
+VAN
+6.5M
+7.84%
+7.72
+4.10
+
+K'Andre Miller
+P
+CAR
+7.7M
+15.69%
+7.48
+3.00
+
+Andrei Svechnikov
+WIN
+CAR
+15.2M
+21.57%
+17.90
+3.00
+
+Ilya Mikheyev
+WIN
+TB
+5.8M
+N/A
+6.20
+3.00
+
+Isak Rosen
+WIN
+WPG
+5.6M
+N/A
+3.92
+3.00
+
+Erik Cernak
+P
+TB
+5.6M
+5.88%
+6.04
+2.80
+
+Emil Lilleberg
+P
+TB
+5.4M
+N/A
+1.40
+2.80
+
+Max Sasson
+CEN
+VAN
+6.1M
+N/A
+3.64
+2.80
+
+Zeev Buium
+P
+VAN
+6.0M
+1.96%
+2.38
+2.80
+
+Brendan Gallagher
+WIN
+VAN
+5.6M
+N/A
+3.98
+2.80
+
+Haydn Fleury
+P
+WPG
+5.5M
+N/A
+2.87
+2.80
+
+Nino Niederreiter
+WIN
+WPG
+5.7M
+1.96%
+3.38
+2.80
+
+Neal Pionk
+P
+WPG
+11M
+5.88%
+11.52
+2.80
+
+Arshdeep Bains
+WIN
+VAN
+5.7M
+N/A
+2.68
+2.80
+
+J.J. Moser
+P
+TB
+6.2M
+13.73%
+3.66
+2.60
+
+Zemgus Girgensons
+WIN
+TB
+6.0M
+N/A
+5.62
+1.50
+
+Anthony Cirelli
+CEN
+TB
+9.7M
+9.8%
+6.58
+1.50
+
+Liam Ohgren
+WIN
+VAN
+5.9M
+N/A
+3.46
+1.50
+
+Viggo Björck
+CEN
+WPG
+6.1M
+1.96%
+1.20
+1.50
+
+Morgan Barron
+CEN
+WPG
+6.4M
+N/A
+5.18
+1.50
+
+Mike Reilly
+P
+CAR
+5.8M
+N/A
+5.14
+1.50
+
+William Carrier
+WIN
+CAR
+7.2M
+17.65%
+7.26
+1.30
+
+Jamie Oleksiak
+P
+VAN
+6.2M
+1.96%
+5.40
+1.30
+
+Victor Mancini
+P
+VAN
+5.4M
+N/A
+1.30
+1.30
+
+John St. Ivany
+P
+WPG
+5.4M
+1.96%
+2.23
+1.30
+
+Nicolas Deslauriers
+WIN
+CAR
+5.4M
+N/A
+0.50
+-
+
+Jordan Staal
+CEN
+CAR
+7.0M
+N/A
+2.32
+-
+
+Sebastian Aho
+CEN
+CAR
+17M
+17.65%
+18.64
+0.00
+
+Taylor Hall
+WIN
+CAR
+8.8M
+N/A
+11.60
+-
+
+Seth Jarvis
+CEN
+CAR
+15.5M
+N/A
+N/A
+-
+
+Alexander Nikishin
+P
+CAR
+5.4M
+N/A
+N/A
+-
+
+Brandon Bussi
+MV
+CAR
+11.3M
+N/A
+4.30
+-
+
+Andrei Vasilevskiy
+MV
+TB
+12M
+N/A
+8.08
+-
+
+Dominic James
+CEN
+TB
+5.6M
+N/A
+6.50
+0.00
+
+Yanni Gourde
+CEN
+TB
+5.4M
+N/A
+N/A
+-
+
+Jeffrey Viel
+WIN
+TB
+5.5M
+N/A
+2.06
+-
+
+Jansen Harkins
+CEN
+TB
+5.4M
+N/A
+1.50
+-
+
+Maxwell Crozier
+P
+TB
+5.6M
+N/A
+7.83
+-
+
+Thatcher Demko
+MV
+VAN
+8.6M
+N/A
+N/A
+-
+
+Marco Rossi
+CEN
+VAN
+7.8M
+N/A
+2.96
+-
+
+Tom Willander
+P
+VAN
+5.8M
+N/A
+3.96
+0.00
+
+Drew O'Connor
+WIN
+VAN
+5.6M
+N/A
+3.30
+0.00
+
+Jake DeBrusk
+WIN
+VAN
+9.9M
+3.92%
+12.28
+0.00
+
+Luke Schenn
+P
+VAN
+5.6M
+N/A
+4.98
+-
+
+Connor Hellebuyck
+MV
+WPG
+9.2M
+N/A
+N/A
+-
+
+Dylan DeMelo
+P
+WPG
+5.9M
+1.96%
+4.50
+0.00
+
+Stuart Skinner
+MV
+WPG
+9.2M
+N/A
+15.50
+-
+
+Josh Morrissey
+P
+WPG
+12.6M
+N/A
+13.23
+-
+
+Cole Koepke
+WIN
+WPG
+5.5M
+N/A
+4.84
+0.00
+
+Brad Lambert
+CEN
+WPG
+5.5M
+3.92%
+1.90
+0.00
+
+Vladislav Namestnikov
+CEN
+WPG
+5.6M
+N/A
+2.58
+-
+
+Leevi Meriläinen
+MV
+VAN
+8.6M
+N/A
+11.46
+-
+
+Tyrel Bauer
+P
+WPG
+5.4M
+N/A
+0.87
+-
+
+Scott Sabourin
+WIN
+TB
+5.4M
+N/A
+N/A
+-
+
+Guillaume Brisebois
+P
+VAN
+5.5M
+N/A
+N/A
+-

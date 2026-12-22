@@ -1,0 +1,8 @@
+{
+  "_ohje": "Kahden ottelun illan 6 pelaajan daily: 1 MV, 2 P, 1 KH, 2 LH. Käyttö: run_dfs.bat <budjetti> 6p. Budjetti annetaan komennolla.",
+  "budget": 70,
+  "slots": {"G": 1, "D": 2, "C": 1, "W": 2},
+  "size": 6,
+  "max_per_team": 4,
+  "captain_multiplier": null
+}

@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>NHL Pistekone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Pistekone, pelipaita-tyyli (valittu 22.11.2026, vaihtoehto A). Numerot ja otsikot kuin pelipaidassa tai
+   tulostaulussa: Big Shoulders Display, kapea ja raskas. Teksti Public Sans. Hiilenharmaa pohja, jäänvalkoinen
+   teksti, maalivalon punainen vain sille, mitä kokoonpano tavoittelee; jäänsininen muissa mittareissa. */
+:root{
+  --night:#17191C; --deck:#1F2226; --raise:#262A2F; --rule:#2C3036; --rule-2:#3A3F46;
+  --ink:#EEF1F3; --ink-2:#A9B1B9; --muted:#8B939C;
+  --goal:#E3402D; --goal-hi:#FF5A45; --goal-ink:#FFFFFF; --goal-soft:rgba(227,64,45,.16);
+  --ice:#9DB7C9; --ice-soft:rgba(157,183,201,.16);
+  --good:#7CCB9C; --warn:#E0B25C; --bad:#FF7B6B; --good-soft:rgba(124,203,156,.13); --warn-soft:rgba(224,178,92,.15); --bad-soft:rgba(255,123,107,.14);
+  --bg:var(--night); --surface:var(--deck); --sunk:var(--raise); --line:var(--rule); --accent:var(--goal); --accent-ink:var(--goal-ink);
+  --accent-soft:var(--goal-soft); --bar:rgba(157,183,201,.2);
+  --ice-face:#1C2024; --ice-edge:#3A3F46; --crease:rgba(157,183,201,.2); --blue:#5D7FA3; --red:#B4473C;
+  --tok:#252A30; --tok-ink:var(--ink); --tok-mut:var(--muted);
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Public Sans",system-ui,sans-serif;
+  --r:2px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font:400 14px/1.5 var(--f-body);font-variant-numeric:tabular-nums lining-nums;
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--night)}
+::selection{background:var(--goal);color:var(--goal-ink)}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+
+/* yläpalkki */
+header.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(23,25,28,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.strip-in{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-block:14px}
+.brand{font:800 30px/1 var(--f-display);letter-spacing:.01em;color:var(--ink)}
+.brand small{display:none}
+.night{display:flex;align-items:baseline;gap:10px;color:var(--ink-2)}
+.night b{font:500 15px/1 var(--f-body);color:var(--ink)}
+.night span{font-size:13px;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;max-width:100%}
+nav.tabs button{font:500 13.5px var(--f-body);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;white-space:nowrap;
+  border-bottom:1px solid transparent;border-radius:0}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--goal)}
+:focus-visible{outline:1.5px solid var(--goal);outline-offset:3px}
+main{padding-block:40px 96px}
+
+/* typografia */
+h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:34px;line-height:1}
+h3{font-size:23px;line-height:1.1}
+.lede{color:var(--ink-2);max-width:72ch;margin:8px 0 0;line-height:1.6}
+.muted{color:var(--muted)}
+.num,.mono{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+b,strong{font-weight:600}
+a{color:var(--goal)}
+
+/* rakenne */
+.panel{background:var(--deck);border:1px solid var(--rule);border-radius:var(--r);padding:22px 24px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctrls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.ctrl{display:flex;flex-direction:column;gap:5px}
+.ctrl label{font-size:12px;font-weight:500;color:var(--muted)}
+input,select,textarea{font:14px var(--f-body);color:var(--ink);background:var(--night);border:1px solid var(--rule-2);border-radius:var(--r);padding:8px 10px}
+textarea{width:100%;resize:vertical;min-height:68px}
+input[type=number]{width:96px}
+input[type=checkbox]{accent-color:var(--goal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.cbox{border-top:1px solid var(--rule);padding-top:14px}
+select option{background:var(--deck)}
+.btn{font:500 13px var(--f-body);border-radius:var(--r);border:1px solid var(--rule-2);background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--goal);color:var(--goal-ink);border-color:var(--goal)}
+.btn.primary:hover{background:var(--goal-hi)}
+.btn.small{padding:4px 10px;font-size:12px}
+.btn[aria-pressed="true"]{border-color:var(--goal);color:var(--goal)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--raise);color:var(--ink-2);white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.acc{background:var(--goal-soft);color:var(--goal)}
+.notice{border:1px solid var(--rule-2);border-left:2px solid var(--goal);background:var(--deck);padding:14px 18px}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.meter{height:3px;background:var(--rule);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--goal)}
+
+/* ===== illan kolme kokoonpanoa ===== */
+.hero{display:flex;flex-direction:column;gap:30px;margin-bottom:56px}
+.hero-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-head h1{font-size:clamp(48px,5vw,68px);line-height:.95;font-weight:800}
+.hero-head p{margin:12px 0 0;color:var(--ink-2);max-width:60ch}
+.hero-head .levels{display:flex;gap:36px}
+.lvl{display:flex;flex-direction:column;align-items:flex-end}
+.lvl b{font:700 44px/1 var(--f-display)}
+.lvl span{font-size:12.5px;color:var(--muted);margin-top:6px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.trio{grid-template-columns:minmax(0,1fr)}}
+.lu{position:relative;padding:24px 24px 22px;cursor:pointer;display:flex;flex-direction:column;gap:16px;background:var(--deck);
+  border-top:4px solid var(--rule-2);outline-offset:2px}
+.lu[aria-pressed="true"]{border-top-color:var(--goal)}
+.lu:hover:not([aria-pressed="true"]){border-top-color:var(--muted)}
+.lu-top{display:flex;flex-direction:column;gap:4px}
+.lu h2{font-size:34px;font-weight:700}
+.lu-top .goal{font-size:13px;color:var(--muted)}
+.lu-big{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 18px;flex-wrap:wrap}
+.lu-big .pts{font:800 clamp(72px,6.6vw,98px)/.8 var(--f-display);letter-spacing:0}
+.lu-big .pts small{display:block;font:500 12.5px var(--f-body);letter-spacing:0;color:var(--muted);margin-top:12px}
+.probs{display:flex;flex-direction:column;gap:9px;flex:1 1 140px;max-width:220px}
+.pr-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.pr-row b{font:700 19px var(--f-display);color:var(--ink)}
+.pr-row .meter{grid-column:1/-1;background:var(--rule-2);height:4px}
+.pr-row .meter i{background:var(--ice)}
+.pr-row.on{color:var(--ink-2)} .pr-row.on b{color:var(--goal-hi);font-size:21px} .pr-row.on .meter i{background:var(--goal)}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-2)}
+.plist li{display:grid;grid-template-columns:30px minmax(0,1fr) 40px 44px;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
+.plist .ps{font:700 13px var(--f-display);color:var(--muted)}
+.plist .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.plist .nm em{font-style:normal;color:var(--muted);font-weight:400;margin-left:6px;font-size:12.5px}
+.plist .xp{text-align:right;font:700 18px/1 var(--f-display)}
+.plist .pr{text-align:right;color:var(--muted);font-size:12.5px}
+.plist li.diff .nm::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ice);margin-left:7px;vertical-align:2px}
+.lu-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;font-size:12.5px;color:var(--muted)}
+.lu-foot b{color:var(--ink-2);font-weight:500}
+.together{display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:4px 0 0;color:var(--ink-2);font-size:14px}
+.together b{font:800 34px/1 var(--f-display);color:var(--ink);margin-right:8px;vertical-align:-4px}
+.together .sp{margin-left:auto}
+.custom-btn{background:none;border:0;color:var(--ink-2);font:500 13px var(--f-body);cursor:pointer;padding:6px 0;border-bottom:1px solid var(--rule-2)}
+.custom-btn:hover,.custom-btn[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--goal)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+
+/* kenttä */
+.rink{position:relative;background:var(--ice-face);border:1px solid var(--ice-edge);border-top:0;border-radius:0 0 120px 120px / 0 0 90px 90px;
+  display:grid;grid-template-rows:repeat(var(--rows,4),auto);row-gap:16px;padding:26px 12px 96px;min-height:500px;align-content:space-between}
+.rink svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.rrow{position:relative;display:flex;justify-content:center;gap:clamp(8px,1.4vw,14px)}
+.tok{width:clamp(100px,30%,168px);background:var(--tok);color:var(--tok-ink);border:1px solid var(--rule-2);border-radius:var(--r);padding:9px 11px 10px;
+  position:relative;text-align:left;cursor:pointer;font:inherit}
+.tok:hover{border-color:var(--ink-2)}
+.tok .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tok-mut)}
+.tok .ps{font:700 13px/1 var(--f-display);color:var(--muted)}
+.tok.g .ps{color:var(--goal-hi)}
+.tok .nm{display:block;margin-top:5px;font:700 clamp(19px,1.9vw,23px)/1.05 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tok .op{display:block;font-size:11.5px;color:var(--tok-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tok .bt{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px}
+.tok .xp{font:800 clamp(26px,2.6vw,32px)/1 var(--f-display)}
+.tok .pr{font:500 12px/1 var(--f-body);color:var(--tok-mut)}
+.tok .flag{position:absolute;top:-9px;left:9px;background:var(--warn);color:var(--goal-ink);font:600 10.5px/1 var(--f-body);padding:3px 6px;border-radius:2px}
+.tok .lock{position:absolute;top:-9px;right:9px;background:var(--goal);color:var(--goal-ink);font:600 10.5px/1 var(--f-body);padding:3px 6px;border-radius:2px}
+.tok.new{border-color:var(--goal)}
+@media (max-width:520px){.rink{padding:14px 5px 80px;border-radius:0 0 64px 64px / 0 0 56px 56px;min-height:0}.tok{padding:6px 6px 7px}.tok .pr{display:none}}
+
+/* tunnusluvut */
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media (max-width:560px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:14px 16px 14px 0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font:800 38px/1.05 var(--f-display);margin-top:4px}
+.alt{border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:transparent;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.alt:hover{border-color:var(--rule-2)}
+.alt[aria-pressed="true"]{border-color:var(--goal)}
+.alt .mv{font-size:13px}.alt .out{color:var(--bad);text-decoration:line-through}.alt .in{color:var(--good);font-weight:600}
+.alt .gain{font:800 30px/1 var(--f-display);text-align:right}
+.alt .gain small{display:block;font:500 12px var(--f-body);color:var(--muted);margin-top:3px}
+
+/* taulukot */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--deck)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:var(--muted);background:var(--deck);position:sticky;top:0;cursor:pointer;user-select:none;z-index:1;
+  border-bottom:1px solid var(--rule-2)}
+th:hover{color:var(--ink)}
+th.l,td.l{text-align:left}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.sel td:first-child{box-shadow:inset 2px 0 0 var(--goal)}
+td.x{font:700 17px/1 var(--f-display);background:linear-gradient(90deg,var(--bar) var(--w,0%),transparent var(--w,0%))}
+.ps2{display:inline-block;min-width:30px;text-align:center;font:600 11px/1 var(--f-body);padding:4px 5px 3px;border-radius:2px;border:1px solid var(--rule-2);color:var(--muted)}
+.pn{font-weight:500}
+.pc{display:block;font:700 16px/1.1 var(--f-display)}
+.oc{display:block;font:400 11px var(--f-body);color:var(--muted)}
+td.cell{cursor:pointer}
+td.cell.has{background:var(--goal-soft)}
+.edge{font:600 12px var(--f-body)}.edge.pos{color:var(--good)}.edge.neg{color:var(--bad)}
+
+/* ottelut */
+.gcard{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.game{background:transparent;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.score{font:800 42px/1 var(--f-display)}
+.vs{display:flex;justify-content:space-between;align-items:baseline}
+.split{display:flex;height:3px;overflow:hidden;background:var(--rule)}
+.split i{display:block;height:100%}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;text-align:right}
+
+/* sivupaneeli */
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--deck);border-left:1px solid var(--rule-2);z-index:20;overflow-y:auto;
+  padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 22px;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
+.scrim{position:fixed;inset:0;background:rgba(3,7,12,.6);z-index:19}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bars .b{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px}
+.bars .b i{display:block;height:4px;background:var(--ice)}
+.bars .b i.neg{background:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--night);padding:10px 16px;border-radius:var(--r);z-index:30;font-weight:500}
+.oddsin{width:76px}
+@media (prefers-reduced-motion:no-preference){
+  .lu{transition:border-color .2s ease}
+  .hero .trio{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+#detailHead{scroll-margin-top:84px}
+@media (max-width:600px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .lu{padding:22px 2px}.lu-big .pts{font-size:80px}.hero-head .levels{gap:28px}}
+
+/* arvovetojen vetotyypit */
+.seg{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--rule-2)}
+.seg-b{font:500 13.5px var(--f-body);background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-2);padding:10px 14px 9px;cursor:pointer;margin-bottom:-1px}
+.seg-b:hover{color:var(--ink)}
+.seg-b[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--goal)}
+.seg-b .muted{font:700 14px var(--f-display);margin-left:4px}
+</style>
+</head>
+<body>
+<header class="strip">
+  <div class="wrap strip-in">
+    <div class="brand">Pistekone<small>NHL päivittäisfantasy</small></div>
+    <div class="night" id="night"><b>–</b><span>ei dataa</span></div>
+    <nav class="tabs" role="tablist" aria-label="Näkymät">
+      <button role="tab" data-tab="lineup" aria-selected="true">Kokoonpanot</button>
+      <button role="tab" data-tab="players" aria-selected="false">Pelaajat</button>
+      <button role="tab" data-tab="goalies" aria-selected="false">Maalivahdit</button>
+      <button role="tab" data-tab="games" aria-selected="false">Ottelut</button>
+      <button role="tab" data-tab="bets" aria-selected="false">Vedonlyönti</button>
+      <button role="tab" data-tab="track" aria-selected="false">Seuranta</button>
+      <button role="tab" data-tab="data" aria-selected="false">Data ja malli</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="noData" class="notice stack" hidden>
+    <b>Illan dataa ei ole vielä ladattu.</b>
+    <span class="vw" hidden>Illan luvut päivitetään ennen otteluita. Sivu päivittyy itsestään, kun uudet luvut tulevat.</span>
+    <span class="own">Aja koneellasi <span class="mono">run_dfs.bat</span> ja lataa kansiosta <span class="mono">output_daily</span> tiedostot
+      <span class="mono">expected_points_per_game.csv</span> ja <span class="mono">expected_games.csv</span> välilehdellä Data ja malli.</span>
+    <span class="row own"><button class="btn primary small" data-go="data">Lataa illan data</button></span>
+  </div>
+  <div id="staleNote" class="notice" hidden></div>
+
+  <!-- KOKOONPANO -->
+  <section id="tab-lineup" class="stack">
+    <section class="hero" id="hero" hidden aria-label="Illan kolme 5,75 €:n kokoonpanoa"></section>
+    <div class="sec-head" id="detailHead"><h2 id="luTitle">Paras kokoonpano</h2><span class="muted" id="luRules"></span></div>
+    <div class="panel ctrls" id="ctrlBox">
+      <div class="ctrl"><label for="budget">Budjetti</label><input id="budget" type="number" step="0.1" min="0" value="107"></div>
+      <div class="ctrl"><label for="maxTeam">Samasta joukkueesta enintään</label><select id="maxTeam"><option>2</option><option>3</option><option selected>4</option><option>5</option><option value="0">Ei rajaa</option></select></div>
+      <div class="ctrl"><label for="gRule">Maalivahti</label><label class="row" style="gap:6px;font-weight:400;min-height:34px"><input id="gRule" type="checkbox" checked> Ei omia pelaajia vastaan</label></div>
+      <div class="ctrl"><label for="nAlt">Vaihtoehtoja</label><select id="nAlt"><option value="1">Vain paras</option><option value="3" selected>3</option><option value="5">5</option></select></div>
+      <div class="ctrl" style="flex:1;min-width:220px"><label>Lukitut ja poistetut</label><div class="chips" id="lockChips"><span class="muted">Ei yhtään. Lukitse tai poista pelaajia Pelaajat-välilehdellä.</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="stack">
+        <div class="row" id="modeBox" hidden role="group" aria-label="Kokoonpanon tavoite"></div>
+        <div id="rink"></div>
+      </div>
+      <div class="stack">
+        <div class="sum" id="sum"></div>
+        <div class="panel stack" id="teamsBox"></div>
+        <div class="stack" id="alts"></div>
+        <p class="muted" style="margin:0" id="solveNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PELAAJAT -->
+  <section id="tab-players" class="stack" hidden>
+    <div><h2>Pelaajat</h2><p class="lede">Odotetut fantasypisteet tämän illan otteluun. Lukitse pelaaja kokoonpanoon tai poista hänet; optimoija laskee kokoonpanon heti uudelleen. Klikkaa nimeä nähdäksesi pisteiden erittelyn. Omistus* = ennuste siitä, kuinka moni 5,75 €:n kisan osallistuja valitsee pelaajan (ei vaikuta kokoonpanoihin).</p></div>
+    <div class="panel ctrls">
+      <div class="ctrl"><label for="fPos">Pelipaikka</label><select id="fPos"><option value="">Kaikki kenttäpelaajat</option><option value="C">Keskushyökkääjät</option><option value="W">Laitahyökkääjät</option><option value="D">Puolustajat</option></select></div>
+      <div class="ctrl"><label for="fTeam">Joukkue</label><select id="fTeam"><option value="">Kaikki</option></select></div>
+      <div class="ctrl"><label for="fPrice">Hinta enintään</label><input id="fPrice" type="number" step="0.5" value="25"></div>
+      <div class="ctrl"><label for="fSearch">Haku</label><input id="fSearch" type="search" placeholder="Nimi"></div>
+      <div class="ctrl"><label for="fAvail">Pelaaminen</label><select id="fAvail"><option value="ok" selected>Piilota pois jäävät</option><option value="all">Näytä kaikki</option></select></div>
+    </div>
+    <div class="tw" style="max-height:72vh"><table id="ptable"></table></div>
+  </section>
+
+  <!-- MAALIVAHDIT -->
+  <section id="tab-goalies" class="stack" hidden>
+    <div><h2>Maalivahdit</h2><p class="lede">xPTS on kerrottu aloitustodennäköisyydellä. "Jos aloittaa" näyttää arvon, kun aloittaja on vahvistettu. Voitto, laukaukset ja päästetyt ovat ehdollisia sille, että juuri tämä maalivahti aloittaa.</p></div>
+    <div class="tw"><table id="gtable"></table></div>
+  </section>
+
+  <!-- OTTELUT -->
+  <section id="tab-games" class="stack" hidden>
+    <div><h2>Illan ottelut</h2><p class="lede">Odotetut maalit varsinaisella peliajalla. Malli = mallin oma näkemys, markkina = sovitettu Pinnaclen voitto- ja maalimääräkertoimiin. Fantasyluvut käyttävät markkinaversiota, kun se on saatavilla.</p></div>
+    <div class="gcard" id="gamesGrid"></div>
+  </section>
+
+  <!-- VEDONLYÖNTI -->
+  <section id="tab-bets" class="stack" hidden>
+    <div><h2>Vedonlyönti</h2><p class="lede">Mallin todennäköisyys ja reilu kerroin (1 / todennäköisyys). Kun ajat run_betting.bat, Pafin kertoimet haetaan automaattisesti ja arvovedot listataan alla. Oman kertoimen voi syöttää klikkaamalla solua. Pelaajien luvut olettavat, että pelaaja pelaa. Pinnacle on tarkka markkina: suuri ero siihen on useammin mallin virhe kuin etu. Tämä ei ole peliohje.</p></div>
+    <p class="muted" id="betSrc" style="margin:0"></p>
+    <div class="panel stack" id="myOdds"></div>
+    <h3>Ottelut</h3>
+    <div class="tw"><table id="btGames"></table></div>
+    <h3>Pelaajat</h3>
+    <div class="panel ctrls">
+      <div class="ctrl"><label for="bTeam">Joukkue</label><select id="bTeam"><option value="">Kaikki</option></select></div>
+      <div class="ctrl"><label for="bSearch">Haku</label><input id="bSearch" type="search" placeholder="Nimi"></div>
+      <div class="ctrl"><label for="bMin">Pisteodottama vähintään</label><input id="bMin" type="number" step="0.05" value="0.4"></div>
+    </div>
+    <div class="tw" style="max-height:72vh"><table id="btPlayers"></table></div>
+  </section>
+
+  <!-- DATA -->
+  <section id="tab-track" class="stack" hidden>
+    <div><h2>Mallin tarkkuuden seuranta</h2><p class="lede" id="trackLede">Joka illan ennusteita verrataan seuraavana päivänä NHL:n virallisista tilastoista laskettuihin toteutuneisiin pisteisiin samalla pisteytyksellä. Yksittäinen ilta on enimmäkseen sattumaa; luotettavia johtopäätöksiä saa muutaman viikon aineistosta. Ero = toteuma − ennuste, ± = 95 %:n epävarmuus.</p></div>
+    <div id="trackEmpty" class="panel empty">Seurannassa ei ole vielä arvioituja iltoja. Ensimmäinen yhteenveto tulee, kun malli on ajettu kahtena peräkkäisenä päivänä.</div>
+    <div id="trackBody" class="stack" hidden>
+      <div class="sum" id="trackStats"></div>
+      <div class="grid2">
+        <div class="panel stack"><h3>Kenttäpelaajat pelipaikoittain</h3><p class="muted" style="margin:0">Vain pelanneet; ennuste "jos pelaa".</p><div class="tw"><table id="trackPos"></table></div></div>
+        <div class="panel stack"><h3>Kalibrointi</h3><p class="muted" style="margin:0">Pelaajat jaettu viiteen yhtä suureen ryhmään ennusteen mukaan. Hyvä malli: jokaisessa ryhmässä toteuma ≈ ennuste.</p><div class="tw"><table id="trackCal"></table></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel stack"><h3>Pistekomponentit</h3><p class="muted" style="margin:0">Keskimäärin pelaajaa kohden (pisteinä).</p><div class="tw"><table id="trackComp"></table></div></div>
+        <div class="panel stack"><h3>Maalivahdit</h3><div id="trackGoal"></div></div>
+      </div>
+      <div class="panel stack"><h3>Mallin kokoonpanot</h3><p class="muted" style="margin:0">Paras odotus (O), ensimmäinen 0,23 €:n voittokokoonpano (V) sekä muut kisakokoonpanot (0,23 · 2, 0,23 · 3 ja 5,75) illan budjetilla. 5,75 €:n palkkarajaa verrataan 5,75-kokoonpanoon. Vie hiiri rivin päälle nähdäksesi pelaajat. Palkkarajat kirjataan komennolla <span class="mono">track.py cutline</span>.</p><div class="tw"><table id="trackLineups"></table></div>
+        <div id="cutBox" class="stack" hidden><h3>Palkkarajat ja voittajat keskimäärin</h3><div class="tw"><table id="trackCuts"></table></div>
+        <p class="muted" style="margin:0">Kaikki kirjatut illat. Kahden ottelun illan 6 pelaajan kisat erikseen (pisteet ovat pienempiä). Viim. 7 = seitsemän viimeisintä iltaa.</p></div></div>
+      <div class="panel stack" id="ownPanel" hidden><h3>Omistusprosentit</h3>
+        <p class="muted" style="margin:0">Kenttä = keskimääräinen kilpailijan kokoonpano (omistusprosentit x pisteet): mallin ennuste ja toteutunut. Omistus = kokoonpanon pelaajien omistusprosentit yhteensä; pienempi luku = erottuvampi kokoonpano (9 pelaajaa, keskiarvo kentässä 900 % / 9 = 100 %).</p>
+        <div class="tw"><table id="trackOwn"></table></div>
+        <div id="ownPredBox" class="stack" hidden><h3>Omistusennusteen osuvuus</h3>
+          <p class="muted" style="margin:0" id="ownPredNote"></p><div class="tw"><table id="ownPred"></table></div></div>
+        <div class="row" style="justify-content:space-between;align-items:flex-end"><h3>Pelaajat</h3><div class="ctrl"><label for="ownSel">Ilta ja kisa</label><select id="ownSel"></select></div></div>
+        <div class="grid2"><div class="stack"><b>Suosituimmat</b><div class="tw"><table id="ownTop"></table></div></div>
+          <div class="stack"><b>Vähän valitut onnistujat (omistus alle 5 %)</b><div class="tw"><table id="ownSleep"></table></div></div></div>
+        <div class="row" style="justify-content:space-between;align-items:flex-end"><h3>Pelaajien keskimääräinen omistus</h3><div class="ctrl"><label for="ownQ">Haku</label><input id="ownQ" type="search" placeholder="Nimi tai joukkue"></div></div>
+        <p class="muted" style="margin:0">Keskiarvo illoista, joina pelaaja oli kisan pelaajalistalla. Kisojen sarakkeet voivat sisältää eri iltoja (5,75 € listoja on vähemmän). xPTS ja pisteet samojen iltojen keskiarvoja. Järjestä klikkaamalla otsikkoa.</p>
+        <div class="tw" style="max-height:60vh"><table id="ownPlayers"></table></div>
+      </div>
+      <div class="panel stack" id="pricePanel" hidden><h3>Pisteiden ennustaminen: xPTS ja Pafin hinta</h3>
+        <p class="muted" style="margin:0" id="priceNote"></p><div class="tw"><table id="priceTbl"></table></div></div>
+      <div class="panel stack"><h3>Illoittain</h3><div class="tw"><table id="trackDaily"></table></div></div>
+      <p class="muted" style="margin:0" id="trackStamp"></p>
+    </div>
+  </section>
+
+  <section id="tab-data" class="stack" hidden>
+    <div><h2>Data ja malli</h2><p class="lede" id="dataStamp">Ei dataa.</p></div>
+    <div class="panel stack" id="cloudPanel" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h3>Pilviajo (GitHub Actions)</h3>
+        <div class="row"><span class="pill" id="cloudBadge">Ei yhdistetty</span><button class="btn small" type="button" id="cloudLogout" hidden>Kirjaudu ulos selaimesta</button></div>
+      </div>
+      <div id="cloudAuth" class="stack">
+        <p class="muted" style="margin:0">Tallenna GitHub-token kerran tähän selaimeen (läppäri, pöytäkone tai puhelin). Token pysyy vain oman selaimesi muistissa eikä näy muille sivun käyttäjille. Vaaditut fine-grained tokenin oikeudet repositoriolle: <span class="mono">Contents: Read &amp; write</span> ja <span class="mono">Actions: Read &amp; write</span>.</p>
+        <div class="ctrls">
+          <div class="ctrl"><label for="ghRepo">Repositorio</label><input id="ghRepo" type="text" placeholder="kayttaja/pistekone" style="width:220px"></div>
+          <div class="ctrl" style="flex:1 1 240px"><label for="ghToken">GitHub Token (github_pat_…)</label><input id="ghToken" type="password" placeholder="github_pat_..." style="width:100%" autocomplete="off"></div>
+          <button class="btn primary" type="button" id="ghSave">Tallenna selaimeen</button>
+        </div>
+      </div>
+      <div id="cloudControls" class="stack" hidden>
+        <div id="cloudStatus" class="notice" hidden></div>
+        <div class="stack">
+          <b>1. Päivitä Daily &amp; Vedonlyönti</b>
+          <p class="muted" style="margin:0">Illan ensimmäisellä Daily-ajolla valitse Pafista ladattu <span class="mono">players_daily.csv</span> ja tarkista budjetti. Myöhemmillä saman illan uusinta-ajoilla (tai pelkässä vedonlyöntiajossa) tiedostoa ei tarvitse valita uudelleen.</p>
+          <div class="ctrls">
+            <div class="ctrl"><label for="clCsv">Pafin pelaajalista (valinnainen uusinta-ajossa)</label><input id="clCsv" type="file" accept=".csv,text/csv"></div>
+            <div class="ctrl"><label for="clBudget">Budjetti</label><input id="clBudget" type="number" step="0.1" min="30" max="250" placeholder="116.5"></div>
+            <div class="ctrl"><label for="clMaxTeam">Max / joukkue</label><select id="clMaxTeam"><option value="">Aiempi / oletus</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="0">Ei rajaa</option></select></div>
+            <div class="ctrl"><label for="clDate">Pelipäivä (tyhjä = tänään)</label><input id="clDate" type="date" style="width:148px"></div>
+            <label class="row" style="gap:6px;padding-bottom:8px;cursor:pointer"><input id="clSix" type="checkbox"> <span>6 pelaajan erä (6p)</span></label>
+          </div>
+          <p class="muted" id="clCsvInfo" style="margin:0" hidden></p>
+          <div class="row">
+            <button class="btn primary" type="button" data-cloud="both">Aja Daily + Vedonlyönti</button>
+            <button class="btn" type="button" data-cloud="daily">Aja vain Daily</button>
+            <button class="btn" type="button" data-cloud="betting">Aja vain Vedonlyönti</button>
+            <button class="btn small" type="button" data-cloud="check">Tarkista viimeisin ajo</button>
+          </div>
+        </div>
+        <div class="stack cbox">
+          <b>2. Seuranta: tallenna 5,75 € palkkaraja &amp; omistuslista</b>
+          <div class="ctrls">
+            <div class="ctrl"><label for="clCutDate">Kisan pelipäivä</label><input id="clCutDate" type="date" style="width:148px"></div>
+            <div class="ctrl"><label for="clCutSlate">Erä</label><select id="clCutSlate"><option value="">Tavallinen</option><option value="ilta">Ilta</option><option value="yo">Yö</option></select></div>
+            <div class="ctrl" style="flex:1 1 220px"><label for="clCutTxt">5,75 € tulos (palkkaraja osallistujat voittaja)</label><input id="clCutTxt" type="text" placeholder="esim. 145,6 108 157,7" style="width:100%"></div>
+          </div>
+          <div class="ctrl">
+            <label for="clOwnTxt">Omistuslista Pafista (valinnainen: avaa päättynyt kisa Pafissa → Ctrl+A, Ctrl+C → liitä tähän)</label>
+            <textarea id="clOwnTxt" rows="3" placeholder="Liitä Pafin pelaajalistan teksti tähän…"></textarea>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <span class="muted" id="clOwnInfo">Päättyneiden öiden NHL-toteumat päivittyvät myös automaattisesti joka aamu.</span>
+            <button class="btn" type="button" data-cloud="tracking">Tallenna seurantaan &amp; päivitä</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel stack vw" hidden>
+        <h3>Illan luvut</h3>
+        <p style="margin:0">Luvut tulevat sivun ylläpitäjän mallista ja päivittyvät tälle sivulle automaattisesti. Kokoonpanon lukitukset, poistot ja omat kertoimesi tallentuvat vain omaan selaimeesi.</p>
+        <div><button class="btn small" type="button" id="adminToggle">Ylläpitäjän pilviajo</button></div>
+      </div>
+      <div class="panel stack own">
+        <h3>Päivitä illan data</h3>
+        <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+          <li>Aja koneellasi <span class="mono">.\run_dfs.bat budjetti</span>, lähellä lukitusta, kun aloittavat maalivahdit on vahvistettu.</li>
+          <li>Valitse alta kansiosta <span class="mono">output_daily</span> tiedostot <span class="mono">expected_points_per_game.csv</span> ja <span class="mono">expected_games.csv</span>, sekä seurantaa, kisakokoonpanoja ja omistusennustetta varten <span class="mono">seuranta.json</span>, <span class="mono">voitto.json</span> ja <span class="mono">omistusennuste.json</span>.</li>
+          <li>Sivu laskee kokoonpanot ja todennäköisyydet uudelleen ja tallentaa datan, jolloin se näkyy myös puhelimessa.</li>
+        </ol>
+        <input id="csvFiles" type="file" accept=".csv,text/csv,.json,application/json" multiple aria-label="Mallin tulostiedostot">
+        <p class="muted" style="margin:0" id="dataMsg"></p>
+      </div>
+      <div class="panel stack">
+        <h3>Miten luvut syntyvät</h3>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+          <li><b>Pelaajat:</b> laukaukset, laukausyritykset, syötöt ja blokit per 60 min kolmelta kaudelta (painot 1.5 / 0.6 / 0.3), kalibroitu oikealla datalla. Viimeistely omasta xG:stä laukausta kohden.</li>
+          <li><b>Rooli ja jääaika:</b> Daily Faceoffin ketju, pari ja ylivoimakenttä sekä pelaajan jääaikahistoria. Ketjukaverit vaikuttavat syöttöihin.</li>
+          <li><b>Ottelu:</b> joukkueiden xG-voima, vastustajan maalivahti, kotietu sekä Pinnaclen voitto- ja maalimäärälinjat.</li>
+          <li><b>Maalivahdit:</b> laukaukset vastaan, päästetyt, voitto, 35+ torjuntaa ja nollapeli ehdollisena aloitukselle; aloitustodennäköisyys Daily Faceoffin aloittajasivulta.</li>
+          <li><b>Kokoonpano:</b> tarkka haku käy läpi kaikki sääntöjen sallimat yhdistelmät (1 MV, 2–3 P ja 5–6 H, yhteensä 9, hyökkääjistä 2–3 KH ja 3–4 LH, budjetti, joukkueraja). Tulos on paras mahdollinen näillä xPTS-luvuilla.</li>
+          <li><b>Vedonlyönti:</b> 1+ pistettä ja maalit Poisson-jakaumalla, 2+ pistettä negatiivisella binomijakaumalla (r = 12) ja laukaukset r = 30. Kalibroitu pelikohtaisella seurantadatalla.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-label="Pelaajan tiedot"></aside>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script>
+(function(){
+"use strict";
+// ---------- tila ----------
+const RULES9={G:[1,1],D:[2,3],F:[5,6],C:[2,3],W:[3,4],N:9};
+let RULES=RULES9;
+// Pelipaikat mallin ajosta (rules.json tai 6 pelaajan dailyssa rules_6.json); puuttuessa 9 pelaajan säännöt
+function rulesFrom(ds){const s=ds&&ds.slots;if(!s)return RULES9;const r=k=>s[k]==null?null:(Array.isArray(s[k])?[+s[k][0],+s[k][1]]:[+s[k],+s[k]]);
+  const G=r("G")||[1,1],D=r("D"),C=r("C"),W=r("W");if(!D||!C||!W)return RULES9;
+  const F=r("F")||[C[0]+W[0],C[1]+W[1]],N=+(ds.size||(G[0]+D[0]+F[0]));return {G,D,F,C,W,N}}
+const rng=a=>a[0]===a[1]?String(a[0]):a[0]+"–"+a[1];
+const POSFI={G:"MV",D:"P",C:"KH",W:"LH"};
+const S={mode:"opt",win:null,ds:null,P:[],byId:{},games:[],locks:new Set(),excl:new Set(),sols:[],solIdx:0,odds:{},sortP:{k:"x",d:-1},sortB:{k:"mp",d:-1},sortG:{k:"x",d:-1},db:null,user:null,isOwner:false};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f1=v=>v==null||isNaN(v)?"–":(+v).toFixed(1).replace(".",","), f2=v=>v==null||isNaN(v)?"–":(+v).toFixed(2).replace(".",",");
+const pct=v=>v==null||isNaN(v)?"–":Math.round(v*100)+" %";
+const fair=p=>p>1e-9?(1/p).toFixed(2):"–";
+function store(k,v){try{localStorage.setItem("pk:"+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem("pk:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2600)}
+
+// ---------- CSV -> datasetti (sama muoto kuin tietokannassa) ----------
+function parseCSV(text){
+  text=text.replace(/^﻿/,"");
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch=='"'){if(text[i+1]=='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch=='"')q=true;else if(ch==','){row.push(cur);cur=""}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&text[i+1]=='\n')i++;row.push(cur);rows.push(row);row=[];cur=""}else cur+=ch}
+  if(cur.length||row.length){row.push(cur);rows.push(row)}
+  const h=rows.shift().map(s=>s.trim());
+  return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));
+}
+const num=v=>{if(v==null||v==="")return null;const x=+v;return isNaN(x)?null:x};
+const rnd=(v,n=3)=>v==null?null:Math.round(v*10**n)/10**n;
+const FIELDS=["id","fn","ln","club","pos","price","x","xi","av","opp","line","pair","pp","toiES","toiPP","mg","ma","ms","mb","mp","ps5","pb3","pp3","mateES","matePP","pw","sa","ga","sv","s35","so","c1","c2","c3","c4","c5","games","toiSH"];
+function buildDataset(pgRows,gmRows){
+  const POS={center:"C",winger:"W",defender:"D",goalkeeper:"G"};
+  const by=new Map();for(const r of pgRows){const k=r.PlayerID;if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
+  const players=[];
+  for(const [pid,g] of by){const a=g[0],P=POS[a.Position]||"W",G=P==="G";const sum=c=>g.reduce((s,r)=>s+(num(r[c])||0),0);
+    players.push([+pid,a.FName,a.Name,a.Club,P,rnd(num(a.Price),2),rnd(sum("e_pts")),rnd(sum(G?"e_pts_if_starts":"e_pts_if_plays")),rnd(num(G?a.p_start:a.avail)),
+      g.map(r=>r.opp_str||r.opp).join(" "),rnd(num(a.line),0),rnd(num(a.pair),0),rnd(num(a.pp),0),rnd(num(a.toi_ES),2),rnd(num(a.toi_PP_base),2),
+      rnd(num(a.mu_g)),rnd(num(a.mu_a)),rnd(num(a.mu_sog)),rnd(num(a.mu_blk)),rnd(num(a.mu_pts)),rnd(num(a.p_sog5)),rnd(num(a.p_blk3)),rnd(num(a.p_pts3)),
+      rnd(num(a.mate_ES)),rnd(num(a.mate_PP)),rnd(num(a.p_win)),rnd(num(a.mu_sa),2),rnd(num(a.mu_ga),2),rnd(num(a.mu_sv),2),rnd(num(a.p_saves35)),rnd(num(a.p_shutout)),
+      rnd(num(G?a.pts_win:a.pts_goals),2),rnd(num(G?a.pts_otl:a.pts_assists),2),rnd(num(G?a.pts_ga:a.pts_shots),2),rnd(num(G?a.pts_saves:a.pts_blocks),2),
+      rnd(G?num(a.pts_bonus):(num(a.pts_bonus)||0)+(num(a.pts_sh)||0)+(num(a.pts_so)||0),2),g.length,rnd(num(a.toi_SH_base),2)]);
+  }
+  const games=(gmRows||[]).map(x=>[x.date,x.home,x.away,rnd(num(x.lam_home)),rnd(num(x.lam_away)),rnd(num(x.lam_home_model)),rnd(num(x.lam_away_model)),rnd(num(x.p_home_win)),rnd(num(x.p_ot)),String(x.market).toLowerCase()==="true"?1:0,x.total_src]);
+  const dates=[...new Set(pgRows.map(r=>r.date))].sort();
+  const now=new Date();const pad=n=>String(n).padStart(2,"0");
+  return {v:1,date:dates[0],days:dates.length,updated:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`,
+    fields:FIELDS,players,gfields:["date","home","away","lh","la","lhm","lam","phw","pot","market","totsrc"],games};
+}
+
+// ---------- todennäköisyydet ----------
+function tailGE(k,mu,r){ // P(X>=k), negatiivinen binomi (r=Infinity -> Poisson)
+  if(!(mu>0))return 0;let p,s=0;
+  if(!isFinite(r)){p=Math.exp(-mu);for(let j=0;j<k;j++){s+=p;p=p*mu/(j+1)}}
+  else{const q=mu/(r+mu);p=Math.pow(r/(r+mu),r);for(let j=0;j<k;j++){s+=p;p=p*(j+r)/(j+1)*q}}
+  return Math.max(0,Math.min(1,1-s));
+}
+function scoreMatrix(lh,la){const n=13,a=[Math.exp(-lh)],b=[Math.exp(-la)];for(let k=1;k<n;k++){a.push(a[k-1]*lh/k);b.push(b[k-1]*la/k)}
+  const m=[];let s=0;for(let i=0;i<n;i++){m.push([]);for(let j=0;j<n;j++){let v=a[i]*b[j];if(i==j)v*=1.5;m[i].push(v);s+=v}}
+  for(const r of m)for(let j=0;j<n;j++)r[j]/=s;return m}
+function gameProbs(lh,la){const m=scoreMatrix(lh,la);let h=0,t=0;for(let i=0;i<13;i++)for(let j=0;j<13;j++){if(i>j)h+=m[i][j];else if(i==j)t+=m[i][j]}
+  const q=0.5+0.5*(lh/(lh+la)-0.5);return {home:h+t*q,away:1-h-t*q,ot:t}}
+function overP(lh,la,line){const m=scoreMatrix(lh,la);let o=0,u=0;for(let i=0;i<13;i++)for(let j=0;j<13;j++){const tot=i+j+(i==j?1:0);if(tot>line)o+=m[i][j];else if(tot<line)u+=m[i][j]}return o/(o+u)}
+const PROPS=[["pts1","Piste (yli 0.5)",p=>tailGE(1,p.mp,Infinity)],["pts2","2+ pistettä (yli 1.5)",p=>tailGE(2,p.mp,12)],["goal","Maali",p=>tailGE(1,p.mg,Infinity)],
+  ["sog3","3+ laukausta (yli 2.5)",p=>tailGE(3,p.ms,30)],["sog4","4+ laukausta (yli 3.5)",p=>tailGE(4,p.ms,30)]];
+
+// ---------- datasetin käyttöönotto ----------
+function useDataset(ds){
+  S.ds=ds;const F=ds.fields;
+  S.P=ds.players.map(r=>{const o={};F.forEach((k,i)=>o[k]=r[i]);o.name=(o.fn+" "+o.ln).trim();o.pp=o.pp||0;o.av=o.av??1;o.x=o.x||0;
+    o.ppx=o.price>0?o.x/o.price:0;if(o.pos!=="G"&&o.games===1)for(const [k,,f] of PROPS)o["p_"+k]=f(o);return o});
+  S.byId=Object.fromEntries(S.P.map(p=>[p.id,p]));
+  const OP=ds.own&&ds.own.date===ds.date&&ds.own.pred?ds.own.pred:null;S.ownPred=!!OP;
+  S.P.forEach(p=>{const v=OP&&OP[p.id];p.po=v?(v[1]??v[0]):undefined;p.po5=v?v[1]:undefined});
+  const W=ds.win;S.win=W&&W.date===ds.date&&W.win&&W.win.players.every(id=>S.byId[id])?W:null;
+  S.wlist=S.win?(W.lineups&&W.lineups.length?W.lineups:[Object.assign({key:"a1",label:"Voittokokoonpano",goal:"win",contest:W.contest,target:W.target},W.win)]).filter(L=>L.players.every(id=>S.byId[id])):[];
+  {const bl=S.wlist.filter(L=>String(L.key||"").startsWith("b"));if(bl.length)S.wlist=bl}   // vain 5,75 €:n kokoonpanot
+  const sm=load("mode","");S.mode=S.wlist.some(L=>L.key===sm)||(sm==="opt"&&load("modeFor","")===ds.updated)?sm:(S.wlist.length?S.wlist[0].key:"opt");
+  // uusi illan data: budjetti ja joukkueraja mallin ajosta (sen jälkeen omat muutokset pysyvät tähän dataan asti)
+  const bud=ds.budget??(ds.win&&ds.win.budget),mpt=ds.max_per_team!==undefined?ds.max_per_team:(ds.win?ds.win.max_per_team:undefined);
+  if(bud&&ds.updated!==load("rulesFor",null)){$("#budget").value=bud;const mt=String(mpt||0);
+    if([...$("#maxTeam").options].some(o=>o.value===mt))$("#maxTeam").value=mt;store("rulesFor",ds.updated)}
+  RULES=rulesFrom(ds);
+  S.games=(ds.games||[]).map(r=>{const o={};ds.gfields.forEach((k,i)=>o[k]=r[i]);return o});
+  const key="sel:"+ds.date;const sel=load(key,{l:[],e:[]});
+  S.locks=new Set(sel.l.filter(id=>S.byId[id]));S.excl=new Set(sel.e.filter(id=>S.byId[id]));
+  S.odds=load("odds:"+ds.date,{});
+  const teams=[...new Set(S.P.map(p=>p.club))].sort();
+  for(const id of ["#fTeam","#bTeam"]){const el=$(id);el.innerHTML='<option value="">Kaikki</option>'+teams.map(t=>`<option>${esc(t)}</option>`).join("")}
+  const d=new Date(ds.date+"T12:00:00");
+  $("#night").innerHTML=`<b>${d.getDate()}.${d.getMonth()+1}.</b><span>${S.games.length||"?"} ottelua, ${S.P.length} pelaajaa</span>`;
+  $("#dataStamp").textContent=`Ottelupäivä ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()} (NHL:n aika). Mallin ajo ladattu ${ds.updated.replace("T"," klo ").replace(/-(\d\d)-(\d\d)/,(m,a,b)=>"-"+a+"-"+b)}. ${S.P.length} pelaajaa, ${S.games.length} ottelua.`;
+  $("#noData").hidden=true;
+  try{const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date());const el=$("#staleNote");
+    if(ds.date<today){const [y,m,dd]=ds.date.split("-");el.textContent=`Luvut ovat ${+dd}.${+m}. otteluista. Tämän illan luvut eivät ole vielä tulleet.`;el.hidden=false}else el.hidden=true}catch(e){}
+  if(typeof prefillCloudDefaults==="function")prefillCloudDefaults();
+  solve();renderAll();
+}
+function saveSel(){if(S.ds)store("sel:"+S.ds.date,{l:[...S.locks],e:[...S.excl]})}
+
+// ---------- optimoija: tarkka haku ----------
+// MV x puolustajapari luetellaan (raja-arvon mukaan järjestyksessä); hyökkääjät haarautuvalla haulla, jonka ylärajana
+// on dynaamisen ohjelmoinnin taulukko (budjetti x KH x LH, joukkueraja höllennetty). Pitää K parasta erilaista kokoonpanoa.
+const CANON={MON:"MTL",VEG:"VGK",NJ:"NJD",SJ:"SJS",WAS:"WSH",NAS:"NSH",TB:"TBL",LA:"LAK",CLB:"CBJ",WIN:"WPG"};
+const canon=t=>{t=String(t||"").trim().toUpperCase();return CANON[t]||t};
+// Maalivahdin vastustaja (NHL-koodi) tai null, jos tuntematon / useita otteluita
+const oppOf=p=>{const o=String(p.opp||"").trim();if(!o||o.includes(",")||(p.games||1)>1)return null;const t=o.replace(/^(vs\.?|@)\s*/i,"");return t?canon(t):null};
+function optimize(budget,cap,K,grule){
+  const t0=performance.now();
+  const ok=p=>!S.excl.has(p.id)&&(S.locks.has(p.id)||(p.av>0&&p.x>0));
+  const pool=S.P.filter(ok);
+  const unit=10, B=Math.floor(budget*unit+1e-6);
+  const cost=p=>Math.round(p.price*unit);
+  const G=pool.filter(p=>p.pos==="G"),D=pool.filter(p=>p.pos==="D");
+  const F=pool.filter(p=>p.pos==="C"||p.pos==="W").sort((a,b)=>b.x-a.x);
+  const lockG=G.filter(p=>S.locks.has(p.id)),lockD=D.filter(p=>S.locks.has(p.id)),lockF=F.filter(p=>S.locks.has(p.id));
+  if(lockG.length>1||lockD.length>RULES.D[1]||lockF.length>RULES.F[1]||lockD.length+lockF.length>RULES.N-1)return {sols:[],err:"Liikaa lukittuja pelaajia samaan pelipaikkaan."};
+  const nC=RULES.C[1],nW=RULES.W[1],n=F.length,SZ=(B+1)*(nC+1)*(nW+1);
+  const idx=(b,c,w)=>(b*(nC+1)+c)*(nW+1)+w;
+  const NEG=-1e9;
+  // V[k][b,c,w]: paras arvo, kun hyökkääjistä k.. valitaan TÄSMÄLLEEN c KH:ta ja w LH:ta budjetilla b
+  // (joukkueraja höllennetty). Sama taulukko antaa tarkan ylärajan sekä 5 että 6 hyökkääjän kokoonpanoille.
+  const V=new Array(n+1);
+  V[n]=new Float32Array(SZ).fill(NEG);
+  for(let b=0;b<=B;b++)V[n][idx(b,0,0)]=0;
+  for(let k=n-1;k>=0;k--){const p=F[k],nx=V[k+1],cur=new Float32Array(SZ),pc=cost(p),isC=p.pos==="C",must=S.locks.has(p.id);
+    for(let b=0;b<=B;b++)for(let c=0;c<=nC;c++)for(let w=0;w<=nW;w++){const i=idx(b,c,w);let take=NEG;
+      if(pc<=b&&(isC?c>0:w>0)){const v=nx[idx(b-pc,isC?c-1:c,isC?w:w-1)];if(v>NEG/2)take=v+p.x}
+      cur[i]=must?take:Math.max(nx[i],take)}
+    V[k]=cur}
+  const opts=nf=>{const o=[];for(let c=RULES.C[0];c<=RULES.C[1];c++){const w=nf-c;if(w>=RULES.W[0]&&w<=RULES.W[1])o.push([c,w])}return o};
+  const cp=cap>0?cap:99;
+  // Varmasti turhat pois: jos vähintään k samaa pelipaikkaa pelaavaa on halvempia ja vähintään yhtä hyviä (joukkuerajan
+  // täyttämät joukkueet pois laskien), pelaaja voidaan aina vaihtaa johonkin niistä. k = pelipaikan pelaajia kokoonpanossa.
+  let full=cp<99?Math.floor((RULES.N-1)/cp):0;
+  function prune(list,k){const s=list.slice().sort((a,b)=>b.x-a.x||cost(a)-cost(b));
+    return s.filter((p,j)=>{if(S.locks.has(p.id))return true;const dom=s.slice(0,j).filter(q=>cost(q)<=cost(p)&&q.x>=p.x);if(dom.length<k)return true;
+      const tc={};dom.forEach(q=>tc[q.club]=(tc[q.club]||0)+1);const top=Object.values(tc).sort((a,b)=>b-a).slice(0,full).reduce((a,b)=>a+b,0);
+      return dom.length-top<k})}
+  // maalivahtisäännössä vastustaja voi sulkea vielä yhden joukkueen; maalivahteja ei silloin karsita
+  const full0=full;if(grule)full=full0+1;
+  const gList=lockG.length?lockG:(grule?G.slice():prune(G,1));
+  // MV x puolustajat (2 tai 3) -yhdistelmät; hyökkääjiä vastaavasti 6 tai 5
+  const dSets=[];
+  for(let nd=RULES.D[0];nd<=RULES.D[1];nd++){const nf=RULES.N-1-nd;if(nf<RULES.F[0]||nf>RULES.F[1]||lockF.length>nf||lockD.length>nd)continue;
+    const Dp=prune(D,nd);const rec=(start,acc)=>{if(acc.length===nd){if(lockD.every(l=>acc.includes(l)))dSets.push({ds:acc.slice(),nf});return}
+      for(let i=start;i<Dp.length;i++){acc.push(Dp[i]);rec(i+1,acc);acc.pop()}};rec(0,[])}
+  const combos=[];
+  for(const g of gList)for(const {ds,nf} of dSets){const pl=[g,...ds];const c=pl.reduce((s,p)=>s+cost(p),0);if(c>B)continue;
+    const bad=grule?oppOf(g):null;if(bad&&ds.some(p=>canon(p.club)===bad))continue;
+    if(bad&&lockF.some(p=>canon(p.club)===bad))continue;
+    const tc={};for(const p of pl)tc[p.club]=(tc[p.club]||0)+1;if(Math.max(...Object.values(tc))>cp)continue;
+    const v=pl.reduce((s,p)=>s+p.x,0),os=opts(nf).map(([oc,ow])=>({oc,ow,u:V[0][idx(B-c,oc,ow)]})).filter(o=>o.u>NEG/2).sort((a,b)=>b.u-a.u);
+    if(!os.length)continue;combos.push({ids:pl.map(p=>p.id),c,v,ub:v+os[0].u,tc,os,bad})}
+  combos.sort((x,y)=>y.ub-x.ub);
+  const best=[];let kth=-Infinity;const seen=new Set();
+  function add(val,ids){const key=ids.slice().sort((x,y)=>x-y).join(",");if(seen.has(key))return;seen.add(key);
+    best.push({val,ids});best.sort((x,y)=>y.val-x.val);if(best.length>K)best.pop();if(best.length===K)kth=best[K-1].val}
+  let nodes=0;const LIM=4e6;
+  const chosen=[];
+  // c, w = vielä valittavat KH ja LH
+  let bad=null;                                     // valitun maalivahdin vastustaja (maalivahtisääntö)
+  function dfs(k,b,c,w,acc,tc,base){
+    if(++nodes>LIM)return;
+    const ub=V[k][idx(b,c,w)];if(ub<NEG/2||acc+ub+1e-3<=kth)return;
+    if(k===n){add(acc,base.concat(chosen));return}
+    const p=F[k],pc=cost(p),isC=p.pos==="C";
+    if(pc<=b&&(isC?c>0:w>0)&&(tc[p.club]||0)<cp&&!(bad&&canon(p.club)===bad)){chosen.push(p.id);tc[p.club]=(tc[p.club]||0)+1;
+      dfs(k+1,b-pc,isC?c-1:c,isC?w:w-1,acc+p.x,tc,base);tc[p.club]--;chosen.pop()}
+    if(!S.locks.has(p.id)||(bad&&canon(p.club)===bad))dfs(k+1,b,c,w,acc,tc,base)}
+  for(const cb of combos){if(cb.ub+1e-3<=kth)break;if(nodes>LIM)break;
+    bad=cb.bad;for(const o of cb.os){if(cb.v+o.u+1e-3<=kth)break;dfs(0,B-cb.c,o.oc,o.ow,cb.v,{...cb.tc},cb.ids)}}
+  return {sols:best,exact:nodes<=LIM,ms:Math.round(performance.now()-t0),combos:combos.length}
+}
+function solve(){
+  if(!S.ds)return;
+  const budget=+$("#budget").value||0,capv=+$("#maxTeam").value,K=+$("#nAlt").value,gr=$("#gRule").checked;
+  store("ui",{budget,cap:capv,K,gr});
+  const r=optimize(budget,capv,K,gr);
+  S.sols=r.sols;S.solIdx=0;S.solveInfo=r;
+}
+
+// ---------- piirto: kokoonpano ----------
+const RINK=`<svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+<rect x="0" y="0" width="400" height="7" fill="var(--red)"/><path d="M155 0 A45 45 0 0 0 245 0" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<rect x="0" y="168" width="400" height="11" fill="var(--blue)" opacity=".85"/>
+<circle cx="92" cy="128" r="5" fill="var(--red)"/><circle cx="308" cy="128" r="5" fill="var(--red)"/>
+<circle cx="100" cy="330" r="50" fill="none" stroke="var(--red)" stroke-width="2" opacity=".55"/><circle cx="300" cy="330" r="50" fill="none" stroke="var(--red)" stroke-width="2" opacity=".55"/>
+<circle cx="100" cy="330" r="5" fill="var(--red)"/><circle cx="300" cy="330" r="5" fill="var(--red)"/>
+<line x1="14" y1="446" x2="386" y2="446" stroke="var(--red)" stroke-width="2"/>
+<path d="M164 446 A36 36 0 0 1 236 446 Z" fill="var(--crease)" stroke="var(--red)" stroke-width="1.5"/>
+<rect x="184" y="446" width="32" height="12" rx="2" fill="none" stroke="var(--red)" stroke-width="2"/></svg>`;
+function roleText(p){if(p.pos==="G")return p.av!=null?`aloittaa ${pct(p.av)}`:"";const a=[];
+  if(p.pos==="D"&&p.pair)a.push(p.pair+". pari");if(p.pos!=="D"&&p.line)a.push(p.line+". ketju");
+  if(p.pp)a.push(p.pp===3?"YV1+YV2":"YV"+p.pp);return a.join(", ")}
+function formation(ps){const C=ps.filter(p=>p.pos==="C").sort((a,b)=>b.x-a.x),W=ps.filter(p=>p.pos==="W").sort((a,b)=>b.x-a.x),rows=[];
+  while(C.length||W.length){const mid=C.shift()||W.shift();const l=W.shift()||C.shift(),r=W.shift()||C.shift();rows.push([l,mid,r].filter(Boolean))}
+  rows.push(ps.filter(p=>p.pos==="D"));rows.push(ps.filter(p=>p.pos==="G"));return rows}
+function tokenHTML(p,isNew,lab){const warn=p.pos!=="G"&&p.av<0.9?'<span class="flag">epävarma</span>':"";const lk=S.locks.has(p.id)?'<span class="lock">lukittu</span>':(isNew?`<span class="lock">${lab||"vaihto"}</span>`:"");
+  return `<button class="tok${p.pos==="G"?" g":""}${isNew?" new":""}" data-pid="${p.id}" aria-label="${esc(p.name)}, ${f1(p.x)} xPTS">${warn}${lk}
+  <div class="top"><span class="ps">${POSFI[p.pos]}</span><span>${esc(p.club)}</span></div><span class="nm">${esc(p.ln)}</span>
+  <span class="op">${esc(p.opp)}</span><span class="op">${esc(roleText(p))||"&nbsp;"}</span>
+  <div class="bt"><span class="xp">${f1(p.x)}</span><span class="pr">${f1(p.price)}</span></div></button>`}
+function renderLineup(){
+  const r=RULES,capv=+$("#maxTeam").value;
+  $("#luRules").textContent=`${rng(r.G)} MV · ${rng(r.D)} P · ${rng(r.F)} H (${rng(r.C)} KH, ${rng(r.W)} LH, yhteensä ${r.N})${capv?` · max ${capv}/joukkue`:""}${$("#gRule").checked?" · MV ei omia vastaan":""}`;
+  // lukitut
+  const lc=[...S.locks].map(id=>S.byId[id]).filter(Boolean),ex=[...S.excl].map(id=>S.byId[id]).filter(Boolean);
+  $("#lockChips").innerHTML=(lc.length||ex.length)?lc.map(p=>`<span class="pill acc">Lukittu: ${esc(p.name)} <button class="btn small" data-unlock="${p.id}" aria-label="Poista lukitus">×</button></span>`).join("")+ex.map(p=>`<span class="pill bad">Pois: ${esc(p.name)} <button class="btn small" data-unexcl="${p.id}" aria-label="Palauta">×</button></span>`).join("")+' <button class="btn small" data-act="clearsel">Tyhjennä</button>':'<span class="muted">Ei yhtään. Lukitse tai poista pelaajia Pelaajat-välilehdellä.</span>';
+  renderHero();$("#ctrlBox").hidden=!!curWin();
+  if(!S.ds){$("#rink").innerHTML='<div class="panel empty">Kokoonpano näkyy, kun illan data on ladattu.</div>';$("#sum").innerHTML="";$("#teamsBox").hidden=true;$("#alts").innerHTML="";$("#solveNote").textContent="";return}
+  $("#modeBox").hidden=true;
+  if(curWin()){renderWin();return}
+  const info=S.solveInfo||{};
+  if(!S.sols.length){$("#rink").innerHTML=`<div class="panel empty">${esc(info.err||"Sääntöjen mukaista kokoonpanoa ei löytynyt. Tarkista budjetti, joukkueraja ja lukitukset.")}</div>`;$("#sum").innerHTML="";$("#teamsBox").hidden=true;$("#alts").innerHTML="";$("#solveNote").textContent="";return}
+  const best=S.sols[0],sol=S.sols[S.solIdx]||best,ids=new Set(sol.ids),bestIds=new Set(best.ids);
+  const ps=sol.ids.map(id=>S.byId[id]);
+  $("#luTitle").textContent=(S.wlist.length?"Oma kokoonpano":"Paras kokoonpano")+(S.solIdx===0?"":`: vaihtoehto ${S.solIdx+1}`);
+  const rows=formation(ps);
+  $("#rink").innerHTML=`<div class="rink" style="--rows:${rows.length}">${RINK}${rows.map(rw=>`<div class="rrow">${rw.map(p=>tokenHTML(p,S.solIdx>0&&!bestIds.has(p.id))).join("")}</div>`).join("")}</div>`;
+  const price=ps.reduce((s,p)=>s+p.price,0),budget=+$("#budget").value;
+  $("#sum").innerHTML=`<div class="stat"><div class="k">xPTS</div><div class="v">${f1(sol.val)}</div></div>
+    <div class="stat"><div class="k">Hinta</div><div class="v">${f1(price)}</div></div>
+    <div class="stat"><div class="k">Jäljellä</div><div class="v">${f1(budget-price)}</div></div>
+    ${S.ownPred?`<div class="stat"><div class="k">Omistus* yhteensä</div><div class="v">${Math.round(ps.reduce((s,p)=>s+(p.po||0),0))} %</div></div>`:`<div class="stat"><div class="k">xPTS / hinta</div><div class="v">${f2(sol.val/price)}</div></div>`}`;
+  const tc={};ps.forEach(p=>tc[p.club]=(tc[p.club]||0)+1);
+  const unsure=ps.filter(p=>p.av<0.9);
+  $("#teamsBox").hidden=false;
+  $("#teamsBox").innerHTML=`<div class="row" style="justify-content:space-between"><h3>Joukkueet</h3><span class="muted">${Object.keys(tc).length} joukkuetta</span></div>
+   <div class="chips">${Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span class="pill${n>=(capv||99)?" warn":""}">${esc(t)} ${n}</span>`).join("")}</div>
+   <div class="meter" aria-label="Budjetista käytetty"><i style="width:${Math.min(100,price/budget*100).toFixed(1)}%"></i></div>
+   ${unsure.length?`<p class="muted" style="margin:0">Epävarmoja: ${unsure.map(p=>esc(p.name)+" ("+pct(p.av)+")").join(", ")}. Aja malli uudelleen lähempänä lukitusta.</p>`:""}`;
+  $("#alts").innerHTML=S.sols.length>1?S.sols.map((s,i)=>{const outs=best.ids.filter(id=>!s.ids.includes(id)).map(id=>S.byId[id]),ins=s.ids.filter(id=>!bestIds.has(id)).map(id=>S.byId[id]);
+    return `<button class="alt" data-sol="${i}" aria-pressed="${i===S.solIdx}"><div class="mv">${i===0?'<b>Paras kokoonpano</b>':`${outs.map(p=>`<span class="out">${esc(p.name)}</span>`).join(", ")} → ${ins.map(p=>`<span class="in">${esc(p.name)}</span>`).join(", ")}`}</div>
+      <div class="gain">${f1(s.val)}<small>${i===0?"xPTS":(s.val-best.val).toFixed(1)+" parhaaseen"}</small></div></button>`}).join(""):"";
+  $("#solveNote").textContent=info.exact?`Tarkka haku: ${info.combos.toLocaleString("fi")} maalivahti- ja puolustajayhdistelmää, kaikki sääntöjen sallimat hyökkääjävalinnat. Parempaa kokoonpanoa näillä luvuilla ei ole. (${info.ms} ms)`:"Haku keskeytettiin aikarajaan: tulos on hyvä mutta ei taatusti paras.";
+}
+
+// ---------- omistusprosentit (seuranta) ----------
+function renderOwn(t){const rows=(t.ownership||[]).slice().reverse();$("#ownPanel").hidden=!rows.length;if(!rows.length)return;
+  const lab=r=>`${r.date}${r.slate?" "+(r.slate==="yo"?"yö":r.slate):""} · ${String(r.contest.toFixed(2)).replace(".",",")} €`;
+  const cell=x=>x?`${f1(x.res)} <span class="muted">(${Math.round(x.own)} %)</span>`:"–";
+  $("#trackOwn").innerHTML=`<thead><tr><th class="l">Ilta ja kisa</th><th>Joukkueita</th><th>Kenttä: ennuste</th><th>Kenttä: toteuma</th><th>Paras odotus (omistus)</th><th>Kisan oma kokoonpano (omistus)</th><th>Palkkaraja / voittaja</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l">${esc(lab(r))}</td><td class="num">${r.entries??"–"}</td><td class="num">${f1(r.field_exp)}</td><td class="num">${f1(r.field)}</td><td class="num">${cell(r.opt)}</td><td class="num">${cell(r.win)}</td><td class="num">${r.cutline!=null?f1(r.cutline):"–"} / ${r.winner!=null?f1(r.winner):"–"}</td></tr>`).join("")}</tbody>`;
+  const sel=$("#ownSel"),cur=sel.value;sel.innerHTML=rows.map((r,i)=>`<option value="${i}">${esc(lab(r))}</option>`).join("");if(cur&&+cur<rows.length)sel.value=cur;
+  const show=()=>{const r=rows[+sel.value||0];const tb=L=>`<thead><tr><th class="l">Pelaaja</th><th>Omistus</th><th>xPTS</th><th>Pisteet</th></tr></thead><tbody>${(L||[]).map(x=>`<tr><td class="l">${esc(x.name)}</td><td class="num">${f1(x.own)} %</td><td class="num">${f1(x.xp)}</td><td class="num">${f1(x.res)}</td></tr>`).join("")}</tbody>`;
+    $("#ownTop").innerHTML=tb(r.top);$("#ownSleep").innerHTML=tb(r.sleepers)};
+  sel.onchange=show;show();renderOwnPlayers();renderOwnPred(t)}
+const f3=v=>v==null||isNaN(v)?"–":Number(v).toFixed(3);
+function renderPrice(t){const c=t&&t.price_check,box=$("#pricePanel");if(!c||!(c.nights||[]).length){box.hidden=true;return}box.hidden=false;
+  const p=c.pooled,best=p.r2_xp>p.r2_x+0.01?"Yhdistelmä ennustaa toistaiseksi parhaiten.":p.r2_x>=p.r2_p?"xPTS ennustaa toistaiseksi vähintään yhtä hyvin kuin hinta.":"Hinta ennustaa toistaiseksi hieman paremmin kuin xPTS.";
+  $("#priceNote").textContent=`Seurantaa varten, ei vaikuta malliin. Pafin toteutuneet pisteet (omistuslistojen tulos) ja kolme ennustetta: mallin xPTS, Pafin hinta ja niiden yhdistelmä. Selitysaste = kuinka suuren osan pisteiden vaihtelusta ennuste selittää illan sisällä, kun ilta ennustetaan muiden iltojen datalla (yksittäisen pelaajan illan pisteet ovat hyvin satunnaisia, joten luvut ovat pieniä). Yhteensä ${c.n} pelaajailtaa: xPTS ${f3(p.r2_x)}, hinta ${f3(p.r2_p)}, yhdessä ${f3(p.r2_xp)}. ${best} Mallin xPTS selittää pisteitä Pafin hintaa paremmin eikä hinnan sekoittaminen tuo merkittävää lisähyötyä.`;
+  const rows=c.nights.slice().reverse();
+  $("#priceTbl").innerHTML=`<thead><tr><th class="l">Ilta</th><th>Pelaajia</th><th>xPTS</th><th>Hinta</th><th>Yhdessä</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l">${esc(r.date)}${r.slate?" "+(r.slate==="yo"?"yö":esc(r.slate)):""}</td><td class="num">${r.n}</td><td class="num">${f3(r.r2_x)}</td><td class="num">${f3(r.r2_p)}</td><td class="num">${f3(r.r2_xp)}</td></tr>`).join("")}<tr><td class="l"><b>Yhteensä</b></td><td class="num">${c.n}</td><td class="num"><b>${f3(p.r2_x)}</b></td><td class="num"><b>${f3(p.r2_p)}</b></td><td class="num"><b>${f3(p.r2_xp)}</b></td></tr></tbody>`}
+function renderOwnPred(t){const o=t.own_pred,box=$("#ownPredBox");if(!o||(!o.backtest&&!(o.nights||[]).length)){box.hidden=true;return}box.hidden=false;
+  const b=o.backtest;
+  $("#ownPredNote").textContent=`Omistus* = mallin ennuste ennen kisaa (hinta, xPTS ja niiden järjestys illan pelaajista). Voittokokoonpano hyödyntää ennustetta suosiakseen tasavahvoista pinoista vähemmän omistettuja. Korrelaatio: 1 = täydellinen. Suosikkien virhe = keskimääräinen ero prosenttiyksikköinä pelaajilla, joiden omistus oli vähintään 10 %. Top 5 = illan viidestä suosituimmasta ennusteen kymmenen kärjessä.${b?` Takautuva testi ${o.backtest_n} kisasta (ilta ennustettu muiden iltojen datalla): korrelaatio ${f2(b.corr)}, suosikkien virhe ${f1(b.mae_fav)} %-yks., top 5 ${pct(b.top5)}.`:""}`;
+  const rows=(o.nights||[]).slice().reverse();
+  $("#ownPred").innerHTML=rows.length?`<thead><tr><th class="l">Ilta ja kisa</th><th>Korrelaatio</th><th>Suosikkien virhe</th><th>Top 5</th><th>Pelaajia</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l">${esc(r.date)}${r.slate?" "+(r.slate==="yo"?"yö":esc(r.slate)):""} · ${String(Number(r.contest).toFixed(2)).replace(".",",")} €</td><td class="num">${f2(r.corr)}</td><td class="num">${r.mae_fav!=null?f1(r.mae_fav)+" %-yks.":"–"}</td><td class="num">${pct(r.top5)}</td><td class="num">${r.n}</td></tr>`).join("")}</tbody>`
+    :'<tbody><tr><td class="muted">Ennusteita verrataan toteutuneeseen, kun ennustetun illan omistuslista on tallennettu.</td></tr></tbody>'}
+function renderOwnPlayers(){const t=S.track;const all=(t&&t.own_players)||[];const q=($("#ownQ").value||"").toLowerCase();
+  const sk=S.sortO||(S.sortO={k:"own_a",d:-1});
+  let rows=all.filter(r=>!q||r.name.toLowerCase().includes(q)||String(r.team).toLowerCase().includes(q));
+  rows=rows.slice().sort((a,b)=>{const x=a[sk.k],y=b[sk.k];if(typeof x==="string"||typeof y==="string")return String(x??"").localeCompare(String(y??""))*sk.d;return((x??-1e9)-(y??-1e9))*sk.d});
+  const P={goalkeeper:"MV",defender:"P",center:"KH",winger:"LH"};
+  const cols=[["name","Pelaaja","l"],["team","Jouk.","l"],["pos","Pp","l"],["price","Hinta"],["nights","Iltoja"],["own_a","0,23 € omistus"],["own_b","5,75 € omistus"],["xp","xPTS"],["res","Pisteet"]];
+  $("#ownPlayers").innerHTML="<thead><tr>"+cols.map(([k,l,c])=>`<th class="${c||""}" data-osort="${k}" aria-sort="${sk.k===k?(sk.d>0?"ascending":"descending"):"none"}">${l}${sk.k===k?(sk.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead><tbody>"+
+    rows.slice(0,150).map(r=>`<tr><td class="l">${esc(r.name)}</td><td class="l">${esc(r.team)}</td><td class="l"><span class="ps2">${P[r.pos]||""}</span></td><td class="num">${f1(r.price)}</td><td class="num">${r.nights}</td>
+      <td class="num">${r.own_a!=null?f1(r.own_a)+" %"+(r.n_a>1?` <span class="muted">(${r.n_a})</span>`:""):"–"}</td><td class="num">${r.own_b!=null?f1(r.own_b)+" %"+(r.n_b>1?` <span class="muted">(${r.n_b})</span>`:""):"–"}</td>
+      <td class="num">${f1(r.xp)}</td><td class="num">${f1(r.res)}</td></tr>`).join("")+"</tbody>"}
+$("#ownQ").addEventListener("input",renderOwnPlayers);
+document.addEventListener("click",e=>{const h=e.target.closest("[data-osort]");if(!h)return;const k=h.dataset.osort,sk=S.sortO||(S.sortO={k:"own_a",d:-1});
+  if(sk.k===k)sk.d*=-1;else{sk.k=k;sk.d=["name","team","pos"].includes(k)?1:-1}renderOwnPlayers()});
+
+// ---------- voittokokoonpano (lasketaan koneella simuloimalla, win.py) ----------
+function curWin(){return S.mode!=="opt"&&S.wlist?S.wlist.find(L=>L.key===S.mode)||null:null}
+function curIds(){const L=curWin();return L?L.players:(S.sols[S.solIdx]||{ids:[]}).ids}
+const pc1=v=>v==null||isNaN(v)?"–":(v*100).toFixed(1).replace(".",",")+" %";
+// ---------- illan kolme 5,75 €:n kokoonpanoa (win.py: paras odotus, palkat, voitto) ----------
+function roleOf(L){const lab=String(L.label||"").toLowerCase(),n=(lab.match(/(palkat|voitto)\s*(\d)/)||[])[2]||"";
+  if(lab.includes("paras odotus"))return {name:"Paras odotus",goal:"cash",note:"Mallin suurin odotettu pistemäärä"};
+  if(L.goal==="win"||lab.includes("voitto"))return {name:"Voitto"+(n?" "+n:""),goal:"win",note:"Tähtää kisan voittajan tasolle"};
+  return {name:"Palkat"+(n?" "+n:""),goal:"cash",note:"Ylittää palkkarajan useimmin"}}
+const POSORD={G:0,D:1,C:2,W:3};
+const pc0=v=>v==null||isNaN(v)?"–":(v*100<10?(v*100).toFixed(1).replace(".",","):Math.round(v*100))+" %";
+const fiNum=v=>f1(v);
+function luPlayers(L){return L.players.map(id=>S.byId[id]).filter(Boolean).sort((a,b)=>POSORD[a.pos]-POSORD[b.pos]||b.x-a.x)}
+function nightLabel(){const W=S.win,d=new Date((S.ds.date||"")+"T12:00:00");if(isNaN(d))return "";
+  const wd=["Sunnuntai","Maanantai","Tiistai","Keskiviikko","Torstai","Perjantai","Lauantai"][d.getDay()];
+  const sl={ilta:"iltakierros",yo:"yökierros"}[W&&W.slate]||"";
+  return `${wd} ${d.getDate()}.${d.getMonth()+1}.${sl?" – "+sl:""}`}
+function renderHero(){const box=$("#hero");
+  if(!S.ds||!S.wlist.length||!S.win){box.hidden=true;box.innerHTML="";return}
+  const W=S.win,optIds=new Set((W.opt||{players:[]}).players),nPl=S.wlist[0].players.length;
+  const cols=S.wlist.map(L=>{const r=roleOf(L),ps=luPlayers(L),price=ps.reduce((s,p)=>s+p.price,0),on=L.key===S.mode;
+    const pc=L.p_cash_b,pw=L.p_win_b!=null?L.p_win_b:L.p_win;
+    const prow=(lab,v,act)=>`<div class="pr-row${act?" on":""}"><span>${lab}</span><b>${pc0(v)}</b><div class="meter"><i style="width:${Math.min(100,(v||0)*100).toFixed(1)}%"></i></div></div>`;
+    return `<article class="lu" data-mode="${esc(L.key)}" data-jump="1" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(r.name)}: odotus ${fiNum(L.mean)} pistettä">
+      <div class="lu-top"><h2>${esc(r.name)}</h2><span class="goal">${esc(r.note)}</span></div>
+      <div class="lu-big"><div class="pts">${fiNum(L.mean)}<small>odotetut pisteet</small></div>
+        <div class="probs">${prow("Palkoille",pc,r.goal==="cash")}${prow("Voittajan tasolle",pw,r.goal==="win")}</div></div>
+      <ol class="plist">${ps.map(p=>`<li class="${optIds.size&&!optIds.has(p.id)?"diff":""}"><span class="ps">${POSFI[p.pos]}</span><span class="nm">${esc(p.name)}<em>${esc(p.club)}</em></span><span class="xp">${fiNum(p.x)}</span><span class="pr">${fiNum(p.price)}</span></li>`).join("")}</ol>
+      <div class="lu-foot"><span>Hinta <b>${fiNum(price)}</b> / ${fiNum(W.budget)}</span><button class="btn small" data-copy="${esc(L.key)}">Kopioi nimet</button></div>
+    </article>`}).join("");
+  const lv=[W.cash_b!=null?`<div class="lvl"><b>${Math.round(W.cash_b)}</b><span>palkkaraja noin</span></div>`:"",W.win_b!=null?`<div class="lvl"><b>${Math.round(W.win_b)}</b><span>voittaja noin</span></div>`:""].join("");
+  const any=W.p_any_cash_b!=null?`<span><b>${pc0(W.p_any_cash_b)}</b>vähintään yksi palkoille</span>`:"";
+  const anyW=W.p_any_win_b!=null?`<span><b>${pc0(W.p_any_win_b)}</b>vähintään yksi voittajan tasolle</span>`:"";
+  box.innerHTML=`<div class="hero-head"><div><h1>Illan kokoonpanot</h1><p>${esc(nightLabel())}. Kolme kokoonpanoa 5,75 €:n kisaan, ${nPl} pelaajaa, budjetti ${fiNum(W.budget)}${W.max_per_team?`, enintään ${W.max_per_team} samasta joukkueesta`:""}. Sininen piste merkitsee pelaajaa, joka ei ole parhaassa odotuksessa.</p></div><div class="levels">${lv}</div></div>
+    <div class="trio">${cols}</div>
+    <div class="together">${any}${anyW}<span class="sp"><button class="custom-btn" data-mode="opt" data-jump="1" aria-pressed="${S.mode==="opt"}">Tee oma kokoonpano lukituksilla</button></span></div>`;
+  box.hidden=false}
+function copyNames(key){const L=S.wlist.find(x=>x.key===key);if(!L)return;const txt=luPlayers(L).map(p=>p.name).join("\n");
+  const ok=()=>toast(`${roleOf(L).name}: nimet kopioitu`),fail=()=>toast("Kopiointi ei onnistunut tässä selaimessa");
+  try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(e){fail()}}
+function renderWin(){const W=S.win,w=curWin(),o=W.opt,optIds=new Set(o.players),r=roleOf(w);
+  const ps=w.players.map(id=>S.byId[id]);
+  $("#luTitle").textContent=`Kentällä: ${r.name}`;
+  const rows=formation(ps);
+  $("#rink").innerHTML=`<div class="rink" style="--rows:${rows.length}">${RINK}${rows.map(rw=>`<div class="rrow">${rw.map(p=>tokenHTML(p,!optIds.has(p.id),"ero")).join("")}</div>`).join("")}</div>`;
+  const price=ps.reduce((s,p)=>s+p.price,0),pw=w.p_win_b!=null?w.p_win_b:w.p_win;
+  $("#sum").innerHTML=`<div class="stat"><div class="k">Odotus</div><div class="v">${fiNum(w.mean)}</div></div>
+    <div class="stat"><div class="k">Palkkarajalle</div><div class="v">${pc1(w.p_cash_b)}</div></div>
+    <div class="stat"><div class="k">Voittajan tasolle</div><div class="v">${pc1(pw)}</div></div>
+    ${S.ownPred?`<div class="stat"><div class="k">Omistus* yhteensä</div><div class="v">${Math.round(ps.reduce((s,p)=>s+(p.po5??p.po??0),0))} %</div></div>`:`<div class="stat"><div class="k">Hinta</div><div class="v">${fiNum(price)}</div></div>`}`;
+  const upd=W.updated?W.updated.replace("T"," klo "):"";
+  $("#teamsBox").hidden=true;$("#teamsBox").innerHTML="";
+  $("#alts").innerHTML="";
+  const how=r.goal==="win"?"voittokokoonpano nostaa eniten todennäköisyyttä, että vähintään yksi kolmesta yltää voittajan tasolle"
+    :r.name==="Paras odotus"?"paras odotus on kokoonpano, jolla on suurin odotettu pistemäärä"
+    :"palkkakokoonpano ylittää palkkarajan mahdollisimman usein, ja siinä on eri maalivahti ja enintään kuusi samaa pelaajaa kuin parhaassa odotuksessa";
+  $("#solveNote").textContent=`Laskettu mallin ajossa ${upd} budjetilla ${W.budget}${W.max_per_team?`, enintään ${W.max_per_team} samasta joukkueesta`:""}: ilta simuloitu 10 000 kertaa, ja ${how}. Palkkaraja noin ${Math.round(W.cash_b)}${W.win_b!=null?` ja voittaja noin ${Math.round(W.win_b)}`:""} pistettä.${W.basis==="katto"?" Tasot on arvioitu kaikista kirjatuista illoista.":""} Oman kokoonpanon budjetti, lukitukset ja poistot eivät muuta näitä kolmea.`;
+}
+
+// ---------- piirto: taulukot ----------
+function sortRows(rows,s){return rows.sort((a,b)=>{const x=a[s.k],y=b[s.k];if(typeof x==="string"||typeof y==="string")return String(x??"").localeCompare(String(y??""))*s.d;return((x??-1e9)-(y??-1e9))*s.d})}
+function th(cols,s,tid){return "<thead><tr>"+cols.map(([k,l,c])=>`<th class="${c||""}" data-sort="${k}" data-t="${tid}" aria-sort="${s.k===k?(s.d>0?"ascending":"descending"):"none"}">${l}${s.k===k?(s.d>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>"}
+function renderPlayers(){
+  if(!S.ds){$("#ptable").innerHTML='<tbody><tr><td class="empty">Ei dataa.</td></tr></tbody>';return}
+  const fp=$("#fPos").value,ft=$("#fTeam").value,fm=+$("#fPrice").value||99,q=$("#fSearch").value.toLowerCase(),fa=$("#fAvail").value;
+  const inSol=new Set(curIds());
+  let rows=S.P.filter(p=>p.pos!=="G"&&(!fp||p.pos===fp)&&(!ft||p.club===ft)&&p.price<=fm&&(!q||p.name.toLowerCase().includes(q))&&(fa==="all"||p.av>0.05));
+  rows=sortRows(rows,S.sortP);const mx=Math.max(...rows.map(p=>p.x),1);
+  const cols=[["pos","Pp","l"],["name","Pelaaja","l"],["club","Jouk.","l"],["opp","Ottelu","l"],["role","Rooli","l"],["price","Hinta"],["x","xPTS"],["ppx","xPTS/hinta"],["toi","Jääaika"],["ms","Laukaukset"],["mp","Pisteet"],["av","Pelaa"],...(S.ownPred?[["po","Omistus*"]]:[]),["act","","l"]];
+  rows.forEach(p=>{p.role=roleText(p);p.toi=(p.toiES||0)+(p.toiPP||0)+(p.toiSH||0)});
+  $("#ptable").innerHTML=th(cols,S.sortP,"P")+"<tbody>"+rows.slice(0,400).map(p=>`<tr class="${inSol.has(p.id)?"sel":""}">
+    <td class="l"><span class="ps2">${POSFI[p.pos]}</span></td><td class="l"><button class="btn small" style="border:0;padding:0;background:none;font-weight:600" data-detail="${p.id}">${esc(p.name)}</button></td>
+    <td class="l">${esc(p.club)}</td><td class="l">${esc(p.opp)}</td><td class="l">${esc(p.role)}</td><td class="num">${f1(p.price)}</td>
+    <td class="x" style="--w:${(p.x/mx*100).toFixed(0)}%">${f1(p.x)}</td><td class="num">${f2(p.ppx)}</td><td class="num">${f1(p.toi)}</td><td class="num">${f1(p.ms)}</td><td class="num">${f2(p.mp)}</td>
+    <td>${p.av<0.9?`<span class="pill warn">${pct(p.av)}</span>`:pct(p.av)}</td>${S.ownPred?`<td class="num">${p.po!=null?f1(p.po)+" %":"–"}</td>`:""}
+    <td class="l"><button class="btn small" data-lock="${p.id}" aria-pressed="${S.locks.has(p.id)}">Lukitse</button> <button class="btn small" data-excl="${p.id}" aria-pressed="${S.excl.has(p.id)}">Pois</button></td></tr>`).join("")+"</tbody>";
+}
+function renderGoalies(){
+  if(!S.ds){$("#gtable").innerHTML="";return}
+  const inSol=new Set(curIds());
+  let rows=sortRows(S.P.filter(p=>p.pos==="G"&&p.av>0.02),S.sortG);const mx=Math.max(...rows.map(p=>p.x),1);
+  const cols=[["name","Maalivahti","l"],["club","Jouk.","l"],["opp","Ottelu","l"],["price","Hinta"],["av","Aloittaa"],["xi","Jos aloittaa"],["x","xPTS"],["pw","Voitto"],["sa","Laukauksia"],["ga","Päästetyt"],["s35","35+ torj."],["so","Nollapeli"],...(S.ownPred?[["po","Omistus*"]]:[]),["act","","l"]];
+  $("#gtable").innerHTML=th(cols,S.sortG,"G")+"<tbody>"+rows.map(p=>`<tr class="${inSol.has(p.id)?"sel":""}"><td class="l"><button class="btn small" style="border:0;padding:0;background:none;font-weight:600" data-detail="${p.id}">${esc(p.name)}</button></td><td class="l">${esc(p.club)}</td><td class="l">${esc(p.opp)}</td>
+    <td class="num">${f1(p.price)}</td><td>${p.av>=0.9?`<span class="pill good">${pct(p.av)}</span>`:p.av<0.5?`<span class="pill">${pct(p.av)}</span>`:`<span class="pill warn">${pct(p.av)}</span>`}</td>
+    <td class="num">${f1(p.xi)}</td><td class="x" style="--w:${(p.x/mx*100).toFixed(0)}%">${f1(p.x)}</td><td class="num">${pct(p.pw)}</td><td class="num">${f1(p.sa)}</td><td class="num">${f2(p.ga)}</td><td class="num">${pct(p.s35)}</td><td class="num">${pct(p.so)}</td>${S.ownPred?`<td class="num">${p.po!=null?f1(p.po)+" %":"–"}</td>`:""}
+    <td class="l"><button class="btn small" data-lock="${p.id}" aria-pressed="${S.locks.has(p.id)}">Lukitse</button> <button class="btn small" data-excl="${p.id}" aria-pressed="${S.excl.has(p.id)}">Pois</button></td></tr>`).join("")+"</tbody>";
+}
+function renderGames(){
+  if(!S.ds||!S.games.length){$("#gamesGrid").innerHTML='<div class="panel empty">Otteluita ei ole ladattu. Lataa myös expected_games.csv.</div>';return}
+  $("#gamesGrid").innerHTML=S.games.map(g=>{const pm=gameProbs(g.lhm,g.lam),pk=g.market?gameProbs(g.lh,g.la):null;const u=pk||pm,lh=g.market?g.lh:g.lhm,la=g.market?g.la:g.lam;
+    return `<article class="game"><div class="vs"><span><b>${esc(g.home)}</b> <span class="muted">koti</span></span><span><span class="muted">vieras</span> <b>${esc(g.away)}</b></span></div>
+    <div class="vs"><span class="score">${f2(lh)}</span><span class="muted">${g.market?"markkina":"malli"}</span><span class="score">${f2(la)}</span></div>
+    <div class="split" aria-label="Voittotodennäköisyys"><i style="width:${(u.home*100).toFixed(1)}%;background:var(--accent)"></i><i style="width:${(u.away*100).toFixed(1)}%;background:var(--muted)"></i></div>
+    <dl class="kv"><dt>Voitto K / V</dt><dd>${pct(u.home)} / ${pct(u.away)}</dd><dt>Jatkoaika</dt><dd>${pct(u.ot)}</dd>
+    <dt>Yli 5.5 / 6.5</dt><dd>${pct(overP(lh,la,5.5))} / ${pct(overP(lh,la,6.5))}</dd>
+    <dt>Malli ilman kertoimia</dt><dd>${f2(g.lhm)}–${f2(g.lam)}, koti ${pct(pm.home)}</dd></dl></article>`}).join("");
+}
+function pafOdds(key){const B=S.bets&&S.ds&&S.bets.date===S.ds.date?S.bets:null;const v=B&&B.paf[key];return v?{o:v[0],ov:v[1]}:null}
+function oddsCell(key,p){const pf=pafOdds(key),o=S.odds[key]||(pf&&pf.o);const e=o?p*o-1:null,own=!!S.odds[key];
+  return `<td class="cell${o?" has":""}" data-odds="${esc(key)}" data-p="${p}" tabindex="0" title="${own?"Oma kerroin":pf?"Pafin kerroin":"Syötä kerroin"}"><span class="pc">${pct(p)}</span><span class="oc">${fair(p)}${o?` · ${o.toFixed(2)}${own?"":" P"} <span class="edge ${e>0?"pos":"neg"}">${(e*100>0?"+":"")+(e*100).toFixed(0)}%</span>`:""}</span></td>`}
+function mapPlayers(F,rows){return rows.map(r=>{const o={};F.forEach((k,i)=>o[k]=r[i]);o.name=(o.fn+" "+o.ln).trim();o.pp=o.pp||0;o.av=o.av??1;o.x=o.x||0;
+    o.ppx=o.price>0?o.x/o.price:0;if(o.pos!=="G"&&o.games===1)for(const [k,,f] of PROPS)o["p_"+k]=f(o);return o})}
+function useBets(b){if(!b||!b.players||!b.fields)return;if(S.bets&&S.bets.updated===b.updated)return;const P=mapPlayers(b.fields,b.players);
+  S.bets={date:b.date,updated:b.updated,P,byId:Object.fromEntries(P.map(p=>[p.id,p])),games:(b.games||[]).map(r=>{const o={};b.gfields.forEach((k,i)=>o[k]=r[i]);return o}),
+    paf:(b.paf&&b.paf.o)||{},pafAt:b.paf&&b.paf.fetched};
+  if(S.ds)renderBets()}
+function betSet(){const B=S.bets&&S.ds&&S.bets.date===S.ds.date?S.bets:null;
+  return B?{P:B.P,byId:B.byId,games:B.games.length?B.games:S.games,all:true,upd:B.updated}:{P:S.P,byId:S.byId,games:S.games,all:false}}
+function renderBets(){
+  if(!S.ds){$("#btGames").innerHTML="";$("#btPlayers").innerHTML="";$("#myOdds").innerHTML='<span class="muted">Ei dataa.</span>';return}
+  const BS=betSet();
+  $("#betSrc").textContent=BS.all?`Pelaajat kaikista illan otteluista (run_betting.bat, päivitetty ${String(BS.upd||"").replace("T"," klo ")}).`
+    :"Pelaajat vain dailyn listalta. Kaikkien illan otteluiden pelaajat saat ajamalla run_betting.bat.";
+  {const el=$("#bTeam"),cur=el.value,teams=[...new Set(BS.P.map(p=>p.club))].sort();
+   if(el.options.length!==teams.length+1){el.innerHTML='<option value="">Kaikki</option>'+teams.map(t=>`<option>${esc(t)}</option>`).join("");el.value=teams.includes(cur)?cur:""}}
+  // ottelut
+  const gcols=[["m","Ottelu","l"],["g","Maalit (malli)"],["h","Koti"],["a","Vieras"],["o55","Yli 5.5"],["u55","Alle 5.5"],["o65","Yli 6.5"],["u65","Alle 6.5"],["mk","Markkina: koti"]];
+  $("#btGames").innerHTML="<thead><tr>"+gcols.map(([k,l,c])=>`<th class="${c||""}">${l}</th>`).join("")+"</tr></thead><tbody>"+BS.games.map(g=>{const pm=gameProbs(g.lhm,g.lam),k=`${g.home}-${g.away}`;
+    const o55=overP(g.lhm,g.lam,5.5),o65=overP(g.lhm,g.lam,6.5);const mk=g.market?gameProbs(g.lh,g.la).home:null;
+    return `<tr><td class="l pn">${esc(g.home)}–${esc(g.away)}</td><td class="num">${f2(g.lhm)}–${f2(g.lam)}</td>${oddsCell(k+"|koti",pm.home)}${oddsCell(k+"|vieras",pm.away)}${oddsCell(k+"|yli5.5",o55)}${oddsCell(k+"|alle5.5",1-o55)}${oddsCell(k+"|yli6.5",o65)}${oddsCell(k+"|alle6.5",1-o65)}
+      <td class="num">${mk==null?"–":pct(mk)+` <span class="muted">(${((pm.home-mk)*100>0?"+":"")+Math.round((pm.home-mk)*100)})</span>`}</td></tr>`}).join("")+"</tbody>";
+  // pelaajat
+  const bt=$("#bTeam").value,q=$("#bSearch").value.toLowerCase(),mn=+$("#bMin").value||0;
+  let rows=BS.P.filter(p=>p.pos!=="G"&&p.games===1&&p.mp>=mn&&(!bt||p.club===bt)&&(!q||p.name.toLowerCase().includes(q))&&p.av>0.05);
+  rows=sortRows(rows,S.sortB);
+  const cols=[["name","Pelaaja","l"],["club","Jouk.","l"],["opp","Ottelu","l"],["mp","Pisteet"],["p_pts1","Piste"],["p_pts2","2+ pistettä"],["p_goal","Maali"],["p_sog3","3+ laukausta"],["p_sog4","4+ laukausta"]];
+  $("#btPlayers").innerHTML=th(cols,S.sortB,"B")+"<tbody>"+rows.slice(0,300).map(p=>`<tr><td class="l pn">${esc(p.name)}${p.av<0.9?' <span class="pill warn">epävarma</span>':""}</td><td class="l">${esc(p.club)}</td><td class="l">${esc(p.opp)}</td><td class="num">${f2(p.mp)}</td>
+    ${PROPS.map(([k])=>oddsCell(p.id+"|"+k,p["p_"+k])).join("")}</tr>`).join("")+"</tbody>";
+  // arvovedot: Pafin kertoimet (run_betting.bat) ja omat kertoimet
+  const MKN={pts1:"Piste (yli 0,5)",pts2:"2+ pistettä",goal:"Maali",sog3:"3+ laukausta",sog4:"4+ laukausta",koti:"Kotivoitto",vieras:"Vierasvoitto","yli5.5":"Yli 5,5 maalia","alle5.5":"Alle 5,5 maalia","yli6.5":"Yli 6,5 maalia","alle6.5":"Alle 6,5 maalia"};
+  const GRP={pts1:"pts1",pts2:"pts2",goal:"goal",sog3:"sog3",sog4:"sog4"};
+  const probOf=(who,mk)=>{if(/^\d+$/.test(who)){const p=BS.byId[+who]||S.byId[+who];if(!p||p.av<0.9)return null;return {p:p["p_"+mk],label:p.name,club:p.club,opp:p.opp}}
+    const g=BS.games.find(g=>`${g.home}-${g.away}`===who);if(!g)return null;const pm=gameProbs(g.lhm,g.lam);
+    const pr=mk==="koti"?pm.home:mk==="vieras"?pm.away:mk.startsWith("yli")?overP(g.lhm,g.lam,+mk.slice(3)):1-overP(g.lhm,g.lam,+mk.slice(4));return {p:pr,label:who.replace("-","–"),club:"",opp:""}};
+  const B=S.bets&&S.ds&&S.bets.date===S.ds.date?S.bets:null,keys=new Set([...Object.keys(B?B.paf:{}),...Object.keys(S.odds)]);
+  const vMin=+load("vMin",5),vMk=load("vMk","");
+  const all=[...keys].map(key=>{const [who,mk]=key.split("|");const m=probOf(who,mk);if(!m||m.p==null||isNaN(m.p))return null;const pf=B&&B.paf[key],own=S.odds[key];
+    const o=own||(pf&&pf[0]);if(!o)return null;const ov=!own&&pf?pf[1]:null,pp=ov?(1/o)/((1/o)+(1/ov)):null;
+    return {key,label:m.label,club:m.club,opp:m.opp,mk,grp:GRP[mk]||"o",p:m.p,o,pp,own:!!own,e:m.p*o-1}}).filter(Boolean);
+  const list=all.filter(x=>(x.own||x.e*100>=vMin)&&(!vMk||x.grp===vMk)).sort((a,b)=>b.e-a.e);
+  const nPaf=B?Object.keys(B.paf).length:0;
+  const head=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3>Arvovedot</h3><p class="muted" style="margin:4px 0 0">${nPaf?`Pafin kertoimet haettu ${String(B.pafAt||"").replace("T"," klo ")}, ${nPaf} kerrointa. Arvo = mallin todennäköisyys × kerroin − 1.`:"Pafin kertoimet tulevat tähän, kun ajat run_betting.bat. Voit myös syöttää kertoimen klikkaamalla taulukon solua."}</p></div>
+    <div class="ctrls"><div class="ctrl"><label for="vMin">Arvo vähintään (%)</label><input id="vMin" type="number" step="1" value="${vMin}"></div>
+    ${Object.keys(S.odds).length?'<button class="btn small" data-act="clearodds">Tyhjennä omat</button>':""}</div></div>`;
+  const VT=[["","Kaikki"],["pts1","Yli 0,5 p"],["pts2","Yli 1,5 p"],["goal","Maalintekijä"],["sog3","3+ laukausta"],["sog4","4+ laukausta"],["o","Ottelut"]];
+  const cnt=k=>all.filter(x=>(x.own||x.e*100>=vMin)&&(!k||x.grp===k)).length;
+  const seg=`<div class="seg" role="group" aria-label="Vedon tyyppi">${VT.map(([v,l])=>`<button type="button" class="seg-b" data-vmk="${v}" aria-pressed="${v===vMk}">${l} <span class="muted">${cnt(v)}</span></button>`).join("")}</div>`;
+  $("#myOdds").innerHTML=head+seg+(list.length?`<div class="tw" style="max-height:60vh"><table><thead><tr><th class="l">Kohde</th><th class="l">Veto</th><th>Malli</th><th title="Pafin kertoimista katteen poiston jälkeen (kun Paf tarjoaa myös vastavedon)">Paf</th><th>Reilu</th><th>Kerroin</th><th>Arvo</th><th></th></tr></thead><tbody>${list.slice(0,60).map(x=>{const gap=x.pp!=null?x.p-x.pp:null;
+      return `<tr><td class="l"><span class="pn">${esc(x.label)}</span>${x.club?` <span class="muted">${esc(x.club)} ${esc(x.opp)}</span>`:""}</td><td class="l">${MKN[x.mk]||esc(x.mk)}</td><td class="num">${pct(x.p)}</td>
+      <td class="num">${x.pp!=null?pct(x.pp)+(Math.abs(gap)>=0.1?' <span class="pill warn" title="Malli ja Paf ovat paljon eri mieltä: ero johtuu useammin mallista kuin Pafista">iso ero</span>':""):"–"}</td><td class="num">${fair(x.p)}</td><td class="num">${x.o.toFixed(2)}${x.own?' <span class="muted">oma</span>':""}</td>
+      <td class="edge ${x.e>0?"pos":"neg"}">${(x.e>0?"+":"")+(x.e*100).toFixed(1).replace(".",",")} %</td><td>${x.own?`<button class="btn small" data-delodds="${esc(x.key)}">Poista</button>`:""}</td></tr>`}).join("")}</tbody></table></div>
+    <p class="muted" style="margin:0">Pelaajien luvut olettavat, että pelaaja pelaa (näytetään vain avail ≥ 0,90): tarkista kokoonpanot ennen vetoa. Kertoimet ovat hakuhetken tilannekuva. Otteluvedoissa Pinnacle on seurannassa mallia tarkempi — keskity pelaajavetoihin. Kun malli ja Paf ovat hyvin eri mieltä, virhe on useammin mallissa. Tämä ei ole peliohje.</p>`
+    :`<p class="muted" style="margin:0">${all.length?`Ei vetoja, joiden arvo on vähintään ${vMin} %.`:"Ei kertoimia vielä."}</p>`);
+}
+document.addEventListener("input",e=>{if(e.target.id==="vMin"){store("vMin",+e.target.value||0);renderBets();const el=$("#vMin");if(el){el.focus();const v=el.value;el.value="";el.value=v}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vmk]");if(b){store("vMk",b.dataset.vmk);renderBets()}});
+function renderAll(){renderLineup();renderPlayers();renderGoalies();renderGames();renderBets();renderTrack()}
+// ---------- seuranta ----------
+function useTrack(t){if(!t||t.kind!=="tracking")return;S.track=t;try{localStorage.setItem("pk:track",JSON.stringify(t))}catch(e){};if(typeof prefillCloudDefaults==="function")prefillCloudDefaults();renderTrack()}
+function dCell(x){if(!x||x.diff==null)return '<td class="num">–</td>';const sig=x.ci!=null&&Math.abs(x.diff)>x.ci;
+  return `<td class="num"><span class="pill ${sig?(x.diff>0?"good":"bad"):""}">${x.diff>0?"+":""}${f2(x.diff)}</span>${x.ci!=null?` <span class="muted">±${f2(x.ci)}</span>`:""}</td>`}
+function rowsTable(id,rows,first){$(id).innerHTML=`<thead><tr><th class="l">${first}</th><th>n</th><th>Ennuste</th><th>Toteuma</th><th>Ero</th></tr></thead><tbody>${
+  rows.map(r=>`<tr><td class="l">${esc(r.lab||r.date)}</td><td class="num">${r.n}</td><td class="num">${f2(r.exp)}</td><td class="num">${f2(r.act)}</td>${dCell(r)}</tr>`).join("")}</tbody>`}
+function renderTrack(){const t=S.track;$("#trackEmpty").hidden=!!t;$("#trackBody").hidden=!t;if(!t)return;
+  const sk=t.skaters||{};const lu=(t.lineups||[]).filter(x=>x.act!=null);
+  const luAvg=lu.length?lu.reduce((s,x)=>s+x.act,0)/lu.length:null,luExp=lu.length?lu.reduce((s,x)=>s+x.exp,0)/lu.length:null;
+  $("#trackStats").innerHTML=[["Iltoja",t.days],["Pelaajaotteluita",sk.n??"–"],["Ero / pelaaja",sk.diff!=null?(sk.diff>0?"+":"")+f2(sk.diff):"–"],
+    ["Kokoonpano: ennuste → toteuma",luAvg!=null?`${f1(luExp)} → ${f1(luAvg)}`:"–"]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  rowsTable("#trackPos",[{lab:"Kaikki",...sk},...(t.by_pos||[])],"Ryhmä");
+  rowsTable("#trackCal",(t.calib||[]).map(r=>({...r,lab:r.lab+" xPTS"})),"Ennusteryhmä");
+  $("#trackComp").innerHTML=`<thead><tr><th class="l">Komponentti</th><th>Ennuste</th><th>Toteuma</th><th>Ero</th></tr></thead><tbody>${(t.comps||[]).map(c=>`<tr><td class="l">${esc(c.lab)}</td><td class="num">${f2(c.exp)}</td><td class="num">${f2(c.act)}</td><td class="num">${c.act-c.exp>0?"+":""}${f2(c.act-c.exp)}</td></tr>`).join("")}</tbody>`;
+  const g=t.goalies;
+  $("#trackGoal").innerHTML=g?`<dl class="kv"><dt>Aloituksia ennustettu</dt><dd>${f1(g.starts_pred)}</dd><dt>Aloituksia toteutui</dt><dd>${g.starts_act}</dd>
+    ${g.n?`<dt>Aloittaneet: ennuste (jos aloittaa)</dt><dd>${f2(g.exp)}</dd><dt>Aloittaneet: toteuma</dt><dd>${f2(g.act)}</dd><dt>Ero</dt><dd>${g.diff>0?"+":""}${f2(g.diff)} ±${f2(g.ci)}</dd>`:""}
+    ${(g.comps||[]).map(c=>`<dt>${esc(c.lab)}</dt><dd>${f2(c.exp)} / ${f2(c.act)}</dd>`).join("")}</dl>
+    <p class="muted" style="margin:6px 0 0">${t.play?`Kenttäpelaajien pelaaminen: ennustettu ${pct(t.play.pred)}, toteutui ${pct(t.play.act)}.`:""}</p>`:'<span class="muted">Ei maalivahtidataa.</span>';
+  const pill=(v,c,lab)=>v==null?"":`<span class="pill${v>=c?" good":""}">${lab} ${v>=c?"palkoilla":"ei"}</span>`;
+  const KL={a2:"0,23 · 2",a3:"0,23 · 3",b:"5,75",b2:"5,75 · 2",b3:"5,75 · 3",bw:"5,75 · V",bw2:"5,75 · V2"};
+  const isBk=k=>String(k||"").startsWith("b");
+  $("#trackLineups").innerHTML=`<thead><tr><th class="l">Ilta</th><th>Paras odotus</th><th>Toteuma</th><th>Voittokokoonpano</th><th>Toteuma</th><th class="l">Muut kokoonpanot (toteuma)</th><th class="l">Palkkaraja / voittaja</th></tr></thead><tbody>${(t.lineups||[]).slice().reverse().map(r=>{
+    const w=r.win||null,more0=r.more||[],bs=more0.filter(m=>isBk(m.key));
+    const more=more0.map(m=>m.key==="b"&&bs.length>1?Object.assign({},m,{key:"b1"}):m);KL.b1="5,75 · 1";
+    const cuts=(r.cuts||[]).map(c=>{const is5=Number(c.contest)>1;const mine=is5&&bs.length?more.filter(m=>isBk(m.key)).map(m=>pill(m.act,c.cutline,KL[m.key]||m.key)).join(" "):(w?pill(w.act,c.cutline,"V"):"");
+      const extra=!is5?more.filter(m=>!isBk(m.key)).map(m=>" "+pill(m.act,c.cutline,KL[m.key]||m.key)).join(""):"";
+      return `${esc(c.contest)} €: ${f1(c.cutline)}${c.winner!=null?" / "+f1(c.winner):""} ${pill(r.act,c.cutline,"O")} ${mine}${extra}`}).join("<br>");
+    const title=`Paras odotus: ${(r.players||[]).join(", ")}${w?"\nVoittokokoonpano: "+(w.players||[]).join(", "):""}${more.map(m=>"\n"+(KL[m.key]||m.key)+": "+(m.players||[]).join(", ")).join("")}`;
+    return `<tr title="${esc(title)}"><td class="l">${esc(r.date)}${r.slate?` <span class="muted">${r.slate==="yo"?"yö":esc(r.slate)}</span>`:""}</td><td class="num">${f1(r.exp)}</td><td class="num">${r.act!=null?f1(r.act):"–"}</td><td class="num">${w?f1(w.exp):"–"}</td><td class="num">${w&&w.act!=null?f1(w.act):"–"}</td><td class="l">${more.length?more.map(m=>`${esc(KL[m.key]||m.key)}: ${m.act!=null?f1(m.act):"–"}`).join(" · "):'<span class="muted">–</span>'}</td><td class="l">${cuts||'<span class="muted">–</span>'}</td></tr>`}).join("")}</tbody>`;
+  const cs=t.cut_stats||[];$("#cutBox").hidden=!cs.length;
+  $("#trackCuts").innerHTML=cs.length?`<thead><tr><th class="l">Kisa</th><th class="l">Kokoonpano</th><th>Iltoja</th><th>Palkkaraja</th><th>Voittaja</th><th>Viim. 7: palkkaraja</th><th>Viim. 7: voittaja</th><th>Osallistujia</th></tr></thead><tbody>${cs.map(r=>`<tr><td class="l">${String(Number(r.contest).toFixed(2)).replace(".",",")} €</td><td class="l">${r.size} pelaajaa</td><td class="num">${r.n}</td><td class="num"><b>${f1(r.cut)}</b></td><td class="num"><b>${r.winner!=null?f1(r.winner):"–"}</b></td><td class="num">${f1(r.cut7)}</td><td class="num">${r.winner7!=null?f1(r.winner7):"–"}</td><td class="num">${r.entries??"–"}</td></tr>`).join("")}</tbody>`:"";
+  rowsTable("#trackDaily",(t.daily||[]).slice().reverse(),"Ilta");
+  renderOwn(t);renderPrice(t);
+  $("#trackStamp").textContent=`Seuranta ${t.first} – ${t.last}, päivitetty ${String(t.updated).replace("T"," klo ")}. Palkkarajoja kirjattu: ${t.cutlines||0}.`}
+
+// ---------- pelaajan erittely ----------
+function openDetail(id){const p=S.byId[id];if(!p)return;const G=p.pos==="G";
+  const parts=G?[["Voitto",p.c1],["Jatkoaikatappio",p.c2],["Päästetyt maalit",p.c3],["Torjunnat",p.c4],["Bonukset",p.c5]]:[["Maalit",p.c1],["Syötöt",p.c2],["Laukaukset",p.c3],["Blokit",p.c4],["Bonukset ym.",p.c5]];
+  const mx=Math.max(...parts.map(x=>Math.abs(x[1]||0)),1);
+  $("#drawer").innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(p.name)}</h2><button class="btn small" data-act="close">Sulje</button></div>
+  <p class="muted" style="margin:0">${POSFI[p.pos]} · ${esc(p.club)} · ${esc(p.opp)} · hinta ${f1(p.price)}</p>
+  <div class="sum" style="margin-top:12px"><div class="stat"><div class="k">xPTS</div><div class="v">${f1(p.x)}</div></div><div class="stat"><div class="k">${G?"Jos aloittaa":"Jos pelaa"}</div><div class="v">${f1(p.xi)}</div></div>
+  <div class="stat"><div class="k">${G?"Aloittaa":"Pelaa"}</div><div class="v">${pct(p.av)}</div></div><div class="stat"><div class="k">xPTS/hinta</div><div class="v">${f2(p.ppx)}</div></div></div>
+  <h3 style="margin-top:16px">Pisteiden erittely ${G?"(jos aloittaa)":"(jos pelaa)"}</h3>
+  <div class="bars" style="margin-top:8px">${parts.map(([l,v])=>`<div class="b"><span>${l}</span><i class="${v<0?"neg":""}" style="width:${(Math.abs(v||0)/mx*100).toFixed(0)}%"></i><span class="num" style="text-align:right">${f1(v)}</span></div>`).join("")}</div>
+  <h3 style="margin-top:16px">Ottelun odotukset</h3>
+  <dl class="kv" style="margin-top:6px">${G?`<dt>Voitto</dt><dd>${pct(p.pw)}</dd><dt>Laukauksia vastaan</dt><dd>${f1(p.sa)}</dd><dt>Torjuntoja</dt><dd>${f1(p.sv)}</dd><dt>Päästettyjä</dt><dd>${f2(p.ga)}</dd><dt>35+ torjuntaa</dt><dd>${pct(p.s35)}</dd><dt>Nollapeli</dt><dd>${pct(p.so)}</dd>`
+   :`<dt>Rooli</dt><dd>${esc(roleText(p))||"–"}</dd><dt>Jääaika</dt><dd>${f1((p.toiES||0)+(p.toiPP||0)+(p.toiSH||0))} (tasak. ${f1(p.toiES)} + yv ${f1(p.toiPP)}${p.toiSH!=null?" + av "+f1(p.toiSH):""})</dd><dt>Maaleja</dt><dd>${f2(p.mg)}</dd><dt>Syöttöjä</dt><dd>${f2(p.ma)}</dd><dt>Laukauksia</dt><dd>${f2(p.ms)}</dd><dt>Blokkeja</dt><dd>${f2(p.mb)}</dd>
+     <dt>5+ laukausta / 3+ blokkia / 3+ pistettä</dt><dd>${pct(p.ps5)} / ${pct(p.pb3)} / ${pct(p.pp3)}</dd><dt>Ketjukerroin (syötöt) tasak. / yv</dt><dd>${f2(p.mateES)} / ${f2(p.matePP)}</dd>`}</dl>
+  <div class="row" style="margin-top:16px"><button class="btn${S.locks.has(p.id)?" primary":""}" data-lock="${p.id}" aria-pressed="${S.locks.has(p.id)}">${S.locks.has(p.id)?"Lukittu kokoonpanoon":"Lukitse kokoonpanoon"}</button><button class="btn" data-excl="${p.id}" aria-pressed="${S.excl.has(p.id)}">${S.excl.has(p.id)?"Poistettu":"Poista valinnoista"}</button></div>`;
+  $("#drawer").hidden=false;$("#scrim").hidden=false}
+function closeDetail(){$("#drawer").hidden=true;$("#scrim").hidden=true}
+
+// ---------- tapahtumat ----------
+function setTab(t){$$("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===t)));$$("main > section").forEach(s=>s.hidden=s.id!=="tab-"+t);store("tab",t);if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
+$$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if($("#tab-"+t))setTab(t)});
+let solveT;function resolve(){clearTimeout(solveT);solveT=setTimeout(()=>{solve();renderAll()},120)}
+["#budget","#maxTeam","#nAlt","#gRule"].forEach(s=>$(s).addEventListener("change",resolve));$("#budget").addEventListener("input",resolve);
+["#fPos","#fTeam","#fPrice","#fSearch","#fAvail"].forEach(s=>$(s).addEventListener("input",renderPlayers));
+["#bTeam","#bSearch","#bMin"].forEach(s=>$(s).addEventListener("input",renderBets));
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".lu[data-mode]")){e.preventDefault();e.target.click()}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-copy],[data-mode],[data-sort],[data-lock],[data-excl],[data-unlock],[data-unexcl],[data-act],[data-sol],[data-pid],[data-detail],[data-go],[data-odds],[data-delodds]");if(!t)return;
+  if(t.dataset.sort){const map={P:"sortP",B:"sortB",G:"sortG"}[t.dataset.t];const s=S[map];if(s.k===t.dataset.sort)s.d*=-1;else{s.k=t.dataset.sort;s.d=["name","club","opp","role","pos"].includes(s.k)?1:-1}
+    ({P:renderPlayers,B:renderBets,G:renderGoalies})[t.dataset.t]();return}
+  if(t.dataset.lock){const id=+t.dataset.lock;S.excl.delete(id);S.locks.has(id)?S.locks.delete(id):S.locks.add(id);saveSel();resolve();if(!$("#drawer").hidden)openDetail(id);toast(S.locks.has(id)?"Lukittu kokoonpanoon":"Lukitus poistettu");return}
+  if(t.dataset.excl){const id=+t.dataset.excl;S.locks.delete(id);S.excl.has(id)?S.excl.delete(id):S.excl.add(id);saveSel();resolve();if(!$("#drawer").hidden)openDetail(id);toast(S.excl.has(id)?"Poistettu valinnoista":"Palautettu valintoihin");return}
+  if(t.dataset.unlock){S.locks.delete(+t.dataset.unlock);saveSel();resolve();return}
+  if(t.dataset.unexcl){S.excl.delete(+t.dataset.unexcl);saveSel();resolve();return}
+  if(t.dataset.copy){copyNames(t.dataset.copy);return}
+  if(t.dataset.mode){S.mode=t.dataset.mode;store("mode",S.mode);if(S.ds)store("modeFor",S.ds.updated);renderLineup();renderPlayers();renderGoalies();
+    if(t.dataset.jump)$("#detailHead").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
+  if(t.dataset.sol){S.solIdx=+t.dataset.sol;renderLineup();renderPlayers();renderGoalies();return}
+  if(t.dataset.pid){openDetail(+t.dataset.pid);return}
+  if(t.dataset.detail){openDetail(+t.dataset.detail);return}
+  if(t.dataset.go){setTab(t.dataset.go);return}
+  if(t.dataset.delodds){delete S.odds[t.dataset.delodds];store("odds:"+S.ds.date,S.odds);renderBets();return}
+  if(t.dataset.odds){editOdds(t);return}
+  const a=t.dataset.act;
+  if(a==="close")closeDetail();
+  if(a==="clearsel"){S.locks.clear();S.excl.clear();saveSel();resolve()}
+  if(a==="clearodds"){S.odds={};store("odds:"+S.ds.date,S.odds);renderBets()}
+});
+$("#scrim").addEventListener("click",closeDetail);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail();if(e.key==="Enter"&&e.target.matches("td[data-odds]"))editOdds(e.target)});
+function editOdds(td){if(td.querySelector("input"))return;const key=td.dataset.odds,cur=S.odds[key];
+  td.innerHTML=`<input class="oddsin num" type="number" step="0.01" min="1.01" inputmode="decimal" value="${cur||""}" aria-label="Kerroin">`;const inp=td.querySelector("input");inp.focus();
+  const done=save=>{if(save){const v=parseFloat(String(inp.value).replace(",","."));if(v>1)S.odds[key]=v;else delete S.odds[key];store("odds:"+S.ds.date,S.odds)}renderBets()};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")done(true);if(e.key==="Escape")done(false)});inp.addEventListener("blur",()=>done(true))}
+
+// ---------- tiedostojen lataus ----------
+$("#csvFiles").addEventListener("change",async e=>{const files=[...e.target.files];const msg=$("#dataMsg");if(!files.length)return;
+  try{let pg=null,gm=null,tr=null,wn=null,op=null;
+    for(const f of files){const txt=await f.text();
+      if(/\.json$/i.test(f.name)||txt.trim().startsWith("{")){try{const j=JSON.parse(txt);if(j&&j.kind==="tracking")tr=j;if(j&&j.kind==="win")wn=j;if(j&&j.kind==="ownpred")op=j}catch(e){}continue}
+      const rows=parseCSV(txt);if(!rows.length)continue;const h=Object.keys(rows[0]);
+      if(h.includes("e_pts")&&h.includes("PlayerID")&&h.includes("date"))pg=rows;else if(h.includes("lam_home"))gm=rows;}
+    if(tr){useTrack(tr);if(S.db&&S.isOwner){try{await S.db.doc("datasets/tracking").set(tr)}catch(err){}}}
+    if(!pg&&(wn||op)&&S.ds&&((wn&&wn.date===S.ds.date)||(op&&op.date===S.ds.date))){const ds=Object.assign({},S.ds);if(wn&&wn.date===S.ds.date)ds.win=wn;if(op&&op.date===S.ds.date)ds.own=op;useDataset(ds);
+      if(S.db&&S.isOwner){try{await S.db.doc("datasets/latest").set(ds)}catch(err){}}else{try{localStorage.setItem("pk:ds",JSON.stringify(ds))}catch(err){}}
+      msg.textContent=wn?"Kisakokoonpanot lisätty.":"Omistusennuste lisätty.";toast(msg.textContent);return}
+    if(!pg){msg.textContent=tr?"Seuranta päivitetty.":"Tiedostoa expected_points_per_game.csv ei löytynyt valinnasta. Valitse se kansiosta output_daily.";if(tr)toast("Seuranta päivitetty");return}
+    const ds=buildDataset(pg,gm);if(wn&&wn.date===ds.date){ds.win=wn;ds.budget=wn.budget;ds.max_per_team=wn.max_per_team}if(op&&op.date===ds.date)ds.own=op;useDataset(ds);
+    msg.textContent=`Ladattu: ${ds.players.length} pelaajaa${gm?`, ${ds.games.length} ottelua`:" (otteluita ei valittu, Ottelut-välilehti jää tyhjäksi)"}.`;
+    if(S.db&&S.isOwner){try{await S.db.doc("datasets/latest").set(ds);msg.textContent+=" Tallennettu: näkyy myös muilla laitteillasi."}catch(err){msg.textContent+=" Tallennus ei onnistunut ("+(err&&err.code||"virhe")+"); data on käytössä vain tällä kertaa."}}
+    else{msg.textContent+=" Data on käytössä tässä selaimessa.";try{localStorage.setItem("pk:ds",JSON.stringify(ds))}catch(err){}}
+    toast("Illan data ladattu");setTab("lineup");
+  }catch(err){msg.textContent="Tiedostoa ei voitu lukea: "+(err&&err.message||err)}});
+
+// ---------- käynnistys ----------
+const ui=load("ui",null);if(ui){$("#budget").value=ui.budget;$("#maxTeam").value=String(ui.cap);$("#nAlt").value=String(ui.K);if(ui.gr===false)$("#gRule").checked=false}
+const t0=location.hash.slice(1)||load("tab","lineup");if($("#tab-"+t0))setTab(t0);
+$("#noData").hidden=false;renderAll();
+const cached=load("ds",null);if(cached&&cached.players)useDataset(cached);
+const cachedT=load("track",null);if(cachedT)useTrack(cachedT);
+window.pistekone={useDataset,buildDataset,optimize,parseCSV,useTrack};
+// GitHub Pages: illan data tiedostosta data/latest.json (publish.py päivittää sen)
+document.querySelectorAll(".own").forEach(e=>e.hidden=true);document.querySelectorAll(".vw").forEach(e=>e.hidden=false);
+async function fetchLatest(){try{const r=await fetch("data/latest.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const ds=await r.json();if(ds&&ds.players&&(!S.ds||ds.updated!==S.ds.updated))useDataset(ds)}catch(e){}}
+async function fetchTrack(){try{const r=await fetch("data/tracking.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const t=await r.json();if(t&&(!S.track||t.updated!==S.track.updated))useTrack(t)}catch(e){}}
+async function fetchBets(){try{const r=await fetch("data/bets.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;useBets(await r.json())}catch(e){}}
+
+// ---------- pilviajo (GitHub Actions suoraan selaimesta) ----------
+function guessRepo(){
+  const h=location.hostname.toLowerCase(),p=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];
+  if(h.endsWith(".github.io")){const owner=h.slice(0,-10);return p?`${owner}/${p}`:`${owner}/${owner}.github.io`}
+  return "";
+}
+function b64Utf8(str){
+  const bytes=new TextEncoder().encode(str);let bin="";
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function parseOwnPaste(text){
+  const POS=new Set(["MV","P","CEN","WIN"]);
+  const numFi=x=>{const s=String(x||"").trim().replace(",",".").replace(/[%M]$/i,"").trim();const v=Number(s);return s&&!isNaN(v)?v:null};
+  const tok=String(text||"").replace(/\r/g,"\n").split("\n").map(t=>t.trim()).filter(Boolean);
+  let n=0,tot=0,i=0;
+  while(i+6<tok.length){const [,pos,,price,own]=tok.slice(i,i+7);
+    if(POS.has(pos)&&/M$/i.test(price)&&numFi(price)!=null&&(own.endsWith("%")||own==="N/A")){n++;tot+=own==="N/A"?0:(numFi(own)||0);i+=7}
+    else i++}
+  if(n<30)return {ok:false,msg:`vain ${n} pelaajaa tunnistettu`};
+  if(tot<550||tot>1000)return {ok:false,msg:`omistukset yhteensä ${Math.round(tot)} % (pitäisi olla 600–900 %)`};
+  return {ok:true,n,tot:Math.round(tot),msg:`Tunnistettu ${n} pelaajaa, omistukset yhteensä ${Math.round(tot)} %.`};
+}
+function parseCutInput(txt){
+  const parts=String(txt||"").replace(/;/g," ").trim().split(/\s+/).filter(Boolean);
+  if(!parts.length)return null;
+  if(parts.length>3)throw new Error("Anna enintään kolme lukua: palkkaraja osallistujat voittaja");
+  const nums=parts.map(x=>Number(x.replace(",",".")));
+  if(nums.some(v=>isNaN(v)))throw new Error("Virheellinen luku palkkarajassa");
+  if(!(nums[0]>0&&nums[0]<500))throw new Error("Palkkaraja näyttää oudolta");
+  if(nums[1]!=null&&!(nums[1]>=2&&nums[1]<=100000))throw new Error("Osallistujamäärä näyttää oudolta");
+  if(nums[2]!=null&&nums[2]<nums[0])throw new Error("Voittajan pisteet ovat pienemmät kuin palkkaraja");
+  return parts.join(" ");
+}
+const CL={busy:false,csvText:null,csvName:"",timer:null};
+function ghConf(){return load("gh",null)}
+async function ghReq(path,opt={}){
+  const c=ghConf();if(!c||!c.repo||!c.token)throw new Error("Tallenna ensin GitHub-token.");
+  const headers=Object.assign({"Authorization":`Bearer ${c.token}`,"Accept":opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.headers||{});
+  const r=await fetch(`https://api.github.com/repos/${c.repo}${path}`,Object.assign({},opt,{headers,cache:"no-store"}));
+  return r;
+}
+async function ghPutFile(path,text,message){
+  let sha=null;
+  const g=await ghReq(`/contents/${path}`);
+  if(g.status===200){const j=await g.json();sha=j.sha||null}
+  else if(g.status!==404)throw new Error(`${path}: GitHub vastasi ${g.status}`);
+  const body={message,content:b64Utf8(text)};if(sha)body.sha=sha;
+  const p=await ghReq(`/contents/${path}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!p.ok){const t=await p.text();throw new Error(`${path}: tallennus epäonnistui (${p.status}) ${t.slice(0,140)}`)}
+}
+async function refreshFromApi(){
+  for(const [p,fn] of [["data/latest.json",useDataset],["data/bets.json",useBets],["data/tracking.json",useTrack]]){
+    try{const r=await ghReq(`/contents/${p}`,{raw:true});if(r.ok){const j=await r.json();if(j)fn(j)}}catch(e){}
+  }
+}
+function setCloudStatus(html,tone){
+  const el=$("#cloudStatus");el.hidden=!html;el.innerHTML=html||"";
+  el.style.borderLeftColor=tone==="good"?"var(--good)":tone==="bad"?"var(--bad)":"var(--goal)";
+}
+function prefillCloudDefaults(){
+  if(S.ds&&S.ds.budget&&!$("#clBudget").value)$("#clBudget").value=S.ds.budget;
+  if(!$("#clCutDate").value){
+    const lu=(S.track&&S.track.lineups)||[];
+    const miss=[...lu].reverse().find(r=>!(r.cuts||[]).some(c=>Number(c.contest)>1));
+    if(miss){$("#clCutDate").value=miss.date;$("#clCutSlate").value=miss.slate||""}
+    else{try{const d=new Date(Date.now()-24*3600*1000);$("#clCutDate").value=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d)}catch(e){}}
+  }
+}
+function syncCloudUI(){
+  const c=ghConf(),authed=!!(c&&c.repo&&c.token);
+  $("#ghRepo").value=(c&&c.repo)||guessRepo();
+  $("#cloudAuth").hidden=authed;$("#cloudControls").hidden=!authed;$("#cloudLogout").hidden=!authed;
+  $("#cloudBadge").textContent=authed?c.repo:"Ei yhdistetty";
+  $("#cloudBadge").className="pill"+(authed?" good":"");
+  if(authed){$("#cloudPanel").hidden=false;prefillCloudDefaults()}
+}
+$("#adminToggle").addEventListener("click",()=>{$("#cloudPanel").hidden=!$("#cloudPanel").hidden;if(!$("#cloudPanel").hidden){syncCloudUI();$("#cloudPanel").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("#cloudLogout").addEventListener("click",()=>{localStorage.removeItem("pk:gh");clearInterval(CL.timer);setCloudStatus("",null);syncCloudUI();toast("Token poistettu selaimesta")});
+$("#ghSave").addEventListener("click",async()=>{
+  const repo=($("#ghRepo").value||"").trim().replace(/^https:\/\/github\.com\//i,"").replace(/^\/+|\/+$/g,"");
+  const token=($("#ghToken").value||"").trim();
+  if(!repo.includes("/")||!token){toast("Anna sekä repositorio että GitHub-token");return}
+  store("gh",{repo,token});
+  try{
+    const r=await ghReq("");
+    if(!r.ok){localStorage.removeItem("pk:gh");syncCloudUI();toast(`GitHub-yhteys epäonnistui (${r.status}): tarkista token ja repo`);return}
+    $("#ghToken").value="";syncCloudUI();toast("Yhdistetty GitHubiin!");
+  }catch(e){localStorage.removeItem("pk:gh");syncCloudUI();toast("Yhteysvirhe: "+(e.message||e))}
+});
+$("#clCsv").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0],info=$("#clCsvInfo");
+  CL.csvText=null;CL.csvName="";
+  if(!f){info.hidden=true;return}
+  const txt=await f.text();const rows=parseCSV(txt);
+  const h=rows.length?Object.keys(rows[0]).map(k=>k.toLowerCase()):[];
+  const ok=rows.length>=15&&(h.includes("playerid")||h.includes("id"))&&(h.includes("price")||h.includes("salary"));
+  info.hidden=false;
+  if(!ok){info.textContent=`Tiedosto ${f.name} ei näytä Pafin pelaajalistalta (${rows.length} riviä).`;e.target.value="";return}
+  CL.csvText=txt;CL.csvName=f.name;
+  info.textContent=`Valmiina lähetettäväksi: ${f.name} (${rows.length} pelaajaa).`;
+});
+$("#clOwnTxt").addEventListener("input",e=>{
+  const v=e.target.value.trim(),el=$("#clOwnInfo");
+  if(!v){el.textContent="Päättyneiden öiden NHL-toteumat päivittyvät myös automaattisesti joka aamu.";return}
+  const r=parseOwnPaste(v);
+  el.textContent=r.ok?r.msg:`Omistuslistaa ei vielä tunnistettu (${r.msg}).`;
+});
+function setCloudBusy(on){CL.busy=on;$$("[data-cloud]").forEach(b=>b.disabled=on)}
+async function watchCloudRun(startedAfterMs){
+  clearInterval(CL.timer);
+  const c=ghConf(),t0=Date.now();
+  const poll=async()=>{
+    try{
+      const r=await ghReq("/actions/workflows/pistekone.yml/runs?per_page=5");
+      if(!r.ok){if(r.status===404)setCloudStatus('Työnkulkua <span class="mono">pistekone.yml</span> ei löytynyt vielä GitHubista. Aja ensin kerran koneellasi <span class="mono">sync_cloud.bat</span>.',"bad");setCloudBusy(false);clearInterval(CL.timer);return}
+      const j=await r.json(),runs=j.workflow_runs||[];
+      const run=startedAfterMs?runs.find(x=>Date.parse(x.created_at)>=startedAfterMs-10000):runs[0];
+      const sec=Math.round((Date.now()-t0)/1000);
+      if(!run){
+        if(sec>50){setCloudStatus("Ajoa ei ilmestynyt GitHub Actionsiin. Tarkista tokenin Actions-oikeus.","bad");setCloudBusy(false);clearInterval(CL.timer)}
+        else if(startedAfterMs)setCloudStatus(`Odotetaan pilviajon käynnistymistä GitHubissa… (${sec} s)`);
+        else{setCloudStatus("Yhtään pilviajoa ei ole vielä ajettu.");setCloudBusy(false);clearInterval(CL.timer)}
+        return;
+      }
+      const link=`<a href="${esc(run.html_url)}" target="_blank" rel="noopener">Avaa loki</a>`;
+      if(run.status!=="completed"){
+        const st=run.status==="queued"?"Jonossa":"Ajossa";
+        setCloudStatus(`<b>${st}…</b> (${sec} s) · ${esc(run.display_title||"Pistekone päivitys")} · ${link}`);
+        return;
+      }
+      clearInterval(CL.timer);setCloudBusy(false);
+      if(run.conclusion==="success"){
+        setCloudStatus(`<b>Pilviajo valmis!</b> Ladataan tuoreet luvut sivulle… · ${link}`,"good");
+        await refreshFromApi();fetchLatest();fetchBets();fetchTrack();
+        setTimeout(()=>{fetchLatest();fetchBets();fetchTrack()},15000);
+        setCloudStatus(`<b>Valmis!</b> Sivun luvut on päivitetty (${new Date().toLocaleTimeString("fi-FI",{hour:"2-digit",minute:"2-digit"})}). · ${link}`,"good");
+        toast("Pilviajo valmis — uudet luvut ladattu!");
+      }else{
+        setCloudStatus(`<b>Pilviajo päättyi virheeseen (${esc(run.conclusion||"error")}).</b> Katso syy lokista: ${link}`,"bad");
+      }
+    }catch(err){clearInterval(CL.timer);setCloudBusy(false);setCloudStatus("Seurantavirhe: "+esc(err.message||err),"bad")}
+  };
+  await poll();
+  if(CL.busy)CL.timer=setInterval(poll,5000);
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-cloud]");if(!b||CL.busy)return;
+  const mode=b.dataset.cloud;
+  if(mode==="check"){setCloudBusy(true);setCloudStatus("Tarkistetaan viimeisin GitHub Actions -ajo…");await watchCloudRun(0);return}
+  try{
+    setCloudBusy(true);
+    const inputs={mode};
+    if(mode==="daily"||mode==="both"){
+      if(CL.csvText){
+        setCloudStatus(`Lähetetään <span class="mono">${esc(CL.csvName)}</span> GitHubiin…`);
+        await ghPutFile("players_daily.csv",CL.csvText,`Päivän pelaajalista (${CL.csvName})`);
+        CL.csvText=null;$("#clCsv").value="";$("#clCsvInfo").hidden=true;
+      }
+      const bud=($("#clBudget").value||"").trim(),mpt=$("#clMaxTeam").value,dtv=($("#clDate").value||"").trim();
+      if(bud)inputs.budget=bud;
+      if(mpt!=="")inputs.max_per_team=mpt;
+      inputs.six_player=$("#clSix").checked?"true":"false";
+      if(dtv)inputs.date=dtv;
+    }else if(mode==="betting"){
+      const dtv=($("#clDate").value||"").trim();if(dtv)inputs.date=dtv;
+    }else if(mode==="tracking"){
+      const cdate=($("#clCutDate").value||"").trim(),cslate=$("#clCutSlate").value;
+      const ctxt=parseCutInput($("#clCutTxt").value);
+      const otxt=($("#clOwnTxt").value||"").trim();
+      if(!ctxt&&!otxt){
+        // pelkkä toteumien päivitys on myös sallittu
+      }
+      if(otxt){
+        if(!cdate)throw new Error("Valitse kisan pelipäivä omistuslistalle.");
+        const chk=parseOwnPaste(otxt);if(!chk.ok)throw new Error("Omistuslista ei kelpaa: "+chk.msg);
+        const fn=`omistus/${cdate}${cslate?"_"+cslate:""}_575.txt`;
+        setCloudStatus(`Tallennetaan omistuslista (<span class="mono">${esc(fn)}</span>)…`);
+        await ghPutFile(fn,otxt,`Omistuslista ${cdate}${cslate?" "+cslate:""} 5,75 €`);
+        $("#clOwnTxt").value="";
+      }
+      if(cdate)inputs.cutline_date=cdate;
+      if(ctxt){inputs.cutline_txt=ctxt;$("#clCutTxt").value=""}
+      if(cslate)inputs.cutline_slate=cslate;
+    }
+    const nowMs=Date.now();
+    setCloudStatus("Käynnistetään pilviajo GitHub Actionsissa…");
+    const r=await ghReq("/actions/workflows/pistekone.yml/dispatches",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:"main",inputs})});
+    if(!r.ok){
+      const t=await r.text();
+      const hint=r.status===404?'Aja ensin kerran koneellasi sync_cloud.bat, ja varmista tokenin Actions: Read & write -oikeus.':r.status===403?'Tarkista, että GitHub-tokenilla on oikeus Actions: Read and write.':"";
+      throw new Error(`Käynnistys epäonnistui (${r.status}). ${hint} ${t.slice(0,120)}`);
+    }
+    setCloudStatus("Pilviajo käynnistetty! Odotetaan GitHub Actionsin vastausta (kestää yleensä 1–2 min)…");
+    setTimeout(()=>watchCloudRun(nowMs),2500);
+  }catch(err){
+    setCloudBusy(false);
+    setCloudStatus("Virhe: "+esc(err.message||err),"bad");
+  }
+});
+syncCloudUI();
+
+fetchLatest();fetchTrack();fetchBets();setInterval(()=>{fetchLatest();fetchTrack();fetchBets()},5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)fetchLatest()});
+})();
+</script>
+</body>
+</html>

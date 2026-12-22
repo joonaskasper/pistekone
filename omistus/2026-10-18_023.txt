@@ -1,0 +1,834 @@
+Kaikki joukkueet
+Kaikki joukkueet
+
+Kaikki joukkueet
+Etsi pelaaja
+KAIKKI
+MV
+P
+WIN
+CEN
+Pelaaja
+PP
+Joukkue
+Hinta
+Omistus %
+Kunto
+Tulos
+
+Devin Cooley
+MV
+CGY
+9.0M
+17.02%
+-1.75
+22.80
+
+Yegor Sharangovich
+CEN
+CGY
+6.2M
+2.13%
+5.66
+20.50
+
+Jalen Chatfield
+P
+CAR
+6.1M
+2.84%
+4.52
+19.90
+
+Kirill Kaprizov
+WIN
+MIN
+17.5M
+60.99%
+23.18
+19.00
+
+Morgan Frost
+CEN
+CGY
+9.2M
+3.55%
+7.88
+18.00
+
+Jesperi Kotkaniemi
+CEN
+CAR
+5.6M
+11.35%
+5.42
+15.80
+
+Cam Talbot
+MV
+CBJ
+9.4M
+16.31%
+1.95
+15.40
+
+Danila Yurov
+CEN
+MIN
+6.0M
+0.71%
+6.54
+14.50
+
+Adam Fantilli
+CEN
+CBJ
+12.6M
+2.13%
+8.52
+14.10
+
+Matt Boldy
+WIN
+MIN
+16.4M
+39.01%
+19.64
+12.00
+
+Jesper Wallstedt
+MV
+MIN
+11.5M
+36.88%
+12.82
+11.60
+
+Matvei Gridin
+WIN
+CGY
+7.8M
+N/A
+5.44
+11.50
+
+Brandon Bussi
+MV
+CAR
+11.8M
+29.79%
+7.17
+11.20
+
+Zach Werenski
+P
+CBJ
+9.5M
+35.46%
+13.38
+10.80
+
+Zach Whitecloud
+P
+CGY
+6.3M
+4.26%
+3.62
+9.70
+
+Matt Coronato
+WIN
+CGY
+9.8M
+7.09%
+9.36
+9.50
+
+Sebastian Aho
+CEN
+CAR
+17.2M
+41.13%
+13.44
+9.50
+
+Jaccob Slavin
+P
+CAR
+7.2M
+14.89%
+6.98
+9.50
+
+Joel Farabee
+WIN
+CGY
+7.6M
+3.55%
+10.32
+9.30
+
+Eric Robinson
+WIN
+CAR
+5.8M
+1.42%
+7.60
+9.30
+
+Jacob Middleton
+P
+CGY
+5.6M
+2.84%
+6.58
+9.10
+
+Adam Klapka
+WIN
+CGY
+5.7M
+N/A
+6.28
+8.60
+
+Tyler Pitlick
+CEN
+MIN
+5.5M
+N/A
+3.55
+8.40
+
+Joel Eriksson Ek
+CEN
+MIN
+12.4M
+10.64%
+11.48
+8.00
+
+Zayne Parekh
+P
+CGY
+6.8M
+4.96%
+4.56
+7.80
+
+Zach Bogosian
+P
+MIN
+5.5M
+0.71%
+2.28
+7.30
+
+Jonas Brodin
+P
+MIN
+6.8M
+9.22%
+6.30
+6.90
+
+Nicolas Deslauriers
+WIN
+CAR
+5.4M
+0.71%
+0.75
+6.30
+
+Kevin Bahl
+P
+CGY
+6.1M
+6.38%
+4.76
+5.80
+
+Logan Stankoven
+CEN
+CAR
+12.8M
+14.89%
+14.92
+5.80
+
+Quinn Hughes
+P
+MIN
+14.2M
+33.33%
+13.76
+5.80
+
+Sean Walker
+P
+CAR
+9.4M
+17.02%
+11.14
+5.60
+
+Charlie Coyle
+CEN
+CBJ
+9.6M
+3.55%
+7.12
+5.60
+
+Jonathan Castagna
+CEN
+CGY
+5.6M
+1.42%
+3.02
+5.60
+
+Sean Monahan
+CEN
+CBJ
+7.2M
+N/A
+4.22
+5.00
+
+Yakov Trenin
+WIN
+MIN
+5.6M
+N/A
+3.32
+5.00
+
+Maxim Shabanov
+WIN
+MIN
+7.0M
+3.55%
+6.88
+5.00
+
+Nikolaj Ehlers
+WIN
+CAR
+12.4M
+9.22%
+5.80
+4.50
+
+Shayne Gostisbehere
+P
+CAR
+10.8M
+21.28%
+9.82
+4.50
+
+Matt Kiersted
+P
+MIN
+5.4M
+N/A
+2.60
+4.50
+
+William Carrier
+WIN
+CAR
+6.6M
+7.09%
+7.22
+4.30
+
+K'Andre Miller
+P
+CAR
+7.6M
+12.06%
+6.92
+4.30
+
+Ryan Hartman
+CEN
+MIN
+7.6M
+1.42%
+2.32
+4.30
+
+Rieger Lorenz
+WIN
+MIN
+5.6M
+0.71%
+1.95
+4.10
+
+Mikael Backlund
+CEN
+CGY
+7.4M
+N/A
+9.82
+3.00
+
+Jordan Martinook
+WIN
+CAR
+6.0M
+N/A
+6.62
+3.00
+
+Jackson Blake
+WIN
+CAR
+12.2M
+13.48%
+11.10
+3.00
+
+Kent Johnson
+CEN
+CBJ
+8.2M
+4.96%
+13.58
+3.00
+
+Blake Coleman
+WIN
+MIN
+7.4M
+7.8%
+7.50
+3.00
+
+Simon Nemec
+P
+CGY
+8.2M
+7.8%
+6.52
+2.80
+
+Yan Kuznetsov
+P
+CGY
+5.7M
+0.71%
+4.44
+2.80
+
+Damon Severson
+P
+CBJ
+7.3M
+8.51%
+10.40
+2.80
+
+David Spacek
+P
+MIN
+5.5M
+4.96%
+3.88
+2.80
+
+Martin Pospisil
+CEN
+CGY
+5.7M
+1.42%
+6.88
+1.50
+
+Andrei Svechnikov
+WIN
+CAR
+15.2M
+26.95%
+15.90
+1.50
+
+Valeri Nichushkin
+WIN
+CBJ
+8.6M
+6.38%
+6.70
+1.50
+
+Denton Mateychuk
+P
+CBJ
+7.5M
+6.38%
+9.10
+1.50
+
+Ryan Lomberg
+WIN
+CBJ
+5.5M
+N/A
+3.30
+1.50
+
+Conor Garland
+WIN
+CBJ
+6.5M
+N/A
+1.76
+1.50
+
+Brennan Othmann
+WIN
+CGY
+5.4M
+N/A
+2.80
+1.50
+
+Ryan Strome
+CEN
+CGY
+6.5M
+0.71%
+6.72
+1.30
+
+Cole Sillinger
+CEN
+CBJ
+6.1M
+N/A
+8.54
+1.30
+
+Erik Gudbranson
+P
+CBJ
+5.8M
+2.84%
+7.68
+1.30
+
+Daemon Hunt
+P
+MIN
+5.5M
+0.71%
+2.54
+1.30
+
+Michael McCarron
+CEN
+MIN
+5.8M
+N/A
+4.88
+1.30
+
+Mike Reilly
+P
+CAR
+5.7M
+2.84%
+5.14
+1.30
+
+Felix Unger Sorum
+WIN
+CAR
+5.4M
+0.71%
+2.80
+1.30
+
+Jonathan Huberdeau
+WIN
+CGY
+5.4M
+N/A
+N/A
+-
+
+Samuel Honzek
+WIN
+CGY
+5.4M
+N/A
+1.43
+-
+
+Maxim Tsyplakov
+WIN
+CGY
+5.6M
+N/A
+1.86
+-
+
+Joel Hanley
+P
+CGY
+5.4M
+N/A
+N/A
+-
+
+Dustin Wolf
+MV
+CGY
+9.0M
+N/A
+2.20
+-
+
+Connor Zary
+WIN
+CGY
+5.5M
+N/A
+4.00
+-
+
+Jordan Staal
+CEN
+CAR
+7.0M
+N/A
+2.32
+-
+
+Taylor Hall
+WIN
+CAR
+9.3M
+N/A
+11.60
+-
+
+Mark Jankowski
+CEN
+CAR
+6.4M
+N/A
+13.32
+-
+
+Seth Jarvis
+CEN
+CAR
+15.5M
+N/A
+N/A
+-
+
+Alexander Nikishin
+P
+CAR
+5.4M
+N/A
+N/A
+-
+
+Pyotr Kochetkov
+MV
+CAR
+11.8M
+N/A
+12.47
+-
+
+Danton Heinen
+WIN
+CBJ
+5.5M
+N/A
+2.24
+0.00
+
+Dmitri Voronkov
+WIN
+CBJ
+5.8M
+N/A
+4.90
+-
+
+Jet Greaves
+MV
+CBJ
+9.4M
+N/A
+5.17
+-
+
+Dante Fabbro
+P
+CBJ
+5.4M
+N/A
+N/A
+-
+
+Ivan Provorov
+P
+CBJ
+8.3M
+N/A
+N/A
+-
+
+Mikael Pyyhtia
+WIN
+CBJ
+5.4M
+N/A
+N/A
+-
+
+Mathieu Olivier
+WIN
+CBJ
+6.0M
+1.42%
+4.36
+0.00
+
+Isac Lundeström
+CEN
+CBJ
+5.4M
+N/A
+N/A
+-
+
+Jake Christiansen
+P
+CBJ
+5.4M
+N/A
+2.72
+0.00
+
+Calvin Pickard
+MV
+MIN
+11.5M
+N/A
+N/A
+-
+
+Olli Määttä
+P
+MIN
+5.9M
+N/A
+5.58
+-
+
+Jared Spurgeon
+P
+MIN
+8.0M
+N/A
+10.56
+-
+
+Marcus Foligno
+WIN
+MIN
+5.4M
+N/A
+1.50
+-
+
+Brock Faber
+P
+MIN
+9.0M
+N/A
+N/A
+-
+
+Nick Foligno
+WIN
+MIN
+5.6M
+N/A
+4.33
+-
+
+Filip Gustavsson
+MV
+MIN
+11.5M
+N/A
+N/A
+-
+
+Nico Sturm
+CEN
+MIN
+5.4M
+N/A
+1.43
+-
+
+Bobby Brink
+WIN
+MIN
+5.7M
+0.71%
+5.18
+0.00
+
+Emil Andrae
+P
+CBJ
+5.7M
+N/A
+5.33
+-
+
+Matthew Knies
+WIN
+CBJ
+10.5M
+9.22%
+3.36
+0.00
+
+Carson Soucy
+P
+CBJ
+5.6M
+N/A
+3.24
+0.00
+
+Luca Del Bel Belluz
+CEN
+CBJ
+5.4M
+N/A
+N/A
+0.00
+
+Aydar Suniev
+WIN
+CGY
+7.2M
+N/A
+9.75
+0.00
++

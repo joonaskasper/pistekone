@@ -1,0 +1,801 @@
+Kaikki joukkueet
+Kaikki joukkueet
+
+Kaikki joukkueet
+Etsi pelaaja
+KAIKKI
+MV
+P
+WIN
+CEN
+Pelaaja
+PP
+Joukkue
+Hinta
+Omistus %
+Kunto
+Tulos
+
+Nathan MacKinnon
+CEN
+COL
+19.6M
+53.03%
+15.66
+44.30
+
+Artturi Lehkonen
+WIN
+COL
+11M
+19.7%
+4.94
+21.50
+
+David Pastrnak
+WIN
+BOS
+17M
+39.39%
+14.56
+20.80
+
+Martin Necas
+WIN
+COL
+15.2M
+25.76%
+7.36
+19.50
+
+Mackenzie Blackwood
+MV
+COL
+11.8M
+30.3%
+8.36
+19.30
+
+Frederic Brunet
+P
+BOS
+5.6M
+9.09%
+7.22
+18.40
+
+Michael DiPietro
+MV
+BOS
+10.2M
+39.39%
+7.70
+16.50
+
+James Hagens
+WIN
+BOS
+6.4M
+6.06%
+7.96
+15.60
+
+Cale C. Makar
+P
+COL
+16.3M
+51.52%
+13.54
+15.60
+
+Elias Lindholm
+CEN
+BOS
+6.7M
+N/A
+4.28
+15.00
+
+Samuel Girard
+P
+PIT
+6.3M
+N/A
+5.54
+14.90
+
+Bryan Rust
+WIN
+PIT
+12M
+4.55%
+7.80
+12.80
+
+Pavel Zacha
+CEN
+BOS
+9.0M
+9.09%
+6.42
+11.50
+
+T.J. Hughes
+CEN
+COL
+7.8M
+1.52%
+5.68
+11.50
+
+Evgeni Malkin
+WIN
+PIT
+12.2M
+3.03%
+5.86
+11.50
+
+Matthew Poitras
+CEN
+BOS
+5.8M
+1.2%
+8.07
+11.50
+
+Tim Washe
+CEN
+ANA
+6.0M
+4.55%
+7.10
+11.30
+
+Cutter Gauthier
+WIN
+ANA
+17.2M
+7.58%
+13.08
+11.00
+
+Nazem Kadri
+WIN
+COL
+11.4M
+18.18%
+8.28
+11.00
+
+Rickard Rakell
+WIN
+PIT
+12.4M
+4.55%
+4.60
+10.50
+
+Roger McQueen
+CEN
+ANA
+5.5M
+N/A
+2.80
+10.50
+
+Beckett Sennecke
+WIN
+ANA
+14M
+9.09%
+15.14
+10.00
+
+Gabriel Landeskog
+WIN
+COL
+9.8M
+7.58%
+6.70
+10.00
+
+Jackson Lacombe
+P
+ANA
+12.8M
+21.21%
+7.38
+9.10
+
+Brett Kulak
+P
+COL
+6.2M
+4.55%
+8.14
+8.40
+
+Nikita Nesterenko
+WIN
+ANA
+5.7M
+1.52%
+5.80
+8.00
+
+Erik Karlsson
+P
+PIT
+10.2M
+12.12%
+6.66
+8.00
+
+Sidney Crosby
+CEN
+PIT
+13.5M
+7.58%
+9.58
+8.00
+
+Morgan Geekie
+WIN
+BOS
+12.6M
+7.58%
+8.88
+7.80
+
+Brock Nelson
+CEN
+COL
+10.5M
+10.61%
+10.50
+7.80
+
+Tommy Novak
+CEN
+PIT
+8.0M
+1.52%
+5.10
+7.30
+
+Nicholas Robertson
+WIN
+PIT
+6.5M
+N/A
+6.06
+7.10
+
+Hampus Lindholm
+P
+BOS
+8.4M
+3.03%
+4.84
+6.90
+
+Elmer Soderblom
+WIN
+PIT
+5.4M
+N/A
+N/A
+6.90
+
+Tristan Luneau
+P
+ANA
+7.8M
+3.03%
+2.20
+6.50
+
+Ville Koivunen
+WIN
+PIT
+5.7M
+N/A
+4.72
+6.50
+
+Charlie McAvoy
+P
+BOS
+11.5M
+46.97%
+14.30
+5.60
+
+Marat Khusnutdinov
+WIN
+BOS
+5.6M
+1.52%
+4.76
+4.30
+
+JJ Peterka
+WIN
+BOS
+9.4M
+9.09%
+5.02
+4.30
+
+Devon Toews
+P
+COL
+8.7M
+13.64%
+8.88
+4.30
+
+Drew Helleson
+P
+ANA
+5.5M
+N/A
+8.40
+4.30
+
+Casey Mittelstadt
+WIN
+BOS
+5.7M
+N/A
+6.98
+4.10
+
+Declan Carlile
+P
+PIT
+6.7M
+3.03%
+9.94
+4.10
+
+Jeff Malott
+WIN
+ANA
+5.8M
+N/A
+3.98
+3.00
+
+A.J. Greer
+WIN
+ANA
+7.0M
+1.52%
+4.26
+3.00
+
+Alex Killorn
+WIN
+ANA
+8.0M
+4.55%
+4.52
+3.00
+
+Fraser Minten
+CEN
+BOS
+6.5M
+1.52%
+12.72
+3.00
+
+Gavin Brindley
+WIN
+COL
+5.4M
+N/A
+1.50
+3.00
+
+Andrei Kuzmenko
+WIN
+PIT
+5.5M
+N/A
+2.00
+3.00
+
+Leo Carlsson
+CEN
+ANA
+15M
+9.09%
+11.14
+2.80
+
+Jaden Schwartz
+WIN
+COL
+7.5M
+18.18%
+8.76
+2.80
+
+Fedor Svechkov
+CEN
+COL
+5.8M
+N/A
+6.54
+2.80
+
+Blake Lizotte
+CEN
+PIT
+5.9M
+N/A
+5.84
+2.80
+
+Kaedan Korczak
+P
+PIT
+6.0M
+1.52%
+4.58
+2.80
+
+Noah Warren
+P
+ANA
+6.6M
+4.55%
+8.12
+2.80
+
+Noah Juulsen
+P
+COL
+5.6M
+N/A
+3.46
+2.60
+
+Frank Vatrano
+WIN
+ANA
+6.3M
+1.52%
+4.70
+1.50
+
+Tyson Hinds
+P
+ANA
+5.5M
+1.52%
+5.34
+1.50
+
+Parker Kelly
+WIN
+COL
+5.7M
+N/A
+2.68
+1.50
+
+Josh Manson
+P
+COL
+6.5M
+3.03%
+6.56
+1.50
+
+Spencer Stastney
+P
+PIT
+5.4M
+N/A
+1.40
+1.50
+
+Kris Letang
+P
+PIT
+7.0M
+4.55%
+4.56
+1.50
+
+Benjamin Kindel
+CEN
+PIT
+8.5M
+1.52%
+7.56
+1.50
+
+Arturs Silovs
+MV
+PIT
+9.0M
+7.58%
+10.75
+1.40
+
+Pavel Mintyukov
+P
+ANA
+7.4M
+3.03%
+5.54
+1.30
+
+Will Borgen
+P
+BOS
+6.2M
+N/A
+6.84
+1.30
+
+Tanner Jeannot
+WIN
+BOS
+5.5M
+6.02%
+3.68
+1.30
+
+Sam Malinski
+P
+COL
+7.6M
+1.52%
+3.84
+1.30
+
+Lukas Dostal
+MV
+ANA
+10.5M
+22.73%
+9.90
+-1.40
+
+Ryan Poehling
+CEN
+ANA
+7.6M
+N/A
+6.20
+-
+
+Nick Jensen
+P
+ANA
+5.4M
+N/A
+N/A
+-
+
+Mikael Granlund
+CEN
+ANA
+11.7M
+N/A
+12.44
+-
+
+Ian Moore
+P
+ANA
+5.4M
+N/A
+N/A
+-
+
+Ville Husso
+MV
+ANA
+10.5M
+N/A
+1.40
+-
+
+Troy Terry
+WIN
+ANA
+10.7M
+N/A
+N/A
+-
+
+Nikita Klepov
+WIN
+ANA
+5.4M
+3.03%
+N/A
+0.00
+
+Sean Kuraly
+CEN
+BOS
+5.5M
+N/A
+3.55
+-
+
+Nikita Zadorov
+P
+BOS
+5.9M
+3.03%
+6.38
+0.00
+
+Mark Kastelic
+WIN
+BOS
+5.8M
+3.03%
+5.80
+0.00
+
+Mason Lohrei
+P
+BOS
+6.1M
+6.06%
+8.36
+0.00
+
+Jeremy Swayman
+MV
+BOS
+10.2M
+N/A
+17.26
+-
+
+Connor Clifton
+P
+BOS
+5.5M
+N/A
+3.80
+-
+
+Jonathan Aspirot
+P
+BOS
+5.5M
+N/A
+6.35
+-
+
+Brent Burns
+P
+COL
+7.2M
+3.03%
+5.70
+0.00
+
+Zachary L'Heureux
+WIN
+COL
+5.5M
+N/A
+6.90
+-
+
+Scott Wedgewood
+MV
+COL
+11.8M
+N/A
+13.70
+-
+
+Nicolas Roy
+CEN
+COL
+6.0M
+N/A
+8.18
+-
+
+Logan O'Connor
+WIN
+COL
+5.4M
+N/A
+N/A
+-
+
+Yegor Chinakhov
+WIN
+PIT
+8.8M
+N/A
+4.22
+-
+
+Sergei Murashov
+MV
+PIT
+9.0M
+N/A
+19.65
+-
+
+Justin Brazeau
+WIN
+PIT
+5.4M
+N/A
+N/A
+-
+
+Trevor van Riemsdyk
+P
+PIT
+5.5M
+N/A
+3.80
+-
+
+Ryan Graves
+P
+PIT
+5.4M
+N/A
+N/A
+-
+
+Connor Dewar
+WIN
+PIT
+5.8M
+N/A
+5.92
+0.00
+
+Hendrix Lapierre
+CEN
+PIT
+5.7M
+N/A
+5.16
+-
+
+Travis Mitchell
+P
+ANA
+5.5M
+N/A
+3.32
+-
+
+Judd Caulfield
+WIN
+ANA
+5.7M
+3.03%
+5.76
+0.00
+
+Sam Colangelo
+WIN
+ANA
+5.9M
+N/A
+4.27
+-

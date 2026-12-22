@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+cache/
+tracking/raw/
+output/
+output_daily/
+output_bets/
+output_monthly/
+nhl_fantasy_model/
+paf_kertoimet.csv

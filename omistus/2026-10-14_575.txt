@@ -1,0 +1,769 @@
+Kaikki joukkueet
+Kaikki joukkueet
+
+Kaikki joukkueet
+Etsi pelaaja
+KAIKKI
+MV
+P
+WIN
+CEN
+Pelaaja
+PP
+Joukkue
+Hinta
+Omistus %
+Kunto
+Tulos
+
+Alex Tuch
+WIN
+WAS
+14.8M
+5.41%
+7.24
+31.50
+
+Noah Dobson
+P
+MON
+10.2M
+12.16%
+4.74
+23.70
+
+Josh Anderson
+WIN
+MON
+5.8M
+4.05%
+5.40
+21.50
+
+Lane Hutson
+P
+MON
+12.2M
+32.43%
+12.24
+19.30
+
+Thomas Harley
+P
+DAL
+9.2M
+10.81%
+7.58
+19.00
+
+Jordan Kyrou
+WIN
+WAS
+8.5M
+1.35%
+4.42
+18.00
+
+Casey DeSmith
+MV
+DAL
+9.5M
+18.92%
+9.80
+16.50
+
+Alex Newhook
+WIN
+MON
+6.7M
+N/A
+4.94
+15.80
+
+Nazem Kadri
+WIN
+COL
+11.5M
+4.05%
+6.84
+14.50
+
+Sam Malinski
+P
+COL
+7.6M
+5.41%
+3.10
+13.60
+
+Arttu Hyry
+WIN
+DAL
+5.5M
+N/A
+2.54
+13.50
+
+Nick Suzuki
+CEN
+MON
+15M
+22.97%
+16.84
+13.00
+
+Gabriel Landeskog
+WIN
+COL
+10M
+4.05%
+5.14
+12.80
+
+Ilya Protas
+WIN
+WAS
+6.5M
+N/A
+3.02
+12.60
+
+Brock Nelson
+CEN
+COL
+11M
+1.35%
+8.76
+11.50
+
+Miro Heiskanen
+P
+DAL
+12.8M
+17.57%
+11.00
+11.50
+
+Josh Manson
+P
+COL
+6.5M
+8.11%
+7.92
+11.00
+
+Tom Wilson
+WIN
+WAS
+11.7M
+16.22%
+10.30
+10.50
+
+Charlie Lindgren
+MV
+WAS
+11.3M
+14.86%
+11.90
+10.20
+
+Justin Holl
+P
+WAS
+5.4M
+N/A
+11.30
+10.00
+
+Cole Hutson
+P
+WAS
+8.8M
+17.57%
+7.20
+9.50
+
+Scott Wedgewood
+MV
+COL
+11M
+31.08%
+13.70
+9.00
+
+Radek Faksa
+CEN
+DAL
+5.7M
+2.36%
+3.24
+8.40
+
+Lian Bichsel
+P
+DAL
+5.5M
+0.79%
+3.28
+8.40
+
+Vincent Desharnais
+P
+WAS
+5.8M
+N/A
+3.76
+8.20
+
+Martin Fehérváry
+P
+WAS
+6.8M
+5.41%
+4.58
+8.20
+
+Artturi Lehkonen
+WIN
+COL
+11.2M
+5.41%
+7.20
+7.80
+
+Nathan MacKinnon
+CEN
+COL
+19.6M
+55.41%
+19.00
+7.30
+
+Jason Robertson
+WIN
+DAL
+16M
+22.97%
+10.60
+7.30
+
+Mikko Rantanen
+WIN
+DAL
+13.7M
+17.57%
+12.38
+6.50
+
+Juraj Slafkovsky
+WIN
+MON
+12.4M
+22.97%
+10.48
+6.00
+
+Fedor Svechkov
+CEN
+COL
+6.0M
+N/A
+5.98
+5.80
+
+Kaiden Guhle
+P
+MON
+6.0M
+5.41%
+1.50
+5.60
+
+Zachary Bolduc
+WIN
+MON
+5.8M
+2.36%
+8.22
+5.00
+
+Alex Ovechkin
+WIN
+WAS
+13.5M
+N/A
+4.40
+5.00
+
+Jaden Schwartz
+WIN
+COL
+7.8M
+1.35%
+9.32
+4.50
+
+Tyler Seguin
+WIN
+DAL
+6.5M
+14.86%
+9.76
+4.50
+
+Cale C. Makar
+P
+COL
+16.4M
+13.51%
+16.36
+4.30
+
+Roope Hintz
+CEN
+DAL
+11.4M
+9.46%
+10.12
+4.30
+
+Jakob Chychrun
+P
+WAS
+15.8M
+13.51%
+8.82
+4.30
+
+Justin Sourdif
+CEN
+WAS
+6.2M
+N/A
+3.16
+4.30
+
+Alexandre Carrier
+P
+MON
+6.5M
+5.41%
+5.04
+4.10
+
+Jamie Benn
+WIN
+DAL
+7.2M
+N/A
+5.36
+3.00
+
+Justin Hryckowian
+WIN
+DAL
+5.5M
+N/A
+2.28
+3.00
+
+Alexandre Texier
+WIN
+MON
+5.7M
+2.7%
+5.86
+3.00
+
+Chris Kreider
+WIN
+MON
+8.7M
+10.81%
+6.68
+2.80
+
+Brent Burns
+P
+COL
+7.0M
+9.46%
+5.74
+2.80
+
+Aliaksei Protas
+WIN
+WAS
+9.0M
+N/A
+3.88
+2.80
+
+Dylan Strome
+CEN
+WAS
+9.8M
+8.11%
+6.74
+2.80
+
+Brett Kulak
+P
+COL
+6.1M
+6.76%
+9.00
+2.60
+
+Tyler Myers
+P
+DAL
+5.5M
+1.57%
+3.54
+2.60
+
+Esa Lindell
+P
+DAL
+7.4M
+5.41%
+3.80
+2.60
+
+Nils Lundkvist
+P
+DAL
+5.6M
+N/A
+3.20
+2.60
+
+Noah Juulsen
+P
+COL
+5.6M
+1.57%
+3.95
+1.50
+
+Colin Blackwell
+CEN
+DAL
+5.4M
+N/A
+1.88
+1.50
+
+Phillip Danault
+CEN
+MON
+5.6M
+N/A
+3.70
+1.50
+
+Kirby Dach
+WIN
+MON
+5.6M
+N/A
+1.90
+1.50
+
+Ryan Leonard
+WIN
+WAS
+8.4M
+13.51%
+9.86
+1.50
+
+Owen Beck
+WIN
+MON
+5.4M
+0.79%
+2.80
+1.50
+
+T.J. Hughes
+CEN
+COL
+6.7M
+1.35%
+6.02
+1.30
+
+Martin Necas
+WIN
+COL
+15.5M
+28.38%
+13.30
+1.30
+
+Anthony Beauvillier
+WIN
+WAS
+6.0M
+0.79%
+3.46
+1.30
+
+Timothy Liljegren
+P
+WAS
+7.2M
+2.7%
+6.96
+1.30
+
+Adam Engstrom
+P
+MON
+5.4M
+N/A
+2.37
+1.30
+
+Jakub Dobes
+MV
+MON
+9.2M
+35.14%
+5.70
+-4.90
+
+Zachary L'Heureux
+WIN
+COL
+5.7M
+N/A
+6.90
+-
+
+Nicolas Roy
+CEN
+COL
+5.8M
+N/A
+8.18
+-
+
+Parker Kelly
+WIN
+COL
+6.2M
+1.57%
+5.50
+0.00
+
+Logan O'Connor
+WIN
+COL
+5.4M
+N/A
+N/A
+-
+
+Devon Toews
+P
+COL
+8.3M
+28.38%
+9.14
+0.00
+
+Mackenzie Blackwood
+MV
+COL
+11M
+N/A
+6.50
+-
+
+Oskar Bäck
+WIN
+DAL
+5.8M
+N/A
+3.50
+0.00
+
+Sam Steel
+WIN
+DAL
+6.2M
+1.57%
+5.58
+0.00
+
+Matt Duchene
+CEN
+DAL
+10.5M
+N/A
+N/A
+-
+
+Joel Kiviranta
+WIN
+DAL
+5.6M
+N/A
+7.15
+0.00
+
+Wyatt Johnston
+CEN
+DAL
+14.6M
+N/A
+10.80
+-
+
+Jake Oettinger
+MV
+DAL
+9.5M
+N/A
+16.52
+-
+
+Kyle Capobianco
+P
+DAL
+5.4M
+N/A
+N/A
+-
+
+Oliver Kapanen
+CEN
+MON
+6.3M
+N/A
+N/A
+-
+
+Ivan Demidov
+WIN
+MON
+9.1M
+N/A
+9.75
+-
+
+Cole Caufield
+WIN
+MON
+16.2M
+24.32%
+14.76
+0.00
+
+Jake Evans
+CEN
+MON
+5.5M
+N/A
+2.80
+0.00
+
+Jacob Fowler
+MV
+MON
+9.2M
+N/A
+15.50
+-
+
+Samuel Montembeault
+MV
+MON
+9.2M
+N/A
+N/A
+-
+
+Mike Matheson
+P
+MON
+8.0M
+N/A
+7.22
+-
+
+Logan Thompson
+MV
+WAS
+11.3M
+N/A
+12.55
+-
+
+Matt Roy
+P
+WAS
+5.6M
+N/A
+4.75
+-
+
+Boone Jenner
+CEN
+WAS
+7.6M
+1.35%
+13.02
+0.00
+
+Pierre-Luc Dubois
+CEN
+WAS
+9.3M
+N/A
+10.77
+-
+
+Rasmus Sandin
+P
+WAS
+5.4M
+N/A
+N/A
+-
+
+Ethen Frank
+CEN
+WAS
+5.5M
+N/A
+1.50
+-
+
+Arber Xhekaj
+P
+MON
+5.5M
+N/A
+1.64
+0.00
+
+Florian Xhekaj
+WIN
+MON
+5.5M
+N/A
+1.50
+-
+
+Dylan McIlrath
+P
+WAS
+5.4M
+N/A
+N/A
+-

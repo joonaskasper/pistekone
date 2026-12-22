@@ -1,0 +1,125 @@
+name: Pistekone päivitys
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Ajotila (both / daily / betting / tracking)"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - daily
+          - betting
+          - tracking
+      budget:
+        description: "Dailyn budjetti (esim. 116.5; tyhjä = aiempi)"
+        required: false
+        default: ""
+      max_per_team:
+        description: "Enintään pelaajia / joukkue (tyhjä = aiempi)"
+        required: false
+        default: ""
+      six_player:
+        description: "6 pelaajan daily (true / false; tyhjä = aiempi)"
+        required: false
+        default: ""
+      date:
+        description: "NHL-pelipäivä VVVV-KK-PP (tyhjä = tämä ilta)"
+        required: false
+        default: ""
+      cutline_date:
+        description: "Palkkarajan pelipäivä VVVV-KK-PP"
+        required: false
+        default: ""
+      cutline_txt:
+        description: "5,75 € tulos: palkkaraja osallistujat voittaja"
+        required: false
+        default: ""
+      cutline_slate:
+        description: "Erä (tyhjä / ilta / yo)"
+        required: false
+        default: ""
+  schedule:
+    # Joka aamu klo 11:15 Suomen talviaikaa (12:15 kesäaikaa): päivittää päättyneiden öiden toteumat automaattisesti
+    - cron: "15 9 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pistekone-cloud
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Helsinki
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - name: Hae repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Asenna Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Välimuisti (MoneyPuck)
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: mp-cache-v1-${{ github.run_id }}
+          restore-keys: |
+            mp-cache-v1-
+
+      - name: Asenna kirjastot
+        run: pip install -r requirements.txt
+
+      - name: Aja Pistekone
+        env:
+          IN_MODE: ${{ inputs.mode }}
+          IN_BUDGET: ${{ inputs.budget }}
+          IN_MAX_TEAM: ${{ inputs.max_per_team }}
+          IN_SIX: ${{ inputs.six_player }}
+          IN_DATE: ${{ inputs.date }}
+          IN_CUT_DATE: ${{ inputs.cutline_date }}
+          IN_CUT_TXT: ${{ inputs.cutline_txt }}
+          IN_CUT_SLATE: ${{ inputs.cutline_slate }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          MODE="${IN_MODE}"
+          if [ "${EVENT_NAME}" = "schedule" ] || [ -z "${MODE}" ]; then
+            MODE="tracking"
+          fi
+          python cloud_run.py \
+            --mode "${MODE}" \
+            --budget "${IN_BUDGET}" \
+            --max-per-team "${IN_MAX_TEAM}" \
+            --six-player "${IN_SIX}" \
+            --date "${IN_DATE}" \
+            --cutline-date "${IN_CUT_DATE}" \
+            --cutline-txt "${IN_CUT_TXT}" \
+            --cutline-slate "${IN_CUT_SLATE}"
+
+      - name: Tallenna päivitetyt luvut repositorioon
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in data index.html .nojekyll pages/index.html tracking omistus cloud_daily.json win_probs.csv; do
+            if [ -e "$p" ]; then git add -A "$p"; fi
+          done
+          git reset HEAD -- tracking/raw 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Ei muutoksia tallennettavaksi."
+            exit 0
+          fi
+          git commit -m "Pilvipäivitys (${{ inputs.mode || 'tracking' }})"
+          git pull --rebase origin main
+          git push origin HEAD:main

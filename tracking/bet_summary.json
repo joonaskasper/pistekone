@@ -1,0 +1,142 @@
+{
+  "days": 4,
+  "n": 1487,
+  "by_ev": [
+    {
+      "label": "EV >= 0 %",
+      "n": 93,
+      "pred": 0.3484,
+      "hit": 0.2581,
+      "avg_odds": 3.83,
+      "profit": -19.25,
+      "roi": -0.207,
+      "brier": 0.19,
+      "logloss": 0.5623
+    },
+    {
+      "label": "EV >= 5 %",
+      "n": 46,
+      "pred": 0.3193,
+      "hit": 0.3043,
+      "avg_odds": 4.24,
+      "profit": -4.38,
+      "roi": -0.0952,
+      "brier": 0.1661,
+      "logloss": 0.5085
+    },
+    {
+      "label": "EV >= 10 %",
+      "n": 19,
+      "pred": 0.3343,
+      "hit": 0.4737,
+      "avg_odds": 4.35,
+      "profit": 9.34,
+      "roi": 0.4916,
+      "brier": 0.2079,
+      "logloss": 0.6043
+    },
+    {
+      "label": "EV >= 15 %",
+      "n": 6,
+      "pred": 0.2379,
+      "hit": 0.3333,
+      "avg_odds": 6.17,
+      "profit": 2.43,
+      "roi": 0.405,
+      "brier": 0.1829,
+      "logloss": 0.5436
+    }
+  ],
+  "by_mk": [
+    {
+      "label": "goal",
+      "n": 33,
+      "pred": 0.2048,
+      "hit": 0.1818,
+      "avg_odds": 5.76,
+      "profit": -4.45,
+      "roi": -0.1348,
+      "brier": 0.1408,
+      "logloss": 0.4494
+    },
+    {
+      "label": "pts1",
+      "n": 38,
+      "pred": 0.4275,
+      "hit": 0.2895,
+      "avg_odds": 2.66,
+      "profit": -11.82,
+      "roi": -0.3111,
+      "brier": 0.2121,
+      "logloss": 0.6143
+    },
+    {
+      "label": "pts2",
+      "n": 6,
+      "pred": 0.2296,
+      "hit": 0.1667,
+      "avg_odds": 5.17,
+      "profit": 0.0,
+      "roi": 0.0,
+      "brier": 0.1617,
+      "logloss": 0.5061
+    },
+    {
+      "label": "sog3",
+      "n": 13,
+      "pred": 0.4967,
+      "hit": 0.4615,
+      "avg_odds": 2.16,
+      "profit": 0.02,
+      "roi": 0.0015,
+      "brier": 0.244,
+      "logloss": 0.6819
+    },
+    {
+      "label": "sog4",
+      "n": 3,
+      "pred": 0.5219,
+      "hit": 0.0,
+      "avg_odds": 2.04,
+      "profit": -3.0,
+      "roi": -1.0,
+      "brier": 0.2727,
+      "logloss": 0.7387
+    }
+  ],
+  "by_role": [
+    {
+      "label": "L1-L2",
+      "n": 44,
+      "pred": 0.4112,
+      "hit": 0.3182,
+      "avg_odds": 3.13,
+      "profit": -2.5,
+      "roi": -0.0568,
+      "brier": 0.2331,
+      "logloss": 0.662
+    },
+    {
+      "label": "L3-L4",
+      "n": 28,
+      "pred": 0.2904,
+      "hit": 0.1429,
+      "avg_odds": 4.56,
+      "profit": -15.7,
+      "roi": -0.5607,
+      "brier": 0.1233,
+      "logloss": 0.4121
+    },
+    {
+      "label": "D",
+      "n": 21,
+      "pred": 0.2942,
+      "hit": 0.2857,
+      "avg_odds": 4.33,
+      "profit": -1.05,
+      "roi": -0.05,
+      "brier": 0.1883,
+      "logloss": 0.5536
+    }
+  ]
+}

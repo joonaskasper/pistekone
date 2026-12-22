@@ -1,0 +1,1697 @@
+
+Omat pelini
+TURNAUKSET
+TURNAUSLIPUKKEET
+LIVE -TULOKSET
+Tuki
+Näin pelaat
+Oettinger
+Harley
+Mailloux
+Kane
+Bertuzzi
+Holloway
+DeBrusk
+Johnston
+McDavid
+Turnaustilastot
+Kaikki joukkueet
+Kaikki joukkueet
+KAIKKI
+MV
+P
+WIN
+CEN
+Pelaaja
+	
+PP
+	
+Joukkue
+	
+Hinta
+	
+Omistus %
+	
+Kunto
+	
+Tulos
+	Roman Kantserov
+	
+WIN
+	
+CHI
+	11.5M
+	9.59%
+	6.88
+	
+42.50
+	Jake Oettinger
+	
+MV
+	
+DAL
+	11.2M
+	49.32%
+	11.06
+	
+33.10
+	Tyler Bertuzzi
+	
+WIN
+	
+CHI
+	8.6M
+	27.4%
+	11.52
+	
+27.50
+	Philip Broberg
+	
+P
+	
+STL
+	11.5M
+	2.74%
+	11.38
+	
+19.00
+	Dominic Toninato
+	
+CEN
+	
+CHI
+	5.4M
+	N/A
+	0.93
+	
+19.00
+	Frank Nazar
+	
+CEN
+	
+CHI
+	11.4M
+	34.25%
+	17.68
+	
+17.80
+	Logan Mailloux
+	
+P
+	
+STL
+	5.4M
+	46.58%
+	13.34
+	
+15.50
+	Kasperi Kapanen
+	
+WIN
+	
+EDM
+	10M
+	10.96%
+	5.46
+	
+15.00
+	Jimmy Snuggerud
+	
+WIN
+	
+STL
+	13M
+	13.7%
+	9.66
+	
+15.00
+	Evan Bouchard
+	
+P
+	
+EDM
+	18.5M
+	24.66%
+	10.60
+	
+14.70
+	Patrick Kane
+	
+WIN
+	
+CHI
+	11.7M
+	31.51%
+	14.12
+	
+14.50
+	Jake DeBrusk
+	
+WIN
+	
+VAN
+	10.8M
+	31.51%
+	9.38
+	
+14.50
+	Filip Hallander
+	
+WIN
+	
+EDM
+	6.5M
+	N/A
+	2.28
+	
+14.50
+	Arturs Silovs
+	
+MV
+	
+PIT
+	9.6M
+	4.11%
+	1.94
+	
+11.90
+	Arshdeep Bains
+	
+WIN
+	
+VAN
+	5.6M
+	N/A
+	0.52
+	
+11.90
+	Leon Draisaitl
+	
+CEN
+	
+EDM
+	20M
+	39.73%
+	20.90
+	
+11.50
+	Dalibor Dvorsky
+	
+WIN
+	
+STL
+	7.8M
+	2.74%
+	5.66
+	
+11.50
+	Zeev Buium
+	
+P
+	
+VAN
+	6.7M
+	2.74%
+	6.36
+	
+11.50
+	Pavel Buchnevich
+	
+WIN
+	
+STL
+	9.5M
+	4.11%
+	7.54
+	
+11.30
+	Filip Chytil
+	
+CEN
+	
+VAN
+	10.6M
+	20.55%
+	11.74
+	
+11.30
+	Thomas Harley
+	
+P
+	
+DAL
+	12.6M
+	16.44%
+	10.04
+	
+11.20
+	Drew Commesso
+	
+MV
+	
+CHI
+	9.9M
+	17.81%
+	N/A
+	
+10.90
+	Jason Dickinson
+	
+CEN
+	
+EDM
+	7.9M
+	N/A
+	3.16
+	
+10.80
+	Justin Barron
+	
+P
+	
+STL
+	10.5M
+	1.37%
+	8.92
+	
+10.80
+	Paul Cotter
+	
+WIN
+	
+VAN
+	8.7M
+	N/A
+	0.90
+	
+10.80
+	Yegor Chinakhov
+	
+WIN
+	
+PIT
+	9.0M
+	6.85%
+	6.38
+	
+10.50
+	Joel Hofer
+	
+MV
+	
+STL
+	10.2M
+	16.44%
+	17.00
+	
+10.20
+	Joel Kiviranta
+	
+WIN
+	
+DAL
+	6.6M
+	1.37%
+	0.86
+	
+10.00
+	Colton Dach
+	
+CEN
+	
+EDM
+	7.8M
+	N/A
+	3.42
+	
+10.00
+	Nils Lundkvist
+	
+P
+	
+DAL
+	6.7M
+	4.11%
+	8.24
+	
+9.70
+	Wyatt Johnston
+	
+CEN
+	
+DAL
+	16.6M
+	34.25%
+	11.26
+	
+9.50
+	Connor McDavid
+	
+CEN
+	
+EDM
+	20.4M
+	49.32%
+	14.60
+	
+9.50
+	Colton Parayko
+	
+P
+	
+STL
+	8.0M
+	6.85%
+	4.54
+	
+9.50
+	Brock Boeser
+	
+WIN
+	
+VAN
+	13.8M
+	24.66%
+	15.38
+	
+9.50
+	Mikko Rantanen
+	
+WIN
+	
+DAL
+	18.7M
+	23.29%
+	11.38
+	
+9.10
+	Mathieu Joseph
+	
+WIN
+	
+EDM
+	8.8M
+	2.74%
+	3.86
+	
+9.10
+	Jacob Quillan
+	
+CEN
+	
+VAN
+	5.4M
+	N/A
+	2.00
+	
+9.10
+	Jake Walman
+	
+P
+	
+EDM
+	7.0M
+	1.37%
+	3.84
+	
+8.60
+	Esa Lindell
+	
+P
+	
+DAL
+	7.4M
+	12.33%
+	5.52
+	
+8.40
+	Connor Murphy
+	
+P
+	
+EDM
+	8.7M
+	2.74%
+	2.98
+	
+8.00
+	Robert Thomas
+	
+CEN
+	
+STL
+	12.8M
+	13.7%
+	14.56
+	
+8.00
+	Cole Smith
+	
+WIN
+	
+CHI
+	6.0M
+	1.37%
+	4.38
+	
+7.80
+	Ryan Donato
+	
+CEN
+	
+CHI
+	7.2M
+	8.22%
+	6.58
+	
+7.80
+	Alex Vlasic
+	
+P
+	
+CHI
+	7.2M
+	12.33%
+	6.04
+	
+7.80
+	Trevor van Riemsdyk
+	
+P
+	
+PIT
+	5.6M
+	2.74%
+	3.42
+	
+7.10
+	Jordan Greenway
+	
+WIN
+	
+CHI
+	5.8M
+	N/A
+	1.16
+	
+6.50
+	Vasily Podkolzin
+	
+WIN
+	
+EDM
+	13.4M
+	24.66%
+	12.92
+	
+6.50
+	Mason McTavish
+	
+CEN
+	
+STL
+	10.2M
+	4.11%
+	5.36
+	
+6.50
+	Jonatan Berggren
+	
+WIN
+	
+STL
+	7.4M
+	4.11%
+	10.86
+	
+6.50
+	Sidney Crosby
+	
+CEN
+	
+PIT
+	14.2M
+	5.48%
+	7.46
+	
+6.00
+	Aleksanteri Kaskimäki
+	
+CEN
+	
+STL
+	6.0M
+	N/A
+	6.64
+	
+6.00
+	Arttu Hyry
+	
+WIN
+	
+DAL
+	8.8M
+	4.11%
+	4.58
+	
+5.80
+	Ryan Shea
+	
+P
+	
+EDM
+	7.8M
+	2.74%
+	5.02
+	
+5.80
+	Kris Letang
+	
+P
+	
+PIT
+	9.0M
+	1.37%
+	9.12
+	
+5.80
+	Miro Heiskanen
+	
+P
+	
+DAL
+	13.5M
+	13.7%
+	10.88
+	
+5.60
+	Erik Karlsson
+	
+P
+	
+PIT
+	13.3M
+	4.11%
+	9.42
+	
+5.60
+	Filip Hronek
+	
+P
+	
+VAN
+	11.9M
+	10.96%
+	7.26
+	
+5.00
+	Kevin Lankinen
+	
+MV
+	
+VAN
+	10.7M
+	N/A
+	-1.40
+	
+4.90
+	Roope Hintz
+	
+CEN
+	
+DAL
+	14M
+	13.7%
+	9.06
+	
+4.50
+	Rickard Rakell
+	
+WIN
+	
+PIT
+	11.6M
+	10.96%
+	13.56
+	
+4.50
+	Liam Ohgren
+	
+WIN
+	
+VAN
+	9.1M
+	1.37%
+	4.26
+	
+4.50
+	Sam Rinzel
+	
+P
+	
+CHI
+	9.5M
+	32.88%
+	19.74
+	
+4.30
+	Teuvo Teravainen
+	
+WIN
+	
+CHI
+	10M
+	N/A
+	3.42
+	
+4.30
+	Oliver Moore
+	
+CEN
+	
+CHI
+	7.7M
+	2.74%
+	5.16
+	
+4.10
+	Ian Cole
+	
+P
+	
+CHI
+	6.3M
+	5.48%
+	5.22
+	
+4.10
+	Tristan Jarry
+	
+MV
+	
+EDM
+	10.6M
+	12.33%
+	21.08
+	
+4.10
+	Spencer Stastney
+	
+P
+	
+PIT
+	6.0M
+	1.37%
+	1.56
+	
+4.10
+	Kaedan Korczak
+	
+P
+	
+PIT
+	10.4M
+	1.37%
+	4.06
+	
+4.10
+	Jamie Benn
+	
+WIN
+	
+DAL
+	9.8M
+	6.85%
+	4.02
+	
+3.00
+	Shakir Mukhamadullin
+	
+P
+	
+EDM
+	5.8M
+	2.74%
+	2.90
+	
+3.00
+	Ville Koivunen
+	
+WIN
+	
+PIT
+	7.8M
+	N/A
+	1.86
+	
+3.00
+	Dylan Holloway
+	
+WIN
+	
+STL
+	12.6M
+	6.85%
+	10.32
+	
+3.00
+	Linus Karlsson
+	
+WIN
+	
+VAN
+	9.8M
+	1.37%
+	7.56
+	
+3.00
+	Jonathan Lekkerimaki
+	
+WIN
+	
+VAN
+	12M
+	4.11%
+	4.80
+	
+3.00
+	Rutger McGroarty
+	
+CEN
+	
+PIT
+	5.4M
+	N/A
+	3.28
+	
+3.00
+	Avery Hayes
+	
+WIN
+	
+PIT
+	7.4M
+	N/A
+	6.00
+	
+3.00
+	Tyler Seguin
+	
+WIN
+	
+DAL
+	9.4M
+	4.11%
+	6.36
+	
+2.80
+	Samuel Girard
+	
+P
+	
+PIT
+	8.3M
+	2.74%
+	8.74
+	
+2.80
+	Justin Brazeau
+	
+WIN
+	
+PIT
+	6.0M
+	N/A
+	1.94
+	
+2.80
+	Benjamin Kindel
+	
+CEN
+	
+PIT
+	10.3M
+	N/A
+	9.04
+	
+2.80
+	Blake Lizotte
+	
+CEN
+	
+PIT
+	6.8M
+	N/A
+	2.92
+	
+2.80
+	Luke Schenn
+	
+P
+	
+VAN
+	5.6M
+	N/A
+	3.02
+	
+2.80
+	Nathan Walker
+	
+WIN
+	
+STL
+	5.9M
+	N/A
+	N/A
+	
+2.60
+	Jamie Oleksiak
+	
+P
+	
+VAN
+	8.0M
+	1.37%
+	5.06
+	
+2.60
+	Artyom Levshunov
+	
+P
+	
+CHI
+	6.5M
+	1.37%
+	2.50
+	
+1.50
+	Ryan Greene
+	
+WIN
+	
+CHI
+	5.8M
+	2.74%
+	2.32
+	
+1.50
+	Jason Robertson
+	
+WIN
+	
+DAL
+	18M
+	32.88%
+	14.22
+	
+1.50
+	Sam Steel
+	
+WIN
+	
+DAL
+	7.7M
+	1.37%
+	1.80
+	
+1.50
+	Justin Hryckowian
+	
+WIN
+	
+DAL
+	6.0M
+	8.22%
+	3.32
+	
+1.50
+	Trent Frederic
+	
+WIN
+	
+EDM
+	5.8M
+	N/A
+	1.46
+	
+1.50
+	Mattias Ekholm
+	
+P
+	
+EDM
+	10.6M
+	2.74%
+	5.18
+	
+1.50
+	Max Jones
+	
+WIN
+	
+EDM
+	5.4M
+	2.74%
+	0.30
+	
+1.50
+	Hendrix Lapierre
+	
+CEN
+	
+PIT
+	8.5M
+	2.74%
+	4.54
+	
+1.50
+	Jake Neighbours
+	
+WIN
+	
+STL
+	10.3M
+	15.07%
+	15.06
+	
+1.50
+	Cam Fowler
+	
+P
+	
+STL
+	7.7M
+	N/A
+	3.90
+	
+1.50
+	Marco Rossi
+	
+CEN
+	
+VAN
+	9.0M
+	8.22%
+	5.80
+	
+1.50
+	Elias Nils Pettersson
+	
+P
+	
+VAN
+	8.5M
+	4.11%
+	6.72
+	
+1.50
+	Andrew Mangiapane
+	
+WIN
+	
+CHI
+	7.5M
+	1.37%
+	2.50
+	
+1.30
+	Connor Dewar
+	
+WIN
+	
+PIT
+	6.5M
+	1.37%
+	1.38
+	
+1.30
+	Pius Suter
+	
+CEN
+	
+STL
+	8.6M
+	N/A
+	3.62
+	
+1.30
+	Brandon Carlo
+	
+P
+	
+STL
+	6.7M
+	N/A
+	7.64
+	
+1.30
+	Owen Michaels
+	
+CEN
+	
+EDM
+	6.5M
+	N/A
+	3.38
+	
+1.30
+	Ethan Del Mastro
+	
+P
+	
+CHI
+	5.6M
+	2.74%
+	2.54
+	
+1.30
+	David Perron
+	
+WIN
+	
+DAL
+	8.0M
+	1.37%
+	5.30
+	
+1.30
+	Kyle Burroughs
+	
+P
+	
+DAL
+	5.9M
+	N/A
+	2.42
+	
+0.00
+	Dillon Boucher
+	
+WIN
+	
+CHI
+	5.4M
+	N/A
+	0.86
+	
+-
+	Matt Tomkins
+	
+MV
+	
+EDM
+	10.6M
+	N/A
+	7.55
+	
+-
+	Trey Taylor
+	
+P
+	
+DAL
+	5.4M
+	N/A
+	2.80
+	
+0.00
+	Dylan Hryckowian
+	
+WIN
+	
+DAL
+	5.4M
+	N/A
+	0.75
+	
+-
+	Matthew Seminoff
+	
+WIN
+	
+DAL
+	5.4M
+	N/A
+	2.87
+	
+-
+	Otto Stenberg
+	
+WIN
+	
+STL
+	6.1M
+	N/A
+	3.10
+	
+-
+	Spencer Martin
+	
+MV
+	
+CHI
+	9.9M
+	N/A
+	N/A
+	
+-
+	Dylan Peterson
+	
+CEN
+	
+STL
+	5.4M
+	N/A
+	0.50
+	
+-
+	Guillaume Brisebois
+	
+P
+	
+VAN
+	5.4M
+	N/A
+	5.18
+	
+-
+	Zach Dean
+	
+CEN
+	
+STL
+	5.4M
+	N/A
+	N/A
+	
+-
+	Adam Jiříček
+	
+P
+	
+STL
+	7.4M
+	N/A
+	2.72
+	
+-
+	Cameron Crotty
+	
+P
+	
+VAN
+	5.4M
+	N/A
+	0.82
+	
+-
+	Dillon Dube
+	
+WIN
+	
+STL
+	6.9M
+	N/A
+	4.00
+	
+-
+	Theo Lindstein
+	
+P
+	
+STL
+	6.3M
+	N/A
+	3.76
+	
+-
+	Leevi Meriläinen
+	
+MV
+	
+VAN
+	10.7M
+	N/A
+	9.22
+	
+-
+	Alex Formenton
+	
+WIN
+	
+EDM
+	6.9M
+	N/A
+	0.86
+	
+0.00
+	Isaac Howard
+	
+WIN
+	
+EDM
+	6.0M
+	N/A
+	3.72
+	
+-
+	Brendan Gallagher
+	
+WIN
+	
+VAN
+	6.0M
+	N/A
+	3.36
+	
+-
+	Drew O'Connor
+	
+WIN
+	
+VAN
+	7.0M
+	N/A
+	3.76
+	
+0.00
+	Elias Pettersson
+	
+CEN
+	
+VAN
+	13.6M
+	N/A
+	8.60
+	
+-
+	Max Sasson
+	
+CEN
+	
+NYR
+	8.4M
+	N/A
+	4.44
+	
+-
+	Tom Willander
+	
+P
+	
+VAN
+	6.5M
+	N/A
+	4.92
+	
+0.00
+	Thatcher Demko
+	
+MV
+	
+VAN
+	10.7M
+	N/A
+	N/A
+	
+-
+	Victor Mancini
+	
+P
+	
+VAN
+	5.4M
+	N/A
+	1.94
+	
+-
+	Tyler Tucker
+	
+P
+	
+STL
+	5.4M
+	N/A
+	N/A
+	
+-
+	Ross Johnston
+	
+WIN
+	
+STL
+	5.6M
+	N/A
+	2.28
+	
+-
+	Jordan Binnington
+	
+MV
+	
+STL
+	10.2M
+	N/A
+	3.92
+	
+-
+	Alexey Toropchenko
+	
+WIN
+	
+STL
+	5.8M
+	N/A
+	2.28
+	
+0.00
+	Connor McMichael
+	
+WIN
+	
+STL
+	9.0M
+	N/A
+	6.64
+	
+-
+	Ryan Graves
+	
+P
+	
+PIT
+	5.4M
+	N/A
+	N/A
+	
+-
+	Andrei Kuzmenko
+	
+WIN
+	
+PIT
+	6.9M
+	N/A
+	1.46
+	
+-
+	Nicholas Robertson
+	
+WIN
+	
+PIT
+	8.7M
+	N/A
+	5.02
+	
+-
+	Elmer Soderblom
+	
+WIN
+	
+PIT
+	5.8M
+	N/A
+	4.14
+	
+-
+	Bryan Rust
+	
+WIN
+	
+PIT
+	13.1M
+	N/A
+	5.68
+	
+-
+	Sergei Murashov
+	
+MV
+	
+PIT
+	9.6M
+	N/A
+	8.14
+	
+-
+	Evgeni Malkin
+	
+WIN
+	
+PIT
+	12.1M
+	N/A
+	11.28
+	
+-
+	Declan Carlile
+	
+P
+	
+PIT
+	8.2M
+	N/A
+	4.36
+	
+-
+	Tommy Novak
+	
+CEN
+	
+PIT
+	11.7M
+	4.11%
+	6.00
+	
+0.00
+	Ryan Nugent-Hopkins
+	
+WIN
+	
+EDM
+	14.5M
+	N/A
+	5.90
+	
+-
+	Zach Hyman
+	
+WIN
+	
+EDM
+	12.9M
+	N/A
+	9.36
+	
+-
+	Mattias Janmark
+	
+CEN
+	
+EDM
+	5.4M
+	N/A
+	N/A
+	
+-
+	Devon Levi
+	
+MV
+	
+EDM
+	10.6M
+	N/A
+	14.56
+	
+-
+	Frederik Andersen
+	
+MV
+	
+EDM
+	10.6M
+	N/A
+	N/A
+	
+-
+	Matt Savoie
+	
+WIN
+	
+EDM
+	5.4M
+	N/A
+	N/A
+	
+-
+	Josh Samanski
+	
+CEN
+	
+EDM
+	5.8M
+	N/A
+	2.64
+	
+-
+	Ty Emberson
+	
+P
+	
+EDM
+	5.8M
+	N/A
+	0.82
+	
+-
+	Kyle Capobianco
+	
+P
+	
+DAL
+	5.4M
+	N/A
+	1.68
+	
+-
+	Casey DeSmith
+	
+MV
+	
+DAL
+	11.2M
+	N/A
+	7.34
+	
+-
+	Lian Bichsel
+	
+P
+	
+DAL
+	6.0M
+	N/A
+	1.68
+	
+-
+	Radek Faksa
+	
+CEN
+	
+DAL
+	5.8M
+	2.74%
+	2.76
+	
+0.00
+	Tyler Myers
+	
+P
+	
+DAL
+	6.2M
+	N/A
+	5.40
+	
+-
+	Colin Blackwell
+	
+CEN
+	
+DAL
+	5.8M
+	N/A
+	2.42
+	
+-
+	Matt Duchene
+	
+CEN
+	
+DAL
+	10.8M
+	N/A
+	N/A
+	
+-
+	Oskar Bäck
+	
+WIN
+	
+DAL
+	5.6M
+	N/A
+	2.64
+	
+-
+	Kevin Korchinski
+	
+P
+	
+CHI
+	5.5M
+	N/A
+	3.28
+	
+0.00
+	Spencer Knight
+	
+MV
+	
+CHI
+	9.9M
+	N/A
+	6.86
+	
+-
+	Connor Bedard
+	
+CEN
+	
+CHI
+	15.7M
+	N/A
+	11.92
+	
+-
+	Nick Lardis
+	
+WIN
+	
+CHI
+	6.6M
+	N/A
+	3.72
+	
+-
+	Bowen Byram
+	
+P
+	
+CHI
+	9.2M
+	N/A
+	4.32
+	
+-
+	Anton Frondell
+	
+CEN
+	
+CHI
+	11.2M
+	N/A
+	5.98
+	
+-
+	Wyatt Kaiser
+	
+P
+	
+CHI
+	9.1M
+	N/A
+	3.80
+	
+-

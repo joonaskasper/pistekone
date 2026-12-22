@@ -71,9 +71,12 @@ a{color:var(--goal)}
 .ctrls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
 .ctrl{display:flex;flex-direction:column;gap:5px}
 .ctrl label{font-size:12px;font-weight:500;color:var(--muted)}
-input,select{font:14px var(--f-body);color:var(--ink);background:var(--night);border:1px solid var(--rule-2);border-radius:var(--r);padding:8px 10px}
+input,select,textarea{font:14px var(--f-body);color:var(--ink);background:var(--night);border:1px solid var(--rule-2);border-radius:var(--r);padding:8px 10px}
+textarea{width:100%;resize:vertical;min-height:68px}
 input[type=number]{width:96px}
 input[type=checkbox]{accent-color:var(--goal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.cbox{border-top:1px solid var(--rule);padding-top:14px}
 select option{background:var(--deck)}
 .btn{font:500 13px var(--f-body);border-radius:var(--r);border:1px solid var(--rule-2);background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
 .btn:hover{border-color:var(--ink-2)}
@@ -357,10 +360,62 @@ td.cell.has{background:var(--goal-soft)}
 
   <section id="tab-data" class="stack" hidden>
     <div><h2>Data ja malli</h2><p class="lede" id="dataStamp">Ei dataa.</p></div>
+    <div class="panel stack" id="cloudPanel" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h3>Pilviajo (GitHub Actions)</h3>
+        <div class="row"><span class="pill" id="cloudBadge">Ei yhdistetty</span><button class="btn small" type="button" id="cloudLogout" hidden>Kirjaudu ulos selaimesta</button></div>
+      </div>
+      <div id="cloudAuth" class="stack">
+        <p class="muted" style="margin:0">Tallenna GitHub-token kerran tähän selaimeen (läppäri, pöytäkone tai puhelin). Token pysyy vain oman selaimesi muistissa eikä näy muille sivun käyttäjille. Vaaditut fine-grained tokenin oikeudet repositoriolle: <span class="mono">Contents: Read &amp; write</span> ja <span class="mono">Actions: Read &amp; write</span>.</p>
+        <div class="ctrls">
+          <div class="ctrl"><label for="ghRepo">Repositorio</label><input id="ghRepo" type="text" placeholder="kayttaja/pistekone" style="width:220px"></div>
+          <div class="ctrl" style="flex:1 1 240px"><label for="ghToken">GitHub Token (github_pat_…)</label><input id="ghToken" type="password" placeholder="github_pat_..." style="width:100%" autocomplete="off"></div>
+          <button class="btn primary" type="button" id="ghSave">Tallenna selaimeen</button>
+        </div>
+      </div>
+      <div id="cloudControls" class="stack" hidden>
+        <div id="cloudStatus" class="notice" hidden></div>
+        <div class="stack">
+          <b>1. Päivitä Daily &amp; Vedonlyönti</b>
+          <p class="muted" style="margin:0">Illan ensimmäisellä Daily-ajolla valitse Pafista ladattu <span class="mono">players_daily.csv</span> ja tarkista budjetti. Myöhemmillä saman illan uusinta-ajoilla (tai pelkässä vedonlyöntiajossa) tiedostoa ei tarvitse valita uudelleen.</p>
+          <div class="ctrls">
+            <div class="ctrl"><label for="clCsv">Pafin pelaajalista (valinnainen uusinta-ajossa)</label><input id="clCsv" type="file" accept=".csv,text/csv"></div>
+            <div class="ctrl"><label for="clBudget">Budjetti</label><input id="clBudget" type="number" step="0.1" min="30" max="250" placeholder="116.5"></div>
+            <div class="ctrl"><label for="clMaxTeam">Max / joukkue</label><select id="clMaxTeam"><option value="">Aiempi / oletus</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="0">Ei rajaa</option></select></div>
+            <div class="ctrl"><label for="clDate">Pelipäivä (tyhjä = tänään)</label><input id="clDate" type="date" style="width:148px"></div>
+            <label class="row" style="gap:6px;padding-bottom:8px;cursor:pointer"><input id="clSix" type="checkbox"> <span>6 pelaajan erä (6p)</span></label>
+          </div>
+          <p class="muted" id="clCsvInfo" style="margin:0" hidden></p>
+          <div class="row">
+            <button class="btn primary" type="button" data-cloud="both">Aja Daily + Vedonlyönti</button>
+            <button class="btn" type="button" data-cloud="daily">Aja vain Daily</button>
+            <button class="btn" type="button" data-cloud="betting">Aja vain Vedonlyönti</button>
+            <button class="btn small" type="button" data-cloud="check">Tarkista viimeisin ajo</button>
+          </div>
+        </div>
+        <div class="stack cbox">
+          <b>2. Seuranta: tallenna 5,75 € palkkaraja &amp; omistuslista</b>
+          <div class="ctrls">
+            <div class="ctrl"><label for="clCutDate">Kisan pelipäivä</label><input id="clCutDate" type="date" style="width:148px"></div>
+            <div class="ctrl"><label for="clCutSlate">Erä</label><select id="clCutSlate"><option value="">Tavallinen</option><option value="ilta">Ilta</option><option value="yo">Yö</option></select></div>
+            <div class="ctrl" style="flex:1 1 220px"><label for="clCutTxt">5,75 € tulos (palkkaraja osallistujat voittaja)</label><input id="clCutTxt" type="text" placeholder="esim. 145,6 108 157,7" style="width:100%"></div>
+          </div>
+          <div class="ctrl">
+            <label for="clOwnTxt">Omistuslista Pafista (valinnainen: avaa päättynyt kisa Pafissa → Ctrl+A, Ctrl+C → liitä tähän)</label>
+            <textarea id="clOwnTxt" rows="3" placeholder="Liitä Pafin pelaajalistan teksti tähän…"></textarea>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <span class="muted" id="clOwnInfo">Päättyneiden öiden NHL-toteumat päivittyvät myös automaattisesti joka aamu.</span>
+            <button class="btn" type="button" data-cloud="tracking">Tallenna seurantaan &amp; päivitä</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="grid2">
       <div class="panel stack vw" hidden>
         <h3>Illan luvut</h3>
         <p style="margin:0">Luvut tulevat sivun ylläpitäjän mallista ja päivittyvät tälle sivulle automaattisesti. Kokoonpanon lukitukset, poistot ja omat kertoimesi tallentuvat vain omaan selaimeesi.</p>
+        <div><button class="btn small" type="button" id="adminToggle">Ylläpitäjän pilviajo</button></div>
       </div>
       <div class="panel stack own">
         <h3>Päivitä illan data</h3>
@@ -491,6 +546,7 @@ function useDataset(ds){
   $("#noData").hidden=true;
   try{const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date());const el=$("#staleNote");
     if(ds.date<today){const [y,m,dd]=ds.date.split("-");el.textContent=`Luvut ovat ${+dd}.${+m}. otteluista. Tämän illan luvut eivät ole vielä tulleet.`;el.hidden=false}else el.hidden=true}catch(e){}
+  if(typeof prefillCloudDefaults==="function")prefillCloudDefaults();
   solve();renderAll();
 }
 function saveSel(){if(S.ds)store("sel:"+S.ds.date,{l:[...S.locks],e:[...S.excl]})}
@@ -826,7 +882,7 @@ document.addEventListener("input",e=>{if(e.target.id==="vMin"){store("vMin",+e.t
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vmk]");if(b){store("vMk",b.dataset.vmk);renderBets()}});
 function renderAll(){renderLineup();renderPlayers();renderGoalies();renderGames();renderBets();renderTrack()}
 // ---------- seuranta ----------
-function useTrack(t){if(!t||t.kind!=="tracking")return;S.track=t;try{localStorage.setItem("pk:track",JSON.stringify(t))}catch(e){};renderTrack()}
+function useTrack(t){if(!t||t.kind!=="tracking")return;S.track=t;try{localStorage.setItem("pk:track",JSON.stringify(t))}catch(e){};if(typeof prefillCloudDefaults==="function")prefillCloudDefaults();renderTrack()}
 function dCell(x){if(!x||x.diff==null)return '<td class="num">–</td>';const sig=x.ci!=null&&Math.abs(x.diff)>x.ci;
   return `<td class="num"><span class="pill ${sig?(x.diff>0?"good":"bad"):""}">${x.diff>0?"+":""}${f2(x.diff)}</span>${x.ci!=null?` <span class="muted">±${f2(x.ci)}</span>`:""}</td>`}
 function rowsTable(id,rows,first){$(id).innerHTML=`<thead><tr><th class="l">${first}</th><th>n</th><th>Ennuste</th><th>Toteuma</th><th>Ero</th></tr></thead><tbody>${
@@ -949,6 +1005,209 @@ async function fetchLatest(){try{const r=await fetch("data/latest.json?t="+Date.
 async function fetchTrack(){try{const r=await fetch("data/tracking.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
   const t=await r.json();if(t&&(!S.track||t.updated!==S.track.updated))useTrack(t)}catch(e){}}
 async function fetchBets(){try{const r=await fetch("data/bets.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;useBets(await r.json())}catch(e){}}
+
+// ---------- pilviajo (GitHub Actions suoraan selaimesta) ----------
+function guessRepo(){
+  const h=location.hostname.toLowerCase(),p=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];
+  if(h.endsWith(".github.io")){const owner=h.slice(0,-10);return p?`${owner}/${p}`:`${owner}/${owner}.github.io`}
+  return "";
+}
+function b64Utf8(str){
+  const bytes=new TextEncoder().encode(str);let bin="";
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function parseOwnPaste(text){
+  const POS=new Set(["MV","P","CEN","WIN"]);
+  const numFi=x=>{const s=String(x||"").trim().replace(",",".").replace(/[%M]$/i,"").trim();const v=Number(s);return s&&!isNaN(v)?v:null};
+  const tok=String(text||"").replace(/\r/g,"\n").split("\n").map(t=>t.trim()).filter(Boolean);
+  let n=0,tot=0,i=0;
+  while(i+6<tok.length){const [,pos,,price,own]=tok.slice(i,i+7);
+    if(POS.has(pos)&&/M$/i.test(price)&&numFi(price)!=null&&(own.endsWith("%")||own==="N/A")){n++;tot+=own==="N/A"?0:(numFi(own)||0);i+=7}
+    else i++}
+  if(n<30)return {ok:false,msg:`vain ${n} pelaajaa tunnistettu`};
+  if(tot<550||tot>1000)return {ok:false,msg:`omistukset yhteensä ${Math.round(tot)} % (pitäisi olla 600–900 %)`};
+  return {ok:true,n,tot:Math.round(tot),msg:`Tunnistettu ${n} pelaajaa, omistukset yhteensä ${Math.round(tot)} %.`};
+}
+function parseCutInput(txt){
+  const parts=String(txt||"").replace(/;/g," ").trim().split(/\s+/).filter(Boolean);
+  if(!parts.length)return null;
+  if(parts.length>3)throw new Error("Anna enintään kolme lukua: palkkaraja osallistujat voittaja");
+  const nums=parts.map(x=>Number(x.replace(",",".")));
+  if(nums.some(v=>isNaN(v)))throw new Error("Virheellinen luku palkkarajassa");
+  if(!(nums[0]>0&&nums[0]<500))throw new Error("Palkkaraja näyttää oudolta");
+  if(nums[1]!=null&&!(nums[1]>=2&&nums[1]<=100000))throw new Error("Osallistujamäärä näyttää oudolta");
+  if(nums[2]!=null&&nums[2]<nums[0])throw new Error("Voittajan pisteet ovat pienemmät kuin palkkaraja");
+  return parts.join(" ");
+}
+const CL={busy:false,csvText:null,csvName:"",timer:null};
+function ghConf(){return load("gh",null)}
+async function ghReq(path,opt={}){
+  const c=ghConf();if(!c||!c.repo||!c.token)throw new Error("Tallenna ensin GitHub-token.");
+  const headers=Object.assign({"Authorization":`Bearer ${c.token}`,"Accept":opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.headers||{});
+  const r=await fetch(`https://api.github.com/repos/${c.repo}${path}`,Object.assign({},opt,{headers,cache:"no-store"}));
+  return r;
+}
+async function ghPutFile(path,text,message){
+  let sha=null;
+  const g=await ghReq(`/contents/${path}`);
+  if(g.status===200){const j=await g.json();sha=j.sha||null}
+  else if(g.status!==404)throw new Error(`${path}: GitHub vastasi ${g.status}`);
+  const body={message,content:b64Utf8(text)};if(sha)body.sha=sha;
+  const p=await ghReq(`/contents/${path}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!p.ok){const t=await p.text();throw new Error(`${path}: tallennus epäonnistui (${p.status}) ${t.slice(0,140)}`)}
+}
+async function refreshFromApi(){
+  for(const [p,fn] of [["data/latest.json",useDataset],["data/bets.json",useBets],["data/tracking.json",useTrack]]){
+    try{const r=await ghReq(`/contents/${p}`,{raw:true});if(r.ok){const j=await r.json();if(j)fn(j)}}catch(e){}
+  }
+}
+function setCloudStatus(html,tone){
+  const el=$("#cloudStatus");el.hidden=!html;el.innerHTML=html||"";
+  el.style.borderLeftColor=tone==="good"?"var(--good)":tone==="bad"?"var(--bad)":"var(--goal)";
+}
+function prefillCloudDefaults(){
+  if(S.ds&&S.ds.budget&&!$("#clBudget").value)$("#clBudget").value=S.ds.budget;
+  if(!$("#clCutDate").value){
+    const lu=(S.track&&S.track.lineups)||[];
+    const miss=[...lu].reverse().find(r=>!(r.cuts||[]).some(c=>Number(c.contest)>1));
+    if(miss){$("#clCutDate").value=miss.date;$("#clCutSlate").value=miss.slate||""}
+    else{try{const d=new Date(Date.now()-24*3600*1000);$("#clCutDate").value=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(d)}catch(e){}}
+  }
+}
+function syncCloudUI(){
+  const c=ghConf(),authed=!!(c&&c.repo&&c.token);
+  $("#ghRepo").value=(c&&c.repo)||guessRepo();
+  $("#cloudAuth").hidden=authed;$("#cloudControls").hidden=!authed;$("#cloudLogout").hidden=!authed;
+  $("#cloudBadge").textContent=authed?c.repo:"Ei yhdistetty";
+  $("#cloudBadge").className="pill"+(authed?" good":"");
+  if(authed){$("#cloudPanel").hidden=false;prefillCloudDefaults()}
+}
+$("#adminToggle").addEventListener("click",()=>{$("#cloudPanel").hidden=!$("#cloudPanel").hidden;if(!$("#cloudPanel").hidden){syncCloudUI();$("#cloudPanel").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("#cloudLogout").addEventListener("click",()=>{localStorage.removeItem("pk:gh");clearInterval(CL.timer);setCloudStatus("",null);syncCloudUI();toast("Token poistettu selaimesta")});
+$("#ghSave").addEventListener("click",async()=>{
+  const repo=($("#ghRepo").value||"").trim().replace(/^https:\/\/github\.com\//i,"").replace(/^\/+|\/+$/g,"");
+  const token=($("#ghToken").value||"").trim();
+  if(!repo.includes("/")||!token){toast("Anna sekä repositorio että GitHub-token");return}
+  store("gh",{repo,token});
+  try{
+    const r=await ghReq("");
+    if(!r.ok){localStorage.removeItem("pk:gh");syncCloudUI();toast(`GitHub-yhteys epäonnistui (${r.status}): tarkista token ja repo`);return}
+    $("#ghToken").value="";syncCloudUI();toast("Yhdistetty GitHubiin!");
+  }catch(e){localStorage.removeItem("pk:gh");syncCloudUI();toast("Yhteysvirhe: "+(e.message||e))}
+});
+$("#clCsv").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0],info=$("#clCsvInfo");
+  CL.csvText=null;CL.csvName="";
+  if(!f){info.hidden=true;return}
+  const txt=await f.text();const rows=parseCSV(txt);
+  const h=rows.length?Object.keys(rows[0]).map(k=>k.toLowerCase()):[];
+  const ok=rows.length>=15&&(h.includes("playerid")||h.includes("id"))&&(h.includes("price")||h.includes("salary"));
+  info.hidden=false;
+  if(!ok){info.textContent=`Tiedosto ${f.name} ei näytä Pafin pelaajalistalta (${rows.length} riviä).`;e.target.value="";return}
+  CL.csvText=txt;CL.csvName=f.name;
+  info.textContent=`Valmiina lähetettäväksi: ${f.name} (${rows.length} pelaajaa).`;
+});
+$("#clOwnTxt").addEventListener("input",e=>{
+  const v=e.target.value.trim(),el=$("#clOwnInfo");
+  if(!v){el.textContent="Päättyneiden öiden NHL-toteumat päivittyvät myös automaattisesti joka aamu.";return}
+  const r=parseOwnPaste(v);
+  el.textContent=r.ok?r.msg:`Omistuslistaa ei vielä tunnistettu (${r.msg}).`;
+});
+function setCloudBusy(on){CL.busy=on;$$("[data-cloud]").forEach(b=>b.disabled=on)}
+async function watchCloudRun(startedAfterMs){
+  clearInterval(CL.timer);
+  const c=ghConf(),t0=Date.now();
+  const poll=async()=>{
+    try{
+      const r=await ghReq("/actions/workflows/pistekone.yml/runs?per_page=5");
+      if(!r.ok){if(r.status===404)setCloudStatus('Työnkulkua <span class="mono">pistekone.yml</span> ei löytynyt vielä GitHubista. Aja ensin kerran koneellasi <span class="mono">sync_cloud.bat</span>.',"bad");setCloudBusy(false);clearInterval(CL.timer);return}
+      const j=await r.json(),runs=j.workflow_runs||[];
+      const run=startedAfterMs?runs.find(x=>Date.parse(x.created_at)>=startedAfterMs-10000):runs[0];
+      const sec=Math.round((Date.now()-t0)/1000);
+      if(!run){
+        if(sec>50){setCloudStatus("Ajoa ei ilmestynyt GitHub Actionsiin. Tarkista tokenin Actions-oikeus.","bad");setCloudBusy(false);clearInterval(CL.timer)}
+        else if(startedAfterMs)setCloudStatus(`Odotetaan pilviajon käynnistymistä GitHubissa… (${sec} s)`);
+        else{setCloudStatus("Yhtään pilviajoa ei ole vielä ajettu.");setCloudBusy(false);clearInterval(CL.timer)}
+        return;
+      }
+      const link=`<a href="${esc(run.html_url)}" target="_blank" rel="noopener">Avaa loki</a>`;
+      if(run.status!=="completed"){
+        const st=run.status==="queued"?"Jonossa":"Ajossa";
+        setCloudStatus(`<b>${st}…</b> (${sec} s) · ${esc(run.display_title||"Pistekone päivitys")} · ${link}`);
+        return;
+      }
+      clearInterval(CL.timer);setCloudBusy(false);
+      if(run.conclusion==="success"){
+        setCloudStatus(`<b>Pilviajo valmis!</b> Ladataan tuoreet luvut sivulle… · ${link}`,"good");
+        await refreshFromApi();fetchLatest();fetchBets();fetchTrack();
+        setTimeout(()=>{fetchLatest();fetchBets();fetchTrack()},15000);
+        setCloudStatus(`<b>Valmis!</b> Sivun luvut on päivitetty (${new Date().toLocaleTimeString("fi-FI",{hour:"2-digit",minute:"2-digit"})}). · ${link}`,"good");
+        toast("Pilviajo valmis — uudet luvut ladattu!");
+      }else{
+        setCloudStatus(`<b>Pilviajo päättyi virheeseen (${esc(run.conclusion||"error")}).</b> Katso syy lokista: ${link}`,"bad");
+      }
+    }catch(err){clearInterval(CL.timer);setCloudBusy(false);setCloudStatus("Seurantavirhe: "+esc(err.message||err),"bad")}
+  };
+  await poll();
+  if(CL.busy)CL.timer=setInterval(poll,5000);
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-cloud]");if(!b||CL.busy)return;
+  const mode=b.dataset.cloud;
+  if(mode==="check"){setCloudBusy(true);setCloudStatus("Tarkistetaan viimeisin GitHub Actions -ajo…");await watchCloudRun(0);return}
+  try{
+    setCloudBusy(true);
+    const inputs={mode};
+    if(mode==="daily"||mode==="both"){
+      if(CL.csvText){
+        setCloudStatus(`Lähetetään <span class="mono">${esc(CL.csvName)}</span> GitHubiin…`);
+        await ghPutFile("players_daily.csv",CL.csvText,`Päivän pelaajalista (${CL.csvName})`);
+        CL.csvText=null;$("#clCsv").value="";$("#clCsvInfo").hidden=true;
+      }
+      const bud=($("#clBudget").value||"").trim(),mpt=$("#clMaxTeam").value,dtv=($("#clDate").value||"").trim();
+      if(bud)inputs.budget=bud;
+      if(mpt!=="")inputs.max_per_team=mpt;
+      inputs.six_player=$("#clSix").checked?"true":"false";
+      if(dtv)inputs.date=dtv;
+    }else if(mode==="betting"){
+      const dtv=($("#clDate").value||"").trim();if(dtv)inputs.date=dtv;
+    }else if(mode==="tracking"){
+      const cdate=($("#clCutDate").value||"").trim(),cslate=$("#clCutSlate").value;
+      const ctxt=parseCutInput($("#clCutTxt").value);
+      const otxt=($("#clOwnTxt").value||"").trim();
+      if(!ctxt&&!otxt){
+        // pelkkä toteumien päivitys on myös sallittu
+      }
+      if(otxt){
+        if(!cdate)throw new Error("Valitse kisan pelipäivä omistuslistalle.");
+        const chk=parseOwnPaste(otxt);if(!chk.ok)throw new Error("Omistuslista ei kelpaa: "+chk.msg);
+        const fn=`omistus/${cdate}${cslate?"_"+cslate:""}_575.txt`;
+        setCloudStatus(`Tallennetaan omistuslista (<span class="mono">${esc(fn)}</span>)…`);
+        await ghPutFile(fn,otxt,`Omistuslista ${cdate}${cslate?" "+cslate:""} 5,75 €`);
+        $("#clOwnTxt").value="";
+      }
+      if(cdate)inputs.cutline_date=cdate;
+      if(ctxt){inputs.cutline_txt=ctxt;$("#clCutTxt").value=""}
+      if(cslate)inputs.cutline_slate=cslate;
+    }
+    const nowMs=Date.now();
+    setCloudStatus("Käynnistetään pilviajo GitHub Actionsissa…");
+    const r=await ghReq("/actions/workflows/pistekone.yml/dispatches",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:"main",inputs})});
+    if(!r.ok){
+      const t=await r.text();
+      const hint=r.status===404?'Aja ensin kerran koneellasi sync_cloud.bat, ja varmista tokenin Actions: Read & write -oikeus.':r.status===403?'Tarkista, että GitHub-tokenilla on oikeus Actions: Read and write.':"";
+      throw new Error(`Käynnistys epäonnistui (${r.status}). ${hint} ${t.slice(0,120)}`);
+    }
+    setCloudStatus("Pilviajo käynnistetty! Odotetaan GitHub Actionsin vastausta (kestää yleensä 1–2 min)…");
+    setTimeout(()=>watchCloudRun(nowMs),2500);
+  }catch(err){
+    setCloudBusy(false);
+    setCloudStatus("Virhe: "+esc(err.message||err),"bad");
+  }
+});
+syncCloudUI();
+
 fetchLatest();fetchTrack();fetchBets();setInterval(()=>{fetchLatest();fetchTrack();fetchBets()},5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)fetchLatest()});
 })();
