@@ -19,6 +19,7 @@ Tärkeää:
   vähintään 1 piste ja 2+ pistettä malli arvioi 2-6 % alakanttiin. Ei ole sijoitus- tai peliohje.
 """
 import argparse
+import datetime as dt
 import html
 import json
 import math
@@ -83,7 +84,9 @@ def fair(p):
 def game_rows(games):
     rows = []
     for g in games.itertuples():
-        out = {"date": g.date, "home": g.home, "away": g.away, "market": bool(g.market)}
+        su = getattr(g, "start_utc", "")
+        out = {"date": g.date, "home": g.home, "away": g.away, "market": bool(g.market),
+               "start_utc": str(su) if su is not None and pd.notna(su) else ""}
         for tag, lh, la in (("malli", g.lam_home_model, g.lam_away_model), ("markkina", g.lam_home, g.lam_away)):
             if tag == "markkina" and not g.market:
                 continue
@@ -111,6 +114,8 @@ def player_table(pg):
     )
     if "birth_year" in sk:
         agg_kw["birth_year"] = ("birth_year", "first")
+    if "role_source" in sk:
+        agg_kw["role_source"] = ("role_source", "first")
     agg = sk.groupby("PlayerID").agg(**agg_kw).reset_index()
     agg = agg[agg["games"] == 1].copy()          # yksittäinen ottelu (useampi peli = kierros, ei vedonlyöntiä)
     for key, (col, th, _) in PLAYER_MARKETS.items():
@@ -224,16 +229,28 @@ def match_paf_json(paf, players, games, min_avail=0.9):
 
     out, miss, col_buckets = [], [], {}
 
-    def _emit_player(r, mk_paf, o, ov):
+    def _emit_player(r, mk_paf, o, ov, g_str=""):
         if float(r.avail) < min_avail:
             return
         bmk = PAF_MK[mk_paf]
         p = float(getattr(r, f"p_{bmk}"))
         p_vf = (1.0 / o) / (1.0 / o + 1.0 / ov) if ov else None
+        pos_map = {"center": "C", "winger": "W", "defender": "D"}
+        line_v = getattr(r, "line", np.nan)
+        pair_v = getattr(r, "pair", np.nan)
+        pp_v = getattr(r, "pp", np.nan)
         out.append({
+            "id": int(float(r.PlayerID)),
             "who": f"{r.FName} {r.Name}".strip(),
             "club": SRC.team_code_any(r.Club),
+            "pos": pos_map.get(str(getattr(r, "Position", "")).lower(), "W"),
             "opp": str(r.opp),
+            "game": g_str,
+            "avail": float(r.avail),
+            "line": int(line_v) if pd.notna(line_v) else None,
+            "pair": int(pair_v) if pd.notna(pair_v) else None,
+            "pp": int(pp_v) if pd.notna(pp_v) and float(pp_v) > 0 else 0,
+            "rsrc": str(getattr(r, "role_source", "") or ""),
             "role": _role_tag(r),
             "mk": mk_paf,
             "market": PLAYER_MARKETS[bmk][2],
@@ -295,7 +312,7 @@ def match_paf_json(paf, players, games, min_avail=0.9):
                 c = [x for t in teams for x in by_li.get((t, parts[-1], parts[0][:1], by), ())] if len(parts) >= 2 else []
                 r = c[0] if len(c) == 1 else None
             if r is not None:
-                _emit_player(r, mk, o, ov)
+                _emit_player(r, mk, o, ov, g_str)
                 continue
             parts = wn.split(" ") if wn else []
             any_same = [x for t in teams for x in last_init.get((t, parts[-1], parts[0][:1]), ())] if len(parts) >= 2 else []
@@ -314,7 +331,7 @@ def match_paf_json(paf, players, games, min_avail=0.9):
         if r is None:
             miss.append(f"{row['who']} / {mk}")
             continue
-        _emit_player(r, mk, o, ov)
+        _emit_player(r, mk, o, ov, g_str)
 
     for (g_str, mk, wn), rlist in col_buckets.items():
         teams = g_str.split("-")
@@ -327,12 +344,293 @@ def match_paf_json(paf, players, games, min_avail=0.9):
             mu0 = max(float(getattr(p0, "mu_g", 0.05)), 0.02)
             fair_o = 1.0 / (1.0 - math.exp(-mu0))
             best = min(rlist, key=lambda t_: abs(math.log(t_[0] / fair_o)))
-            _emit_player(p0, mk, best[0], best[1])
+            _emit_player(p0, mk, best[0], best[1], g_str)
         else:
             for p0, (o, ov, _) in zip(cands, rlist):
-                _emit_player(p0, mk, o, ov)
+                _emit_player(p0, mk, o, ov, g_str)
 
     return out, miss
+
+
+# ---------------------------------------------------------------------------
+# Valmiit laput (automaattinen lappugeneraattori)
+# ---------------------------------------------------------------------------
+def _parse_utc(s):
+    s = str(s or "").strip()
+    if not s:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return t if t.tzinfo is not None else t.replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def _hel_hhmm(start_utc):
+    t = _parse_utc(start_utc)
+    if t is None:
+        return ""
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo("Europe/Helsinki")).strftime("%H.%M")
+    except Exception:                                        # noqa: BLE001
+        return (t + dt.timedelta(hours=2)).strftime("%H.%M")
+
+
+def _is_suspicious_bet(x):
+    """Hylkää räikeät malli vs. Paf -ristiriidat (johtuvat yleensä puuttuvasta ketjumuutoksesta)."""
+    if x["ev"] > 0.45:
+        return True
+    p_vf = x.get("p_vf")
+    if p_vf is not None:
+        return (x["p"] - p_vf) > 0.14
+    p_imp = 1.0 / max(float(x["odds"]), 1.01)
+    return (x["p"] / p_imp) > 1.55 and (x["p"] - p_imp) > 0.12
+
+
+def _pick_ticket_legs(primary, fallback, score_fn, n_legs):
+    """Valitsee enintään yhden kohteen per ottelu (ensisijaisesti primary-joukosta, täydennys fallbackista)
+    sekä 1–2 varakohdetta."""
+    def _best_per_game(pool):
+        by_g = {}
+        for x in pool:
+            sc = score_fn(x)
+            g = x["game"]
+            if g not in by_g or sc > by_g[g][0]:
+                by_g[g] = (sc, x)
+        return sorted(by_g.values(), key=lambda t: -t[0])
+
+    prim_g = _best_per_game(primary)
+    chosen = [x for _, x in prim_g[:n_legs]]
+    used_games = {x["game"] for x in chosen}
+    used_ids = {(x.get("id"), x["who"], x["mk"]) for x in chosen}
+
+    if len(chosen) < n_legs and fallback:
+        for _, x in _best_per_game(fallback):
+            if x["game"] in used_games:
+                continue
+            chosen.append(x)
+            used_games.add(x["game"])
+            used_ids.add((x.get("id"), x["who"], x["mk"]))
+            if len(chosen) >= n_legs:
+                break
+
+    # Varakohteet: ensin parhaat käyttämättömistä otteluista, sitten muista (ensin primary, tarvittaessa fallback)
+    backups = []
+    for pool_src in (primary, fallback or ()):
+        ranked = sorted(pool_src, key=lambda x: -score_fn(x))
+        for prefer_new_game in (True, False):
+            for x in ranked:
+                key = (x.get("id"), x["who"], x["mk"])
+                if key in used_ids:
+                    continue
+                if prefer_new_game and x["game"] in used_games:
+                    continue
+                backups.append(x)
+                used_ids.add(key)
+                if len(backups) >= 2:
+                    break
+            if len(backups) >= 2:
+                break
+        if len(backups) >= 2:
+            break
+    return chosen, backups
+
+
+def _leg_dict(x):
+    return {
+        "id": x.get("id"),
+        "who": x["who"],
+        "club": x["club"],
+        "pos": x.get("pos", ""),
+        "opp": x["opp"],
+        "game": x["game"],
+        "role": x["role"],
+        "mk": x["mk"],
+        "market": x["market"],
+        "p": round(float(x["p"]), 4),
+        "p_vf": round(float(x["p_vf"]), 4) if x.get("p_vf") is not None else None,
+        "odds": round(float(x["odds"]), 2),
+        "ev": round(float(x["ev"]), 4),
+        "start_utc": x.get("start_utc", ""),
+        "time_fi": _hel_hhmm(x.get("start_utc", "")),
+        "game_lam": round(float(x.get("game_lam", 0.0)), 2),
+        "team_lam": round(float(x.get("team_lam", 0.0)), 2),
+    }
+
+
+def build_tickets(value_rows, games, n_legs=3, only_upcoming=True, now_utc=None, pts1_forwards_only=False):
+    """Rakentaa 4 valmista vedonlyöntilappua Pafin kertoimista ja mallin odotuksista:
+    1) 3+ laukausta (yli 2,5), 2) Piste (yli 0,5), 3) Maalintekijä, 4) Yli 1,5 pistettä (lotto).
+    Enintään 1 kohde per ottelu, vain varmat pelaajat (avail >= 0.95), hylkää isot mallipoikkeamat."""
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+
+    ginfo = {}
+    team_to_game = {}
+    date_str = ""
+    for g in games:
+        date_str = date_str or str(g.get("date") or "")
+        h = SRC.team_code_any(g["home"])
+        a = SRC.team_code_any(g["away"])
+        gkey = f"{h}-{a}"
+        lh, la = g.get("markkina_lam") or g.get("malli_lam") or (3.0, 3.0)
+        su = str(g.get("start_utc") or "")
+        st = _parse_utc(su)
+        up = (st > now) if st is not None else True
+        info = {"game": gkey, "home": h, "away": a, "lh": float(lh), "la": float(la),
+                "total": float(lh) + float(la), "start_utc": su, "upcoming": up}
+        ginfo[gkey] = info
+        ginfo[f"{a}-{h}"] = info
+        team_to_game[h] = (info, float(lh))
+        team_to_game[a] = (info, float(la))
+
+    total_games = len({v["game"] for v in ginfo.values()})
+    upcoming_games = len({v["game"] for v in ginfo.values() if v["upcoming"]})
+    fell_back_all = False
+    use_upcoming = bool(only_upcoming)
+    if use_upcoming and total_games > 0 and upcoming_games == 0:
+        use_upcoming = False
+        fell_back_all = True
+
+    pool = []
+    for raw in value_rows:
+        if raw.get("is_game"):
+            continue
+        if float(raw.get("avail", 1.0)) < 0.95:
+            continue
+        if _is_suspicious_bet(raw):
+            continue
+        g_raw = str(raw.get("game") or "")
+        club = SRC.team_code_any(raw.get("club") or "")
+        gi = ginfo.get(g_raw)
+        t_lam = None
+        if gi is not None:
+            t_lam = gi["lh"] if club == gi["home"] else gi["la"]
+        elif club in team_to_game:
+            gi, t_lam = team_to_game[club]
+        if gi is not None and use_upcoming and not gi["upcoming"]:
+            continue
+        x = dict(raw)
+        x["game"] = gi["game"] if gi is not None else (g_raw or f"{club}-{raw.get('opp', '')}")
+        x["start_utc"] = gi["start_utc"] if gi is not None else ""
+        x["game_lam"] = gi["total"] if gi is not None else 6.0
+        x["team_lam"] = t_lam if t_lam is not None else 3.0
+        pool.append(x)
+
+    def _not_depth(x):
+        if x.get("pp", 0) > 0:
+            return True
+        if x.get("line") == 4 or x.get("pair") == 3:
+            return False
+        return True
+
+    specs = [
+        (
+            "sog3", "3+ laukausta (yli 2,5)",
+            "Korkea osumatodennäköisyys ja paras arvo eri otteluista",
+            "sog3",
+            [x for x in pool if x["mk"] == "sog3" and x["p"] >= 0.44 and x["ev"] >= -0.04
+             and ((x["edge"] >= 0.0) if x.get("edge") is not None else x["ev"] >= -0.02)],
+            [x for x in pool if x["mk"] == "sog3" and x["p"] >= 0.42 and x["ev"] >= -0.09],
+            lambda x: x["ev"] + 0.25 * (x["p"] - 0.50),
+        ),
+        (
+            "pts1", "Piste (yli 0,5)",
+            ("Vain hyökkääjät · paras arvo ja osuma" if pts1_forwards_only
+             else "Paras arvo ja osumatodennäköisyys"),
+            "pts1",
+            [x for x in pool if x["mk"] == "pts1" and _not_depth(x)
+             and (not pts1_forwards_only or x.get("pos") != "D")
+             and x["p"] >= (0.38 if pts1_forwards_only else 0.35) and x["ev"] >= -0.005],
+            [x for x in pool if x["mk"] == "pts1" and _not_depth(x)
+             and (not pts1_forwards_only or x.get("pos") != "D")
+             and x["p"] >= 0.38 and x["ev"] >= -0.08],
+            lambda x: x["ev"] + 0.06 * (x["p"] - 0.50),
+        ),
+        (
+            "goal", "Maalintekijä",
+            "Parhaat arvokohteet kärki- ja YV-rooleista",
+            "goal",
+            [x for x in pool if x["mk"] == "goal"
+             and (x.get("pos") != "D" or x.get("pp") == 1)
+             and (x.get("line") in (1, 2) or x.get("pp") in (1, 2) or x["p"] >= 0.28)
+             and x["p"] >= 0.18 and x["ev"] >= 0.0],
+            [x for x in pool if x["mk"] == "goal"
+             and (x.get("pos") != "D" or x.get("pp") == 1)
+             and (x.get("line") in (1, 2) or x.get("pp") in (1, 2) or x["p"] >= 0.28)
+             and x["p"] >= 0.18 and x["ev"] >= -0.05],
+            lambda x: x["ev"] + 0.15 * (x["p"] - 0.25),
+        ),
+        (
+            "pts2", "Yli 1,5 pistettä (lotto)",
+            "Korkean maaliodottaman pelit · isoin osumatodennäköisyys (ei vaadi plussa-EV:tä)",
+            "pts2",
+            [x for x in pool if x["mk"] == "pts2"
+             and (x.get("line") in (1, 2) or x.get("pp") == 1)
+             and x["p"] >= 0.18 and x["ev"] >= -0.18
+             and (x["team_lam"] >= 3.05 or x["game_lam"] >= 6.15)],
+            [x for x in pool if x["mk"] == "pts2"
+             and (x.get("line") in (1, 2) or x.get("pp") == 1)
+             and x["p"] >= 0.18 and x["ev"] >= -0.18],
+            lambda x: x["p"] + 0.08 * max(0.0, x["game_lam"] - 6.0) + 0.15 * x["ev"],
+        ),
+    ]
+
+    tickets = []
+    for tid, title, sub, mk, prim, fall, sc_fn in specs:
+        legs, backups = _pick_ticket_legs(prim, fall, sc_fn, n_legs)
+        odds_tot = 1.0
+        prob_tot = 1.0
+        for x in legs:
+            odds_tot *= float(x["odds"])
+            prob_tot *= float(x["p"])
+        ev_tot = (odds_tot * prob_tot - 1.0) if legs else None
+        tickets.append({
+            "id": tid,
+            "title": title,
+            "sub": sub,
+            "mk": mk,
+            "legs": [_leg_dict(x) for x in legs],
+            "backups": [_leg_dict(x) for x in backups],
+            "odds": round(odds_tot, 2) if legs else None,
+            "prob": round(prob_tot, 4) if legs else None,
+            "ev": round(ev_tot, 4) if ev_tot is not None else None,
+        })
+
+    return {
+        "kind": "tickets",
+        "date": date_str,
+        "generated": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"),
+        "n_legs": n_legs,
+        "only_upcoming": use_upcoming,
+        "fell_back_all": fell_back_all,
+        "total_games": total_games,
+        "upcoming_games": upcoming_games,
+        "tickets": tickets,
+    }
+
+
+def print_tickets(bundle):
+    if not bundle or not any(t["legs"] for t in bundle.get("tickets", [])):
+        return
+    hdr = f"\nVALMIIT LAPUT ({bundle.get('date')}, {bundle.get('n_legs')} kohdetta / lappu, 1 per ottelu)"
+    if bundle.get("fell_back_all"):
+        hdr += " — kaikki pelit jo alkaneet, näytetään koko kierros"
+    print(hdr)
+    for t in bundle["tickets"]:
+        if not t["legs"]:
+            continue
+        print(f"\n  [{t['title']}]  kerroin {t['odds']:.2f}  |  osuma {100 * t['prob']:.1f} %  |  EV {100 * t['ev']:+.1f} %")
+        for x in t["legs"]:
+            tm = f" {x['time_fi']}" if x.get("time_fi") else ""
+            vf = f" (Paf {100 * x['p_vf']:.0f} %)" if x.get("p_vf") is not None else ""
+            print(f"    - {x['who']:<22} {x['club']:<3} {x['role']:<7} {x['opp']:<7}{tm:<6}  "
+                  f"{x['odds']:5.2f}  malli {100 * x['p']:4.1f} %{vf}  EV {100 * x['ev']:+.1f} %")
+        if t["backups"]:
+            bk = ", ".join(f"{b['who']} ({b['club']} {b['odds']:.2f}, {100 * b['ev']:+.0f}%)" for b in t["backups"])
+            print(f"    Varakohteet: {bk}")
 
 
 # ---------------------------------------------------------------------------
@@ -383,12 +681,19 @@ tbody tr:last-child td{border-bottom:0}td.n{font-weight:600}
 .big{font:700 18px/1 var(--cond);font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}input,select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .pos{color:var(--good);font-weight:600}.neg{color:var(--bad)}.warn{color:#a86a12;font-size:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:10px 0 6px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.tcard h3{margin:0;font:700 20px/1.1 var(--cond)}.tmeta{font-size:12px;color:var(--mut)}
+.tkpi{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+.tleg{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px solid var(--line);padding:4px 0}
+.tleg:last-of-type{border-bottom:0}.talt{font-size:12px;color:var(--mut)}
 footer{color:var(--mut);font-size:13px;margin-top:24px;max-width:85ch}
 </style></head><body><div class="wrap">
 <h1>Ottelut ja pelaajat vedonlyöntiin</h1>
 <p class="sub">Mallin todennäköisyydet ja reilut kertoimet (1 / todennäköisyys), päivitetty __STAMP__. Vetoa kannattaa harkita vain,
 jos vedonvälittäjän kerroin on selvästi reilua korkeampi. Pelaajien luvut olettavat, että pelaaja pelaa.
 Pinnacle on tarkka markkina: kun malli poikkeaa siitä paljon, syy on useammin mallin virhe kuin markkinan.</p>
+__TICKETS__
 __VALUE__
 <h2>Ottelut</h2><div class="box"><table class="sortable"><thead><tr><th class="l">Ottelu</th><th>Maalit (malli)</th><th>Koti voittaa</th><th>Vieras voittaa</th><th>Jatkoaika</th><th>Yli 5.5</th><th>Yli 6.5</th><th>Markkina: maalit</th><th>Markkina: koti</th><th>Ero (malli − markkina)</th></tr></thead><tbody>__GAMES__</tbody></table></div>
 <h2>Pelaajat</h2>
@@ -412,7 +717,7 @@ def pcell(p):
     return f'<td data-v="{p:.4f}"><span class="p">{pct(p)}</span><span class="o">{fair(p):.2f}</span></td>'
 
 
-def render_html(games, players, value_rows, stamp):
+def render_html(games, players, value_rows, stamp, tickets=None):
     g_html = []
     for g in games:
         lh, la = g["malli_lam"]
@@ -456,8 +761,39 @@ def render_html(games, players, value_rows, stamp):
                          for w, m, p, k, e in sorted(value_rows, key=lambda x: -x[4]))
             val = ('<h2>Kertoimet vs. malli</h2><div class="box"><table class="sortable"><thead><tr><th class="l">Kohde</th><th class="l">Markkina</th>'
                    '<th>Mallin tod.</th><th>Reilu kerroin</th><th>Kerroin</th><th>Arvo</th></tr></thead><tbody>' + vr + '</tbody></table></div>')
+    tk_html = ""
+    if tickets and any(t.get("legs") for t in tickets.get("tickets", [])):
+        cards = []
+        for t in tickets["tickets"]:
+            if not t.get("legs"):
+                continue
+            ev_cls = "pos" if (t["ev"] or 0) > 0 else "neg"
+            legs_s = "".join(
+                f'<div class="tleg"><div><b>{html.escape(x["who"])}</b> '
+                f'<span class="tmeta">{html.escape(x["club"])} {html.escape(x["role"])} · {html.escape(x["opp"])}'
+                f'{(" " + html.escape(x["time_fi"])) if x.get("time_fi") else ""}</span></div>'
+                f'<div style="text-align:right;white-space:nowrap"><b>{x["odds"]:.2f}</b> '
+                f'<span class="tmeta">{100 * x["p"]:.0f}% · '
+                f'<span class="{"pos" if x["ev"] > 0 else "neg"}">{100 * x["ev"]:+.0f}%</span></span></div></div>'
+                for x in t["legs"]
+            )
+            bk_s = ""
+            if t.get("backups"):
+                bk = ", ".join(f'{html.escape(b["who"])} ({html.escape(b["club"])} {b["odds"]:.2f})' for b in t["backups"])
+                bk_s = f'<div class="talt">Varakohteet: {bk}</div>'
+            cards.append(
+                f'<div class="tcard"><div><h3>{html.escape(t["title"])}</h3><div class="tmeta">{html.escape(t["sub"])}</div></div>'
+                f'<div class="tkpi"><div><span class="tmeta">Kerroin</span> <b>{t["odds"]:.2f}</b></div>'
+                f'<div><span class="tmeta">Osuma</span> <b>{100 * t["prob"]:.1f} %</b></div>'
+                f'<div><span class="tmeta">EV</span> <b class="{ev_cls}">{100 * t["ev"]:+.1f} %</b></div></div>'
+                + legs_s + bk_s + '</div>'
+            )
+        if cards:
+            tk_html = ('<h2>Illan valmiit laput</h2><p class="sub">Automaattisesti kootut 3 kohteen laput '
+                       '(enintään 1 kohde per ottelu, varmat pelaajat avail ≥ 0,95).</p>'
+                       '<div class="tgrid">' + "".join(cards) + '</div>')
     return (PAGE.replace("__STAMP__", stamp).replace("__GAMES__", "".join(g_html)).replace("__PLAYERS__", "".join(p_html))
-            .replace("__TEAMS__", teams).replace("__VALUE__", val))
+            .replace("__TEAMS__", teams).replace("__TICKETS__", tk_html).replace("__VALUE__", val))
 
 
 def main(argv=None):
@@ -492,6 +828,7 @@ def main(argv=None):
     print_games(grows)
     print_players(players, a.top)
     value = []
+    tickets = None
     if a.paf and Path(a.paf).exists():
         paf_data = json.loads(Path(a.paf).read_text(encoding="utf-8"))
         value, miss = match_paf_json(paf_data, all_players, grows)
@@ -503,6 +840,9 @@ def main(argv=None):
                   f"kerroin {x['odds']:5.2f}  arvo {100 * x['ev']:+.1f} %")
         if miss:
             print(f"  Ei tunnistettu ({len(miss)}): " + "; ".join(miss[:8]))
+        tickets = build_tickets(value, grows, n_legs=3, only_upcoming=True)
+        print_tickets(tickets)
+        (d / "tickets.json").write_text(json.dumps(tickets, ensure_ascii=False, indent=2), encoding="utf-8")
     elif a.odds:
         value, miss = match_odds(read_odds(a.odds), players, grows)
         print("\nKERTOIMET VS. MALLI (arvo = todennäköisyys x kerroin - 1)")
@@ -515,12 +855,13 @@ def main(argv=None):
         tdir = Path(__file__).resolve().parent / "tracking"
         tdir.mkdir(exist_ok=True)
         pg.to_csv(tdir / f"bets_expected_{day}.csv", index=False, encoding="utf-8-sig")
+        if tickets is not None:
+            (tdir / f"tickets_{day}.json").write_text(json.dumps(tickets, ensure_ascii=False, indent=2), encoding="utf-8")
     if a.csv:
         players.to_csv(a.csv, index=False, sep=";", decimal=",", encoding="utf-8-sig")
     if a.html is not None:
-        import datetime as dt
         p = Path(a.html) if a.html else d / "betting.html"
-        p.write_text(render_html(grows, players, value, dt.datetime.now().strftime("%d.%m.%Y klo %H.%M")), encoding="utf-8")
+        p.write_text(render_html(grows, players, value, dt.datetime.now().strftime("%d.%m.%Y klo %H.%M"), tickets=tickets), encoding="utf-8")
         print(f"\nNettisivu: {p.resolve()}")
         if not a.no_open:
             webbrowser.open(p.resolve().as_uri())

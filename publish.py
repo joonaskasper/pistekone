@@ -29,7 +29,7 @@ API = "https://api.github.com"
 FIELDS = ["id", "fn", "ln", "club", "pos", "price", "x", "xi", "av", "opp", "line", "pair", "pp", "toiES", "toiPP",
           "mg", "ma", "ms", "mb", "mp", "ps5", "pb3", "pp3", "mateES", "matePP", "pw", "sa", "ga", "sv", "s35", "so",
           "c1", "c2", "c3", "c4", "c5", "games", "toiSH"]
-GFIELDS = ["date", "home", "away", "lh", "la", "lhm", "lam", "phw", "pot", "market", "totsrc"]
+GFIELDS = ["date", "home", "away", "lh", "la", "lhm", "lam", "phw", "pot", "market", "totsrc", "start"]
 POS = {"center": "C", "winger": "W", "defender": "D", "goalkeeper": "G"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -90,7 +90,8 @@ def build_dataset(pg_rows, gm_rows, now=None):
             rnd(c5, 2), len(g), rnd(n("toi_SH_base"), 2)])
     games = [[x.get("date"), x.get("home"), x.get("away"), rnd(num(x.get("lam_home"))), rnd(num(x.get("lam_away"))),
               rnd(num(x.get("lam_home_model"))), rnd(num(x.get("lam_away_model"))), rnd(num(x.get("p_home_win"))),
-              rnd(num(x.get("p_ot"))), 1 if str(x.get("market")).lower() == "true" else 0, x.get("total_src")]
+              rnd(num(x.get("p_ot"))), 1 if str(x.get("market")).lower() == "true" else 0, x.get("total_src"),
+              x.get("start_utc") or None]
              for x in (gm_rows or [])]
     dates = sorted({r["date"] for r in pg_rows})
     now = now or dt.datetime.now()
@@ -498,6 +499,14 @@ def publish_bets(gh, repo, out_dir, dry=False):
     ds = build_dataset(pg, gm)
     ds["kind"] = "bets"
     attach_paf(ds, pg, out_dir)
+    tpath = os.path.join(out_dir, "tickets.json")
+    if os.path.exists(tpath):
+        try:
+            tk = json.load(open(tpath, encoding="utf-8"))
+            if tk.get("date") == ds.get("date"):
+                ds["tickets"] = tk
+        except (OSError, ValueError):
+            pass
     data = json.dumps(ds, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     if dry:
         out = os.path.join(out_dir, "bets.json")

@@ -235,7 +235,7 @@ def run_betting_step(date_str="", data_dir=None, log=print):
     except (Exception, SystemExit) as e:                     # noqa: BLE001
         log(f"  ! Pafin kertoimien haku epäonnistui ({e}); rakennetaan vedonlyöntitaulukko ilman kertoimia.")
 
-    b_args = ["--dir", out_dir, "--html", os.path.join(out_dir, "betting.html"), "--archive-expected"]
+    b_args = ["--dir", out_dir, "--html", os.path.join(out_dir, "betting.html"), "--archive-expected", "--no-open"]
     custom_odds = os.path.join(HERE, "kertoimet.csv")
     if os.path.exists(custom_odds):
         b_args += ["--odds", custom_odds]
