@@ -551,24 +551,201 @@ def main(argv=None):
         print("  5,75 €:", end="")
         rb = ratios(5.75)
     own = _load_own(night.df, a.dir, size=size)
+    pts_check = night.run(a.n, seed=2)
+    pts_eval = night.run(a.n, seed=3)
     res = plan(night.df, pts, rules, ra, rb, entries=a.entries, n_cand=a.candidates,
-               pts_check=night.run(a.n, seed=2), pts_eval=night.run(a.n, seed=3), ceil=ceil,
+               pts_check=pts_check, pts_eval=pts_eval, ceil=ceil,
                b_cash=a.b_cash, b_win=a.b_win, a_out=a.with_023,
                b_first_opt=bool(getattr(C, "B_FIRST_OPT", True)), own=own)
     if res is None:
         print("  Kokoonpanoja ei löytynyt (säännöt / budjetti)")
         return
+    u6 = uncapped6(night.df, pts, pts_check=pts_check, pts_eval=pts_eval)
+    if u6 is not None:
+        res["uncapped6"] = u6
     report(night.df, res, rules)
+    if u6 is not None:
+        report_uncapped6(night.df, u6)
     cols = [c for c in ("PlayerID", "FName", "Name", "Club", "Position", "Price", "e_pts") if c in night.df]
     rows = []
     for L in res["lineups"]:
         t = night.df.iloc[L["ix"]][cols].copy()
         t.insert(0, "kokoonpano", L["label"])
         rows.append(t)
+    if u6 is not None:
+        for L in u6["lineups"]:
+            t = night.df.iloc[L["ix"]][cols].copy()
+            t.insert(0, "kokoonpano", f"2,30 € Uncapped 6p · {L['label']}")
+            rows.append(t)
     pd.concat(rows).to_csv(os.path.join(a.dir, "voittokokoonpano.csv"), index=False, encoding="utf-8-sig")
     contest = 0.23 if a.with_023 else 5.75
     write_json(night, res, rules, contest, a.dir)
     _record(night, res, contest)
+
+
+def _no_goalie_vs_skater(df, ix):
+    """Varmistaa, ettei kokoonpanossa ole maalivahtia omia kenttäpelaajia vastaan."""
+    sub = df.iloc[list(ix)]
+    gs = sub[sub["Position"] == "goalkeeper"]
+    if gs.empty:
+        return True
+    sk = sub[sub["Position"] != "goalkeeper"]
+    if sk.empty:
+        return True
+    team_col = "team" if "team" in df else "Club"
+    sk_teams = set(sk[team_col].astype(str))
+    opp_col = "opp" if "opp" in df else None
+    if opp_col is None:
+        return True
+    for o in gs[opp_col].astype(str):
+        if o in sk_teams:
+            return False
+    return True
+
+
+def uncapped6(df, pts, pts_check=None, pts_eval=None, size=6, n_cand=300, seed=17, max_shared=3):
+    """2,30 € Uncapped 6p: valitse mitkä tahansa 6 pelaajaa ilman budjetti-, pelipaikka- tai joukkuerajaa.
+    Palauttaa kaksi kokoonpanoa:
+      1) Paras odotus (6 suurinta e_pts-pelaajaa)
+      2) Voittopino (korreloitu kattokokoonpano, joka maksimoi yhteisen todennäköisyyden yltää voittajan tasolle
+         ja jakaa enintään max_shared pelaajaa parhaan odotuksen kanssa)."""
+    xp = pd.to_numeric(df["e_pts"], errors="coerce").fillna(0.0).to_numpy(float)
+    elig_mask = xp > 0.05
+    if "Position" in df and "g_pick" in df:
+        elig_mask &= ((df["Position"] != "goalkeeper") | (df["g_pick"] == 1)).to_numpy()
+    if "Position" in df and "avail" in df:
+        elig_mask &= ((df["Position"] == "goalkeeper") | (pd.to_numeric(df["avail"], errors="coerce").fillna(1.0) > 0.05)).to_numpy()
+    elig = np.flatnonzero(elig_mask)
+    if len(elig) < size:
+        return None
+
+    K = pts if pts_check is None else pts_check
+    E = pts if pts_eval is None else pts_eval
+    keep = _night_mask(df)
+
+    # 1. Paras odotus: 6 parasta e_pts:llä
+    opt_ix = elig[np.argsort(-xp[elig])[:size]]
+    opt_mean = float(xp[opt_ix].sum())
+    t_win = 1.52 * opt_mean
+    t_cash = 1.18 * opt_mean
+
+    mean = pts.mean(0)
+    p90 = np.percentile(pts, 90, axis=0)
+    pool_set = set(map(int, opt_ix))
+    pool_set |= set(map(int, elig[np.argsort(-xp[elig])[:36]]))
+    pool_set |= set(map(int, elig[np.argsort(-p90[elig])[:36]]))
+    pool = np.array(sorted(pool_set))
+
+    # 2. Ehdokkaat: simulointihäiriöt + suorat joukkue- ja ottelupinot
+    rng = np.random.default_rng(seed)
+    cands = set()
+    lams = (0.35, 0.55, 0.75, 1.0)
+    for k in range(n_cand):
+        s = rng.integers(len(pts))
+        v = xp[pool] + lams[k % len(lams)] * (pts[s, pool] - mean[pool])
+        top = pool[np.argpartition(-v, size - 1)[:size]]
+        cands.add(tuple(sorted(map(int, top))))
+
+    team_col = "team" if "team" in df else "Club"
+    by_team = {}
+    for i in pool:
+        by_team.setdefault(str(df[team_col].iat[i]), []).append(int(i))
+    for t, lst in by_team.items():
+        lst.sort(key=lambda i: -(xp[i] + 0.15 * p90[i]))
+    top_teams = sorted(by_team.keys(), key=lambda t: -sum(xp[i] for i in by_team[t][:4]))[:8]
+    for t in top_teams:
+        if len(by_team[t]) >= size:
+            cands.add(tuple(sorted(by_team[t][:size])))
+    for i1, t1 in enumerate(top_teams):
+        for t2 in top_teams[i1 + 1:]:
+            for a, b in ((3, 3), (4, 2), (2, 4), (5, 1), (1, 5)):
+                if len(by_team[t1]) >= a and len(by_team[t2]) >= b:
+                    cands.add(tuple(sorted(by_team[t1][:a] + by_team[t2][:b])))
+    if "opp" in df:
+        by_game = {}
+        for i in pool:
+            t = str(df[team_col].iat[i])
+            o = str(df["opp"].iat[i])
+            gk = tuple(sorted((t, o)))
+            by_game.setdefault(gk, []).append(int(i))
+        for lst in by_game.values():
+            if len(lst) >= size:
+                lst.sort(key=lambda i: -(xp[i] + 0.15 * p90[i]))
+                cands.add(tuple(sorted(lst[:size])))
+
+    opt_set = set(map(int, opt_ix))
+    clean = [c for c in cands if c != tuple(sorted(opt_set)) and _no_goalie_vs_skater(df, c)]
+    ms = max_shared
+    ok = [c for c in clean if len(opt_set & set(c)) <= ms]
+    while not ok and ms < size - 1:
+        ms += 1
+        ok = [c for c in clean if len(opt_set & set(c)) <= ms]
+    if not ok:
+        ok = [tuple(sorted(map(int, elig[np.argsort(-xp[elig])[1:size + 1]])))]
+
+    T = _T(t_win, pts, keep=keep)
+    Tk = _T(t_win, K, keep=keep)
+    hitA = pts[:, opt_ix].sum(1) >= T
+    hitB = K[:, opt_ix].sum(1) >= Tk
+
+    def _score_cand(c, M, T_, base_hit):
+        sc = M[:, list(c)].sum(1)
+        ch = sc >= T_
+        return (float((base_hit | ch).mean()), float(ch.mean()), float(xp[list(c)].sum()))
+
+    ranked = sorted(ok, key=lambda c: _score_cand(c, pts, T, hitA), reverse=True)
+    shortlist = list(ranked[:15])
+
+    # Yksittäisten vaihtojen parannus parhaalle ehdokkaalle (hill climb)
+    best_c = list(shortlist[0])
+    best_sc = _score_cand(best_c, pts, T, hitA)
+    for _ in range(3):
+        improved = False
+        cur_set = set(best_c)
+        for pos_i in range(len(best_c)):
+            for cand_p in pool:
+                cp = int(cand_p)
+                if cp in cur_set:
+                    continue
+                trial = list(best_c)
+                trial[pos_i] = cp
+                if len(opt_set & set(trial)) > ms or not _no_goalie_vs_skater(df, trial):
+                    continue
+                sc = _score_cand(trial, pts, T, hitA)
+                if sc[0] > best_sc[0] + 1e-6 or (abs(sc[0] - best_sc[0]) <= 1e-6 and sc[1] > best_sc[1] + 1e-6):
+                    best_c, best_sc, improved = trial, sc, True
+                    cur_set = set(best_c)
+        if not improved:
+            break
+    shortlist.append(tuple(sorted(best_c)))
+
+    win_ix = np.array(max(shortlist, key=lambda c: _score_cand(c, K, Tk, hitB)), dtype=int)
+    lv = {"p_win": t_win, "p_cash": t_cash}
+    u_opt = dict(stats(xp, opt_ix, E, lv, keep=keep), key="u1", label="Paras odotus", contest=2.30, goal="opt", target=t_cash)
+    u_win = dict(stats(xp, win_ix, E, lv, keep=keep), key="u2", label="Voittopino", contest=2.30, goal="win", target=t_win)
+    Te_w = _T(t_win, E, keep=keep)
+    Te_c = _T(t_cash, E, keep=keep)
+    s_opt, s_win = E[:, opt_ix].sum(1), E[:, win_ix].sum(1)
+    return {
+        "contest": 2.30,
+        "size": size,
+        "cash": round(t_cash, 1),
+        "win": round(t_win, 1),
+        "p_any_cash": float(((s_opt >= Te_c) | (s_win >= Te_c)).mean()),
+        "p_any_win": float(((s_opt >= Te_w) | (s_win >= Te_w)).mean()),
+        "lineups": [u_opt, u_win],
+    }
+
+
+def report_uncapped6(df, u6, log=print):
+    log(f"\n2,30 € UNCAPPED 6P (6 vapaata pelaajaa, rajaton budjetti, ei joukkuerajaa; "
+        f"palkkaraja ~{u6['cash']:.0f}, voittaja ~{u6['win']:.0f})")
+    for L in u6["lineups"]:
+        sub = df.iloc[L["ix"]].sort_values("e_pts", ascending=False)
+        names = ", ".join(f"{r.FName} {r.Name} ({r.Club})" for r in sub.itertuples())
+        log(f"  {L['label']:<14} odotus {L['mean']:5.1f}  90% {L['p90']:5.1f}  "
+            f"palkoille {L['p_cash'] * 100:4.1f}%  voittoon {L['p_win'] * 100:4.1f}%  | {names}")
+    log(f"  Yhdessä: vähintään yksi palkoille {u6['p_any_cash'] * 100:.1f} %, voittajan tasolle {u6['p_any_win'] * 100:.1f} %")
 
 
 def _st(r, ids):
@@ -605,6 +782,17 @@ def write_json(night, res, rules, contest, out_dir):
             if k in res:
                 out[k] = round(res[k], 4)
         out["basis"] = "katto" if res.get("from_ceiling") else "odotus"
+    if res.get("uncapped6"):
+        u6 = res["uncapped6"]
+        out["uncapped6"] = {
+            "contest": u6["contest"],
+            "size": u6["size"],
+            "cash": u6["cash"],
+            "win": u6["win"],
+            "p_any_cash": round(u6["p_any_cash"], 4),
+            "p_any_win": round(u6["p_any_win"], 4),
+            "lineups": [_st(L, ids) for L in u6["lineups"]],
+        }
     with open(os.path.join(out_dir, "voitto.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 

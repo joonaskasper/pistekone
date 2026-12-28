@@ -104,6 +104,11 @@ select option{background:var(--deck)}
 .lvl span{font-size:12.5px;color:var(--muted);margin-top:6px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:1000px){.trio{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.hero.uncapped{padding-top:28px;border-top:1px solid var(--rule)}
+.hero.uncapped h2.u-title{font-size:clamp(32px,3.6vw,44px);line-height:1;font-weight:800;margin:0}
+.plist.u6 li{grid-template-columns:30px minmax(0,1fr) 48px}
 .lu{position:relative;padding:24px 24px 22px;cursor:pointer;display:flex;flex-direction:column;gap:16px;background:var(--deck);
   border-top:4px solid var(--rule-2);outline-offset:2px}
 .lu[aria-pressed="true"]{border-top-color:var(--goal)}
@@ -278,6 +283,7 @@ td.cell.has{background:var(--goal-soft)}
   <!-- KOKOONPANO -->
   <section id="tab-lineup" class="stack">
     <section class="hero" id="hero" hidden aria-label="Illan kolme 5,75 €:n kokoonpanoa"></section>
+    <section class="hero uncapped" id="uncappedHero" hidden aria-label="Illan 2,30 € Uncapped 6p -kokoonpanot"></section>
     <div class="sec-head" id="detailHead"><h2 id="luTitle">Paras kokoonpano</h2><span class="muted" id="luRules"></span></div>
     <div class="panel ctrls" id="ctrlBox">
       <div class="ctrl"><label for="budget">Budjetti</label><input id="budget" type="number" step="0.1" min="0" value="107"></div>
@@ -548,7 +554,10 @@ function useDataset(ds){
   const W=ds.win;S.win=W&&W.date===ds.date&&W.win&&W.win.players.every(id=>S.byId[id])?W:null;
   S.wlist=S.win?(W.lineups&&W.lineups.length?W.lineups:[Object.assign({key:"a1",label:"Voittokokoonpano",goal:"win",contest:W.contest,target:W.target},W.win)]).filter(L=>L.players.every(id=>S.byId[id])):[];
   {const bl=S.wlist.filter(L=>String(L.key||"").startsWith("b"));if(bl.length)S.wlist=bl}   // vain 5,75 €:n kokoonpanot
-  const sm=load("mode","");S.mode=S.wlist.some(L=>L.key===sm)||(sm==="opt"&&load("modeFor","")===ds.updated)?sm:(S.wlist.length?S.wlist[0].key:"opt");
+  const U6=S.win&&S.win.uncapped6&&Array.isArray(S.win.uncapped6.lineups)?S.win.uncapped6:null;
+  S.u6=U6;S.ulist=U6?U6.lineups.filter(L=>L.players.every(id=>S.byId[id])):[];
+  const allW=[...S.wlist,...S.ulist];
+  const sm=load("mode","");S.mode=allW.some(L=>L.key===sm)||(sm==="opt"&&load("modeFor","")===ds.updated)?sm:(S.wlist.length?S.wlist[0].key:"opt");
   // uusi illan data: budjetti ja joukkueraja mallin ajosta (sen jälkeen omat muutokset pysyvät tähän dataan asti)
   const bud=ds.budget??(ds.win&&ds.win.budget),mpt=ds.max_per_team!==undefined?ds.max_per_team:(ds.win?ds.win.max_per_team:undefined);
   if(bud&&ds.updated!==load("rulesFor",null)){$("#budget").value=bud;const mt=String(mpt||0);
@@ -668,7 +677,7 @@ function roleText(p){if(p.pos==="G")return p.av!=null?`aloittaa ${pct(p.av)}`:""
   if(p.pp)a.push(p.pp===3?"YV1+YV2":"YV"+p.pp);return a.join(", ")}
 function formation(ps){const C=ps.filter(p=>p.pos==="C").sort((a,b)=>b.x-a.x),W=ps.filter(p=>p.pos==="W").sort((a,b)=>b.x-a.x),rows=[];
   while(C.length||W.length){const mid=C.shift()||W.shift();const l=W.shift()||C.shift(),r=W.shift()||C.shift();rows.push([l,mid,r].filter(Boolean))}
-  rows.push(ps.filter(p=>p.pos==="D"));rows.push(ps.filter(p=>p.pos==="G"));return rows}
+  rows.push(ps.filter(p=>p.pos==="D").sort((a,b)=>b.x-a.x));rows.push(ps.filter(p=>p.pos==="G").sort((a,b)=>b.x-a.x));return rows.filter(rw=>rw.length)}
 function tokenHTML(p,isNew,lab){const warn=p.pos!=="G"&&p.av<0.9?'<span class="flag">epävarma</span>':"";const lk=S.locks.has(p.id)?'<span class="lock">lukittu</span>':(isNew?`<span class="lock">${lab||"vaihto"}</span>`:"");
   return `<button class="tok${p.pos==="G"?" g":""}${isNew?" new":""}" data-pid="${p.id}" aria-label="${esc(p.name)}, ${f1(p.x)} xPTS">${warn}${lk}
   <div class="top"><span class="ps">${POSFI[p.pos]}</span><span>${esc(p.club)}</span></div><span class="nm">${esc(p.ln)}</span>
@@ -745,24 +754,52 @@ document.addEventListener("click",e=>{const h=e.target.closest("[data-osort]");i
   if(sk.k===k)sk.d*=-1;else{sk.k=k;sk.d=["name","team","pos"].includes(k)?1:-1}renderOwnPlayers()});
 
 // ---------- voittokokoonpano (lasketaan koneella simuloimalla, win.py) ----------
-function curWin(){return S.mode!=="opt"&&S.wlist?S.wlist.find(L=>L.key===S.mode)||null:null}
+const isUncapped=L=>!!(L&&String(L.key||"").startsWith("u"));
+function curWin(){return S.mode!=="opt"?([...(S.wlist||[]),...(S.ulist||[])].find(L=>L.key===S.mode)||null):null}
 function curIds(){const L=curWin();return L?L.players:(S.sols[S.solIdx]||{ids:[]}).ids}
 const pc1=v=>v==null||isNaN(v)?"–":(v*100).toFixed(1).replace(".",",")+" %";
 // ---------- illan kolme 5,75 €:n kokoonpanoa (win.py: paras odotus, palkat, voitto) ----------
-function roleOf(L){const lab=String(L.label||"").toLowerCase(),n=(lab.match(/(palkat|voitto)\s*(\d)/)||[])[2]||"";
+function roleOf(L){
+  if(isUncapped(L)){
+    if(L.goal==="win")return {name:"Voittopino",goal:"win",note:"Korreloitu voittokokoonpano kisan kattoon"};
+    return {name:"Paras odotus",goal:"cash",note:"6 suurinta odotettua pistemäärää"};
+  }
+  const lab=String(L.label||"").toLowerCase(),n=(lab.match(/(palkat|voitto)\s*(\d)/)||[])[2]||"";
   if(lab.includes("paras odotus"))return {name:"Paras odotus",goal:"cash",note:"Mallin suurin odotettu pistemäärä"};
   if(L.goal==="win"||lab.includes("voitto"))return {name:"Voitto"+(n?" "+n:""),goal:"win",note:"Tähtää kisan voittajan tasolle"};
   return {name:"Palkat"+(n?" "+n:""),goal:"cash",note:"Ylittää palkkarajan useimmin"}}
 const POSORD={G:0,D:1,C:2,W:3};
 const pc0=v=>v==null||isNaN(v)?"–":(v*100<10?(v*100).toFixed(1).replace(".",","):Math.round(v*100))+" %";
 const fiNum=v=>f1(v);
-function luPlayers(L){return L.players.map(id=>S.byId[id]).filter(Boolean).sort((a,b)=>POSORD[a.pos]-POSORD[b.pos]||b.x-a.x)}
+function luPlayers(L){const ps=L.players.map(id=>S.byId[id]).filter(Boolean);
+  return isUncapped(L)?ps.sort((a,b)=>b.x-a.x):ps.sort((a,b)=>POSORD[a.pos]-POSORD[b.pos]||b.x-a.x)}
 function nightLabel(){const W=S.win,d=new Date((S.ds.date||"")+"T12:00:00");if(isNaN(d))return "";
   const wd=["Sunnuntai","Maanantai","Tiistai","Keskiviikko","Torstai","Perjantai","Lauantai"][d.getDay()];
   const sl={ilta:"iltakierros",yo:"yökierros"}[W&&W.slate]||"";
   return `${wd} ${d.getDate()}.${d.getMonth()+1}.${sl?" – "+sl:""}`}
+function renderUncapped(){const box=$("#uncappedHero");if(!box)return;
+  if(!S.ds||!S.u6||!S.ulist||!S.ulist.length){box.hidden=true;box.innerHTML="";return}
+  const U=S.u6,uOpt=S.ulist[0],optIds=new Set((uOpt&&uOpt.players)||[]);
+  const cols=S.ulist.map(L=>{const r=roleOf(L),ps=luPlayers(L),on=L.key===S.mode;
+    const tc={};ps.forEach(p=>tc[p.club]=(tc[p.club]||0)+1);
+    const tstr=Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${t} ${n}`).join(", ");
+    const prow=(lab,v,act)=>`<div class="pr-row${act?" on":""}"><span>${lab}</span><b>${pc0(v)}</b><div class="meter"><i style="width:${Math.min(100,(v||0)*100).toFixed(1)}%"></i></div></div>`;
+    return `<article class="lu" data-mode="${esc(L.key)}" data-jump="1" role="button" tabindex="0" aria-pressed="${on}" aria-label="2,30 € Uncapped 6p ${esc(r.name)}: odotus ${fiNum(L.mean)} pistettä">
+      <div class="lu-top"><h2>${esc(r.name)}</h2><span class="goal">${esc(r.note)}</span></div>
+      <div class="lu-big"><div class="pts">${fiNum(L.mean)}<small>odotetut pisteet · 90 %: ${fiNum(L.p90)}</small></div>
+        <div class="probs">${prow("Palkoille",L.p_cash,r.goal==="cash")}${prow("Voittajan tasolle",L.p_win,r.goal==="win")}</div></div>
+      <ol class="plist u6">${ps.map(p=>`<li class="${L.key!=="u1"&&optIds.size&&!optIds.has(p.id)?"diff":""}"><span class="ps">${POSFI[p.pos]}</span><span class="nm">${esc(p.name)}<em>${esc(p.club)} · ${esc(p.opp)}</em></span><span class="xp">${fiNum(p.x)}</span></li>`).join("")}</ol>
+      <div class="lu-foot"><span>Budjetti <b>∞</b> · ${esc(tstr)}</span><button class="btn small" data-copy="${esc(L.key)}">Kopioi nimet</button></div>
+    </article>`}).join("");
+  const lv=[U.cash!=null?`<div class="lvl"><b>${Math.round(U.cash)}</b><span>palkkaraja arvio</span></div>`:"",U.win!=null?`<div class="lvl"><b>${Math.round(U.win)}</b><span>voittaja arvio</span></div>`:""].join("");
+  const any=U.p_any_cash!=null?`<span><b>${pc0(U.p_any_cash)}</b>vähintään yksi palkoille</span>`:"";
+  const anyW=U.p_any_win!=null?`<span><b>${pc0(U.p_any_win)}</b>vähintään yksi voittajan tasolle</span>`:"";
+  box.innerHTML=`<div class="hero-head"><div><h2 class="u-title">2,30 € Uncapped 6p</h2><p>Valitse mitkä tahansa ${U.size||6} pelaajaa pelipaikasta riippumatta, rajaton budjetti, ei joukkuerajaa eikä kapteenia (Position Safety Net). Sininen piste merkitsee pelaajaa, joka ei ole parhaassa odotuksessa.</p></div><div class="levels">${lv}</div></div>
+    <div class="duo">${cols}</div>
+    <div class="together">${any}${anyW}</div>`;
+  box.hidden=false}
 function renderHero(){const box=$("#hero");
-  if(!S.ds||!S.wlist.length||!S.win){box.hidden=true;box.innerHTML="";return}
+  if(!S.ds||!S.wlist.length||!S.win){box.hidden=true;box.innerHTML="";renderUncapped();return}
   const W=S.win,optIds=new Set((W.opt||{players:[]}).players),nPl=S.wlist[0].players.length;
   const cols=S.wlist.map(L=>{const r=roleOf(L),ps=luPlayers(L),price=ps.reduce((s,p)=>s+p.price,0),on=L.key===S.mode;
     const pc=L.p_cash_b,pw=L.p_win_b!=null?L.p_win_b:L.p_win;
@@ -780,12 +817,30 @@ function renderHero(){const box=$("#hero");
   box.innerHTML=`<div class="hero-head"><div><h1>Illan kokoonpanot</h1><p>${esc(nightLabel())}. Kolme kokoonpanoa 5,75 €:n kisaan, ${nPl} pelaajaa, budjetti ${fiNum(W.budget)}${W.max_per_team?`, enintään ${W.max_per_team} samasta joukkueesta`:""}. Sininen piste merkitsee pelaajaa, joka ei ole parhaassa odotuksessa.</p></div><div class="levels">${lv}</div></div>
     <div class="trio">${cols}</div>
     <div class="together">${any}${anyW}<span class="sp"><button class="custom-btn" data-mode="opt" data-jump="1" aria-pressed="${S.mode==="opt"}">Tee oma kokoonpano lukituksilla</button></span></div>`;
-  box.hidden=false}
-function copyNames(key){const L=S.wlist.find(x=>x.key===key);if(!L)return;const txt=luPlayers(L).map(p=>p.name).join("\n");
-  const ok=()=>toast(`${roleOf(L).name}: nimet kopioitu`),fail=()=>toast("Kopiointi ei onnistunut tässä selaimessa");
+  box.hidden=false;renderUncapped()}
+function copyNames(key){const L=[...(S.wlist||[]),...(S.ulist||[])].find(x=>x.key===key);if(!L)return;const txt=luPlayers(L).map(p=>p.name).join("\n");
+  const pref=isUncapped(L)?"2,30 € Uncapped · ":"";
+  const ok=()=>toast(`${pref}${roleOf(L).name}: nimet kopioitu`),fail=()=>toast("Kopiointi ei onnistunut tässä selaimessa");
   try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(e){fail()}}
-function renderWin(){const W=S.win,w=curWin(),o=W.opt,optIds=new Set(o.players),r=roleOf(w);
+function renderWin(){const W=S.win,w=curWin(),r=roleOf(w);
+  const upd=W.updated?W.updated.replace("T"," klo "):"";
   const ps=w.players.map(id=>S.byId[id]);
+  if(isUncapped(w)){
+    const U=S.u6||{},uOpt=(S.ulist&&S.ulist[0])||{players:[]},optIds=new Set(uOpt.players);
+    $("#luTitle").textContent=`Kentällä: 2,30 € Uncapped 6p · ${r.name}`;
+    const rows=formation(ps);
+    $("#rink").innerHTML=`<div class="rink" style="--rows:${rows.length}">${RINK}${rows.map(rw=>`<div class="rrow">${rw.map(p=>tokenHTML(p,w.key!=="u1"&&!optIds.has(p.id),"ero")).join("")}</div>`).join("")}</div>`;
+    $("#sum").innerHTML=`<div class="stat"><div class="k">Odotus</div><div class="v">${fiNum(w.mean)}</div></div>
+      <div class="stat"><div class="k">90 % katto</div><div class="v">${fiNum(w.p90)}</div></div>
+      <div class="stat"><div class="k">Palkkarajalle</div><div class="v">${pc1(w.p_cash)}</div></div>
+      <div class="stat"><div class="k">Voittajan tasolle</div><div class="v">${pc1(w.p_win)}</div></div>`;
+    $("#teamsBox").hidden=true;$("#teamsBox").innerHTML="";$("#alts").innerHTML="";
+    const how=w.goal==="win"?"voittopino maksimoi yhteisen todennäköisyyden yltää kisan voittokattoon ja jakaa enintään 3 pelaajaa parhaan odotuksen kanssa"
+      :"paras odotus valitsee illan 6 suurimman odotetun pistemäärän pelaajaa";
+    $("#solveNote").textContent=`2,30 € Uncapped 6p (laskettu ${upd}, rajaton budjetti, ei pelipaikka- tai joukkuerajaa): ilta simuloitu 10 000 kertaa, ja ${how}. Arvioidut tasot: palkkaraja noin ${Math.round(U.cash||0)} ja voittaja noin ${Math.round(U.win||0)} pistettä.`;
+    return;
+  }
+  const o=W.opt,optIds=new Set(o.players);
   $("#luTitle").textContent=`Kentällä: ${r.name}`;
   const rows=formation(ps);
   $("#rink").innerHTML=`<div class="rink" style="--rows:${rows.length}">${RINK}${rows.map(rw=>`<div class="rrow">${rw.map(p=>tokenHTML(p,!optIds.has(p.id),"ero")).join("")}</div>`).join("")}</div>`;
@@ -794,7 +849,6 @@ function renderWin(){const W=S.win,w=curWin(),o=W.opt,optIds=new Set(o.players),
     <div class="stat"><div class="k">Palkkarajalle</div><div class="v">${pc1(w.p_cash_b)}</div></div>
     <div class="stat"><div class="k">Voittajan tasolle</div><div class="v">${pc1(pw)}</div></div>
     ${S.ownPred?`<div class="stat"><div class="k">Omistus* yhteensä</div><div class="v">${Math.round(ps.reduce((s,p)=>s+(p.po5??p.po??0),0))} %</div></div>`:`<div class="stat"><div class="k">Hinta</div><div class="v">${fiNum(price)}</div></div>`}`;
-  const upd=W.updated?W.updated.replace("T"," klo "):"";
   $("#teamsBox").hidden=true;$("#teamsBox").innerHTML="";
   $("#alts").innerHTML="";
   const how=r.goal==="win"?"voittokokoonpano nostaa eniten todennäköisyyttä, että vähintään yksi kolmesta yltää voittajan tasolle"
