@@ -1,8 +1,15 @@
 date,home,away,p_home,market,p_home_reg,p_draw,p_away_reg,source,last_update,total_line,p_over
-2026-12-28,BUF,DET,0.5394,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.5,0.4744
-2026-12-28,CAR,TBL,0.6771,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.0,0.491
-2026-12-28,FLA,NSH,0.6088,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.5,0.4833
-2026-12-28,MIN,VGK,0.8287,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.5,0.5538
-2026-12-28,VAN,LAK,0.3199,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.5,0.4718
-2026-12-28,WPG,SJS,0.5617,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.5,0.5026
-2026-12-28,WSH,EDM,0.602,2-way (incl. OT),,,,pinnacle,2026-12-28T21:23:24Z,6.0,0.5205
+2026-12-29,ANA,TOR,0.4821,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.5244
+2026-12-29,CGY,SJS,0.5457,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.491
+2026-12-29,CHI,VGK,0.3946,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.5116
+2026-12-29,COL,STL,0.6551,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.5179
+2026-12-29,MTL,CBJ,0.5445,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4807
+2026-12-29,NYR,DET,0.5881,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4884
+2026-12-29,OTT,DAL,0.5764,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,5.5,0.4504
+2026-12-29,PIT,CAR,0.3326,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.491
+2026-12-29,SEA,PHI,0.4492,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.491
+2026-12-29,TBL,NSH,0.5192,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4859
+2026-12-29,UTA,NJD,0.5357,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.5039
+2026-12-30,BOS,EDM,0.4543,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.4781
+2026-12-30,FLA,BUF,0.6064,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.5026
+2026-12-30,NYI,WSH,0.4394,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4897
