@@ -1,15 +1,12 @@
 date,home,away,p_home,market,p_home_reg,p_draw,p_away_reg,source,last_update,total_line,p_over
-2026-12-29,ANA,TOR,0.4821,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.5244
-2026-12-29,CGY,SJS,0.5457,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.491
-2026-12-29,CHI,VGK,0.3946,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.5116
-2026-12-29,COL,STL,0.6551,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.5179
-2026-12-29,MTL,CBJ,0.5445,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4807
-2026-12-29,NYR,DET,0.5881,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4884
-2026-12-29,OTT,DAL,0.5764,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,5.5,0.4504
-2026-12-29,PIT,CAR,0.3326,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.491
-2026-12-29,SEA,PHI,0.4492,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.491
-2026-12-29,TBL,NSH,0.5192,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4859
-2026-12-29,UTA,NJD,0.5357,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.5039
-2026-12-30,BOS,EDM,0.4543,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.4781
-2026-12-30,FLA,BUF,0.6064,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.5,0.5026
-2026-12-30,NYI,WSH,0.4394,2-way (incl. OT),,,,pinnacle,2026-12-29T23:23:31Z,6.0,0.4897
+2026-12-30,BOS,EDM,0.4467,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.5,0.4744
+2026-12-30,FLA,BUF,0.625,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.5,0.5039
+2026-12-30,LAK,TOR,0.5906,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.5,0.4781
+2026-12-30,NYI,WSH,0.4337,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,4.0,0.4987
+2026-12-30,VAN,SEA,0.4808,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.5,0.5039
+2026-12-31,CGY,WPG,0.4467,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.0,0.5232
+2026-12-31,DAL,NYR,0.5926,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,5.5,0.5194
+2026-12-31,DET,CAR,0.2942,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.0,0.5232
+2026-12-31,OTT,PIT,0.6464,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.5,0.4716
+2026-12-31,UTA,COL,0.4606,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.0,0.5232
+2026-12-31,VGK,STL,0.5975,2-way (incl. OT),,,,pinnacle,2026-12-30T22:18:57Z,6.5,0.4961
